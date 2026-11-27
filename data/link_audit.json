@@ -1,0 +1,96 @@
+{
+  "description": "Small, manually authored audit set. Positive means shared real referent, not causal relation. Independent of runtime graph construction. This is not a complete graph precision estimate.",
+  "cases": [
+    {
+      "id": "L01",
+      "a": "nasa_impact:p000",
+      "b": "nasa_initial:p000",
+      "expected_link": true,
+      "reason": "Same DART mission."
+    },
+    {
+      "id": "L02",
+      "a": "nasa_initial:p000",
+      "b": "nasa_shape:p001",
+      "expected_link": true,
+      "reason": "The later numerical passage concerns the same DART outcome in document context; a literal mention extractor may miss this connection."
+    },
+    {
+      "id": "L03",
+      "a": "fixture_incident:p000",
+      "b": "fixture_maintenance:p000",
+      "expected_link": true,
+      "reason": "Same pump P-17."
+    },
+    {
+      "id": "L04",
+      "a": "fixture_maintenance:p000",
+      "b": "fixture_recall:p000",
+      "expected_link": true,
+      "reason": "Same batch B-9."
+    },
+    {
+      "id": "L05",
+      "a": "fixture_status_a:p000",
+      "b": "fixture_status_b:p000",
+      "expected_link": true,
+      "reason": "Same Delta Permit despite contradictory status."
+    },
+    {
+      "id": "L06",
+      "a": "fixture_arc_research:p000",
+      "b": "fixture_arc_research:p001",
+      "expected_link": true,
+      "reason": "Explicit ARC alias is document-local and unambiguous here."
+    },
+    {
+      "id": "L07",
+      "a": "fixture_arc_research:p000",
+      "b": "fixture_arc_company:p000",
+      "expected_link": false,
+      "reason": "ARC expands to two different organizations."
+    },
+    {
+      "id": "L08",
+      "a": "fixture_incident:p000",
+      "b": "fixture_decoy:p000",
+      "expected_link": false,
+      "reason": "P-17/B-9 differ from P-71/B-90."
+    },
+    {
+      "id": "L09",
+      "a": "nasa_impact:p000",
+      "b": "dart_language:p000",
+      "expected_link": false,
+      "reason": "DART mission and Dart language are distinct; corpus namespaces separate them."
+    },
+    {
+      "id": "L10",
+      "a": "sqlite_fts:p000",
+      "b": "paper_dpr:p000",
+      "expected_link": false,
+      "reason": "Different corpus namespaces; retrieval topic similarity is not entity identity."
+    },
+    {
+      "id": "L11",
+      "a": "fixture_recall:p000",
+      "b": "fixture_decoy:p000",
+      "expected_link": false,
+      "reason": "B-9 and B-90 are different batches."
+    },
+    {
+      "id": "L12",
+      "a": "sqlite_wal:p001",
+      "b": "sqlite_isolation:p001",
+      "expected_link": true,
+      "reason": "Same WAL concept within technical corpus."
+    },
+    {
+      "id": "L13",
+      "a": "fixture_control_pump:p000",
+      "b": "fixture_control_ship:p000",
+      "expected_link": false,
+      "reason": "Two distinct components share the generic label Control Unit. Exact-name deduplication can incorrectly merge them."
+    }
+  ]
+}

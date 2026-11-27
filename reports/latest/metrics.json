@@ -1,0 +1,469 @@
+{
+  "created_utc": "2026-11-27T18:59:36.752596+00:00",
+  "benchmark": "development smoke benchmark, not held-out",
+  "k": 5,
+  "question_count": 25,
+  "questions_sha256": "2223a0268844bd0f7189b8a31298fc782d806448e0af858110738e183f0360cd",
+  "index": {
+    "corpus_sha256": "74378c706b7f675e317389236f71c5e782859c6e20c8025fad20b9d282239648",
+    "document_count": 25,
+    "passage_count": 50,
+    "semantic_backend": "lsi",
+    "embedding_model": "TF-IDF + truncated SVD (16 dimensions)",
+    "model_revision": null,
+    "max_words": 160,
+    "index_seconds": 0.01694499998120591,
+    "paid_api_calls": 0,
+    "api_cost_usd": 0,
+    "llm_input_tokens": 0,
+    "llm_output_tokens": 0,
+    "cost_scope": "No paid APIs used; excludes hardware, electricity, and labor."
+  },
+  "runtime": {
+    "python": "3.14.5 (main, May 12 2026, 01:59:30)  [MINGW GCC UCRT 16.1.0 64 bit (AMD64)]",
+    "numpy": "2.4.6",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "metrics": {
+    "bm25": {
+      "precision_at_k": 0.28,
+      "recall_at_k": 0.6708333333333333,
+      "mrr_at_k": 0.7291666666666666,
+      "ndcg_at_k": 0.652484018105153,
+      "evidence_group_coverage": 0.7583333333333333,
+      "all_evidence_groups": 0.7,
+      "answerable_questions": 20,
+      "unanswerable_questions": 5,
+      "abstention_recall": 0.2,
+      "false_abstention_rate": 0,
+      "citation_integrity": 1.0,
+      "forbidden_hits": 0,
+      "median_latency_ms": 0.17800001660361886,
+      "p95_latency_ms": 0.29780000913888216
+    },
+    "semantic": {
+      "precision_at_k": 0.34,
+      "recall_at_k": 0.8333333333333334,
+      "mrr_at_k": 0.6975,
+      "ndcg_at_k": 0.7083993310545456,
+      "evidence_group_coverage": 0.8541666666666666,
+      "all_evidence_groups": 0.7,
+      "answerable_questions": 20,
+      "unanswerable_questions": 5,
+      "abstention_recall": 0.4,
+      "false_abstention_rate": 0.05,
+      "citation_integrity": 1.0,
+      "forbidden_hits": 1,
+      "median_latency_ms": 0.3491000388748944,
+      "p95_latency_ms": 0.45377999776974315
+    },
+    "hybrid": {
+      "precision_at_k": 0.32,
+      "recall_at_k": 0.7875,
+      "mrr_at_k": 0.7558333333333334,
+      "ndcg_at_k": 0.7088129327075117,
+      "evidence_group_coverage": 0.875,
+      "all_evidence_groups": 0.8,
+      "answerable_questions": 20,
+      "unanswerable_questions": 5,
+      "abstention_recall": 0.2,
+      "false_abstention_rate": 0,
+      "citation_integrity": 1.0,
+      "forbidden_hits": 1,
+      "median_latency_ms": 0.26270002126693726,
+      "p95_latency_ms": 0.7354800007306035
+    },
+    "graph": {
+      "precision_at_k": 0.29000000000000004,
+      "recall_at_k": 0.6625,
+      "mrr_at_k": 0.6166666666666667,
+      "ndcg_at_k": 0.5403941063909683,
+      "evidence_group_coverage": 0.7416666666666667,
+      "all_evidence_groups": 0.6,
+      "answerable_questions": 20,
+      "unanswerable_questions": 5,
+      "abstention_recall": 0.2,
+      "false_abstention_rate": 0.15,
+      "citation_integrity": 1.0,
+      "forbidden_hits": 1,
+      "median_latency_ms": 0.30859996331855655,
+      "p95_latency_ms": 0.8213000022806215
+    }
+  },
+  "by_category": {
+    "bm25": {
+      "exact": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_group_coverage": 1.0,
+        "all_evidence_groups": 1
+      },
+      "multi_document": {
+        "precision_at_k": 0.44,
+        "recall_at_k": 0.75,
+        "mrr_at_k": 0.7,
+        "ndcg_at_k": 0.7016381898605683,
+        "evidence_group_coverage": 0.8,
+        "all_evidence_groups": 0.8
+      },
+      "paraphrase": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.8,
+        "ndcg_at_k": 0.567888315659275,
+        "evidence_group_coverage": 0.8,
+        "all_evidence_groups": 0.8
+      },
+      "theme": {
+        "precision_at_k": 0.28,
+        "recall_at_k": 0.43333333333333335,
+        "mrr_at_k": 0.4166666666666667,
+        "ndcg_at_k": 0.34040956690076873,
+        "evidence_group_coverage": 0.43333333333333335,
+        "all_evidence_groups": 0.2
+      }
+    },
+    "semantic": {
+      "exact": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_group_coverage": 1.0,
+        "all_evidence_groups": 1
+      },
+      "multi_document": {
+        "precision_at_k": 0.52,
+        "recall_at_k": 0.95,
+        "mrr_at_k": 0.7333333333333333,
+        "ndcg_at_k": 0.7731628404125553,
+        "evidence_group_coverage": 0.9333333333333333,
+        "all_evidence_groups": 0.8
+      },
+      "paraphrase": {
+        "precision_at_k": 0.32,
+        "recall_at_k": 0.9,
+        "mrr_at_k": 0.6066666666666667,
+        "ndcg_at_k": 0.6631969001268246,
+        "evidence_group_coverage": 1.0,
+        "all_evidence_groups": 1
+      },
+      "theme": {
+        "precision_at_k": 0.32,
+        "recall_at_k": 0.48333333333333334,
+        "mrr_at_k": 0.45,
+        "ndcg_at_k": 0.3972375836788021,
+        "evidence_group_coverage": 0.48333333333333334,
+        "all_evidence_groups": 0
+      }
+    },
+    "hybrid": {
+      "exact": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0,
+        "evidence_group_coverage": 1.0,
+        "all_evidence_groups": 1
+      },
+      "multi_document": {
+        "precision_at_k": 0.52,
+        "recall_at_k": 0.95,
+        "mrr_at_k": 0.85,
+        "ndcg_at_k": 0.8256818941197799,
+        "evidence_group_coverage": 1.0,
+        "all_evidence_groups": 1
+      },
+      "paraphrase": {
+        "precision_at_k": 0.24000000000000002,
+        "recall_at_k": 0.7,
+        "mrr_at_k": 0.7666666666666666,
+        "ndcg_at_k": 0.6226294385530917,
+        "evidence_group_coverage": 1.0,
+        "all_evidence_groups": 1
+      },
+      "theme": {
+        "precision_at_k": 0.32,
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.4066666666666667,
+        "ndcg_at_k": 0.3869403981571751,
+        "evidence_group_coverage": 0.5,
+        "all_evidence_groups": 0.2
+      }
+    },
+    "graph": {
+      "exact": {
+        "precision_at_k": 0.16,
+        "recall_at_k": 0.8,
+        "mrr_at_k": 0.55,
+        "ndcg_at_k": 0.6123212623289701,
+        "evidence_group_coverage": 0.8,
+        "all_evidence_groups": 0.8
+      },
+      "multi_document": {
+        "precision_at_k": 0.48000000000000004,
+        "recall_at_k": 0.85,
+        "mrr_at_k": 0.6166666666666667,
+        "ndcg_at_k": 0.6390700109495413,
+        "evidence_group_coverage": 0.9,
+        "all_evidence_groups": 0.8
+      },
+      "paraphrase": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.55,
+        "ndcg_at_k": 0.42288260562146907,
+        "evidence_group_coverage": 0.8,
+        "all_evidence_groups": 0.8
+      },
+      "theme": {
+        "precision_at_k": 0.32,
+        "recall_at_k": 0.5,
+        "mrr_at_k": 0.75,
+        "ndcg_at_k": 0.48730254666389256,
+        "evidence_group_coverage": 0.4666666666666667,
+        "all_evidence_groups": 0
+      }
+    }
+  },
+  "by_evidence_origin": {
+    "bm25": {
+      "source_derived_note": {
+        "questions": 15,
+        "precision_at_k": 0.26666666666666666,
+        "recall_at_k": 0.7111111111111111,
+        "mrr_at_k": 0.7722222222222223,
+        "ndcg_at_k": 0.6823277210944994,
+        "evidence_group_coverage": 0.8111111111111111,
+        "all_evidence_groups": 0.7333333333333333
+      },
+      "synthetic_fixture": {
+        "questions": 5,
+        "precision_at_k": 0.32,
+        "recall_at_k": 0.55,
+        "mrr_at_k": 0.6,
+        "ndcg_at_k": 0.562952909137114,
+        "evidence_group_coverage": 0.6,
+        "all_evidence_groups": 0.6
+      }
+    },
+    "semantic": {
+      "source_derived_note": {
+        "questions": 15,
+        "precision_at_k": 0.32,
+        "recall_at_k": 0.8611111111111112,
+        "mrr_at_k": 0.7077777777777777,
+        "ndcg_at_k": 0.7195023284754427,
+        "evidence_group_coverage": 0.8944444444444445,
+        "all_evidence_groups": 0.7333333333333333
+      },
+      "synthetic_fixture": {
+        "questions": 5,
+        "precision_at_k": 0.4,
+        "recall_at_k": 0.75,
+        "mrr_at_k": 0.6666666666666666,
+        "ndcg_at_k": 0.6750903387918539,
+        "evidence_group_coverage": 0.7333333333333333,
+        "all_evidence_groups": 0.6
+      }
+    },
+    "hybrid": {
+      "source_derived_note": {
+        "questions": 15,
+        "precision_at_k": 0.29333333333333333,
+        "recall_at_k": 0.8,
+        "mrr_at_k": 0.7911111111111111,
+        "ndcg_at_k": 0.7258193841231806,
+        "evidence_group_coverage": 0.9,
+        "all_evidence_groups": 0.8
+      },
+      "synthetic_fixture": {
+        "questions": 5,
+        "precision_at_k": 0.4,
+        "recall_at_k": 0.75,
+        "mrr_at_k": 0.65,
+        "ndcg_at_k": 0.6577935784605048,
+        "evidence_group_coverage": 0.8,
+        "all_evidence_groups": 0.8
+      }
+    },
+    "graph": {
+      "source_derived_note": {
+        "questions": 15,
+        "precision_at_k": 0.22666666666666668,
+        "recall_at_k": 0.5888888888888889,
+        "mrr_at_k": 0.5888888888888889,
+        "ndcg_at_k": 0.4790918306815747,
+        "evidence_group_coverage": 0.6888888888888889,
+        "all_evidence_groups": 0.5333333333333333
+      },
+      "synthetic_fixture": {
+        "questions": 5,
+        "precision_at_k": 0.48000000000000004,
+        "recall_at_k": 0.8833333333333333,
+        "mrr_at_k": 0.7,
+        "ndcg_at_k": 0.724300933519149,
+        "evidence_group_coverage": 0.9,
+        "all_evidence_groups": 0.8
+      }
+    }
+  },
+  "link_audit": {
+    "scope": "Small, manually authored audit set. Positive means shared real referent, not causal relation. Independent of runtime graph construction. This is not a complete graph precision estimate.",
+    "cases": [
+      {
+        "id": "L01",
+        "a": "nasa_impact:p000",
+        "b": "nasa_initial:p000",
+        "expected_link": true,
+        "reason": "Same DART mission.",
+        "predicted_link": true,
+        "correct": true,
+        "shared_entities": [
+          "nasa",
+          "double asteroid redirection test"
+        ]
+      },
+      {
+        "id": "L02",
+        "a": "nasa_initial:p000",
+        "b": "nasa_shape:p001",
+        "expected_link": true,
+        "reason": "The later numerical passage concerns the same DART outcome in document context; a literal mention extractor may miss this connection.",
+        "predicted_link": false,
+        "correct": false,
+        "shared_entities": []
+      },
+      {
+        "id": "L03",
+        "a": "fixture_incident:p000",
+        "b": "fixture_maintenance:p000",
+        "expected_link": true,
+        "reason": "Same pump P-17.",
+        "predicted_link": true,
+        "correct": true,
+        "shared_entities": [
+          "p-17"
+        ]
+      },
+      {
+        "id": "L04",
+        "a": "fixture_maintenance:p000",
+        "b": "fixture_recall:p000",
+        "expected_link": true,
+        "reason": "Same batch B-9.",
+        "predicted_link": true,
+        "correct": true,
+        "shared_entities": [
+          "b-9"
+        ]
+      },
+      {
+        "id": "L05",
+        "a": "fixture_status_a:p000",
+        "b": "fixture_status_b:p000",
+        "expected_link": true,
+        "reason": "Same Delta Permit despite contradictory status.",
+        "predicted_link": true,
+        "correct": true,
+        "shared_entities": [
+          "the delta permit"
+        ]
+      },
+      {
+        "id": "L06",
+        "a": "fixture_arc_research:p000",
+        "b": "fixture_arc_research:p001",
+        "expected_link": true,
+        "reason": "Explicit ARC alias is document-local and unambiguous here.",
+        "predicted_link": true,
+        "correct": true,
+        "shared_entities": [
+          "the aster research council"
+        ]
+      },
+      {
+        "id": "L07",
+        "a": "fixture_arc_research:p000",
+        "b": "fixture_arc_company:p000",
+        "expected_link": false,
+        "reason": "ARC expands to two different organizations.",
+        "predicted_link": false,
+        "correct": true,
+        "shared_entities": []
+      },
+      {
+        "id": "L08",
+        "a": "fixture_incident:p000",
+        "b": "fixture_decoy:p000",
+        "expected_link": false,
+        "reason": "P-17/B-9 differ from P-71/B-90.",
+        "predicted_link": false,
+        "correct": true,
+        "shared_entities": []
+      },
+      {
+        "id": "L09",
+        "a": "nasa_impact:p000",
+        "b": "dart_language:p000",
+        "expected_link": false,
+        "reason": "DART mission and Dart language are distinct; corpus namespaces separate them.",
+        "predicted_link": false,
+        "correct": true,
+        "shared_entities": []
+      },
+      {
+        "id": "L10",
+        "a": "sqlite_fts:p000",
+        "b": "paper_dpr:p000",
+        "expected_link": false,
+        "reason": "Different corpus namespaces; retrieval topic similarity is not entity identity.",
+        "predicted_link": false,
+        "correct": true,
+        "shared_entities": []
+      },
+      {
+        "id": "L11",
+        "a": "fixture_recall:p000",
+        "b": "fixture_decoy:p000",
+        "expected_link": false,
+        "reason": "B-9 and B-90 are different batches.",
+        "predicted_link": false,
+        "correct": true,
+        "shared_entities": []
+      },
+      {
+        "id": "L12",
+        "a": "sqlite_wal:p001",
+        "b": "sqlite_isolation:p001",
+        "expected_link": true,
+        "reason": "Same WAL concept within technical corpus.",
+        "predicted_link": true,
+        "correct": true,
+        "shared_entities": [
+          "sqlite write ahead logging"
+        ]
+      },
+      {
+        "id": "L13",
+        "a": "fixture_control_pump:p000",
+        "b": "fixture_control_ship:p000",
+        "expected_link": false,
+        "reason": "Two distinct components share the generic label Control Unit. Exact-name deduplication can incorrectly merge them.",
+        "predicted_link": true,
+        "correct": false,
+        "shared_entities": [
+          "the control unit"
+        ]
+      }
+    ],
+    "true_positive": 6,
+    "false_positive": 1,
+    "false_negative": 1,
+    "precision_on_audited_pairs": 0.8571428571428571,
+    "recall_on_audited_pairs": 0.8571428571428571,
+    "false_link_rate_on_negative_pairs": 0.16666666666666666
+  }
+}

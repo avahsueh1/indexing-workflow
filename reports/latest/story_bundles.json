@@ -1,0 +1,112 @@
+[
+  {
+    "entity": "double asteroid redirection test",
+    "corpus": "news",
+    "document_count": 5,
+    "passage_ids": [
+      "nasa_impact:p000",
+      "nasa_impact:p001",
+      "nasa_initial:p000",
+      "nasa_followup:p000",
+      "nasa_shape:p000",
+      "nasa_artemis:p001"
+    ],
+    "interpretation": "Shared mentions; review evidence before inferring a narrative."
+  },
+  {
+    "entity": "nasa",
+    "corpus": "news",
+    "document_count": 5,
+    "passage_ids": [
+      "nasa_impact:p000",
+      "nasa_initial:p000",
+      "nasa_followup:p000",
+      "nasa_shape:p000",
+      "nasa_artemis:p000"
+    ],
+    "interpretation": "Shared mentions; review evidence before inferring a narrative."
+  },
+  {
+    "entity": "p-17",
+    "corpus": "synthetic",
+    "document_count": 4,
+    "passage_ids": [
+      "fixture_incident:p000",
+      "fixture_incident:p001",
+      "fixture_maintenance:p000",
+      "fixture_maintenance:p001",
+      "fixture_decoy:p001",
+      "fixture_control_pump:p000"
+    ],
+    "interpretation": "Shared mentions; review evidence before inferring a narrative."
+  },
+  {
+    "entity": "sqlite",
+    "corpus": "technical",
+    "document_count": 4,
+    "passage_ids": [
+      "sqlite_fts:p000",
+      "sqlite_fts:p001",
+      "sqlite_wal:p000",
+      "sqlite_isolation:p000",
+      "sqlite_isolation:p001",
+      "sqlite_json:p000",
+      "sqlite_json:p001"
+    ],
+    "interpretation": "Shared mentions; review evidence before inferring a narrative."
+  },
+  {
+    "entity": "b-9",
+    "corpus": "synthetic",
+    "document_count": 3,
+    "passage_ids": [
+      "fixture_maintenance:p000",
+      "fixture_maintenance:p001",
+      "fixture_recall:p000",
+      "fixture_decoy:p001"
+    ],
+    "interpretation": "Shared mentions; review evidence before inferring a narrative."
+  },
+  {
+    "entity": "fts5",
+    "corpus": "technical",
+    "document_count": 2,
+    "passage_ids": [
+      "sqlite_fts:p000",
+      "sqlite_fts:p001",
+      "sqlite_json:p001"
+    ],
+    "interpretation": "Shared mentions; review evidence before inferring a narrative."
+  },
+  {
+    "entity": "sqlite write ahead logging",
+    "corpus": "technical",
+    "document_count": 2,
+    "passage_ids": [
+      "sqlite_wal:p000",
+      "sqlite_wal:p001",
+      "sqlite_isolation:p001"
+    ],
+    "interpretation": "Shared mentions; review evidence before inferring a narrative."
+  },
+  {
+    "entity": "the control unit",
+    "corpus": "synthetic",
+    "document_count": 2,
+    "passage_ids": [
+      "fixture_control_pump:p000",
+      "fixture_control_ship:p000"
+    ],
+    "interpretation": "Shared mentions; review evidence before inferring a narrative."
+  },
+  {
+    "entity": "the delta permit",
+    "corpus": "synthetic",
+    "document_count": 2,
+    "passage_ids": [
+      "fixture_status_a:p000",
+      "fixture_status_b:p000"
+    ],
+    "interpretation": "Shared mentions; review evidence before inferring a narrative."
+  }
+]

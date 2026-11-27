@@ -1,0 +1,36 @@
+# Architecture and extension points
+
+## Current executable workflow
+
+1. `data.py` reads UTF-8 JSONL or a folder of TXT, Markdown, and HTML. HTML scripts/styles are removed; other layout cleanup is intentionally basic. Binary PDFs, Office files, audio, and OCR need an external adapter.
+2. Paragraph boundaries and exact text offsets produce passages of at most 160 whitespace-separated words. Long paragraphs use fixed-size word windows without overlap. No invented page coordinates are added.
+3. `retrieval.py` builds BM25 and a distributional vector baseline: TF-IDF projected through truncated SVD into 16 dimensions (LSI). An optional Sentence Transformers backend supplies pretrained neural embeddings.
+4. `graph.py` extracts literal candidate names, acronyms, and identifiers, detects explicit long-name/acronym declarations, and records the exact mention spans. Unique explicit aliases are shared within a corpus. Ambiguous acronym expansions resolve only within a document when possible. Otherwise the mention remains document-scoped.
+5. Entity identity is namespaced by `corpus`. Cross-corpus homonyms cannot merge, at the cost of missing genuine cross-domain identity. Generic exact names within a corpus can still merge incorrectly; the audit includes this failure.
+6. Hybrid retrieval combines top-30 BM25 and semantic lists with RRF constant 60. The graph experiment starts from the top three hybrid seeds, traverses one shared-entity hop, downweights high-degree entities, filters very broad hubs, and fuses the expansion list with hybrid. All methods return the same top-k budget.
+7. Responses contain original passage text, document IDs, offsets, source URLs, scores, and optional graph paths. The evidence gate uses any lexical hit plus 25% query-term coverage across the leading candidates. It is deliberately weak and is measured as such.
+8. `evaluation.py` reads questions only after constructing the index. It calculates retrieval, evidence coverage, abstention, citation integrity, latency, and a selected-pair entity audit. It exports exact per-query predictions.
+
+## Two separate stages
+
+`index` writes normalized documents, model state, compressed vector arrays, and an inspectable graph. `query` reloads saved vector state without rerunning SVD. Lexical counts and the deterministic mention graph are reconstructed from saved passages on load. This is suitable for a small prototype; a long-running service should keep its index resident.
+
+An index stores a corpus fingerprint. Altering saved document text without rebuilding causes loading to fail. Adding, modifying, or deleting a source currently requires a complete rebuild; the rebuild removes obsolete evidence. True incremental invalidation is future work, not a claimed implemented feature.
+
+## Generalization boundaries
+
+The pipeline has reusable interfaces, but the bundled extraction rules and stopwords are mainly suited to English text. Supporting a new domain requires testing its names, abbreviations, event types, and ambiguity. LSI learns associations only from the provided collection and is especially weak on unseen vocabulary. The 25-question development run cannot demonstrate performance across arbitrary corpora.
+
+The prototype extracts **mentions and explicit aliases**, not factual event/causal/contradiction relations. `stories` emits evidence bundles around shared entities; these are starting points for analysis, not generated narratives. Conflicting permit statements remain separate, but no contradiction classifier adjudicates them.
+
+## Suggested next extraction interface
+
+A production semantic extractor should output entities, mentions, events, claims, and evidence records against these passage IDs. Every claim should include a verb/relation type, source/target IDs, supporting passage spans, and whether it was explicit or inferred. Validate spans mechanically; review entailment separately. Keep event time separate from document publication time. Preserve negation and uncertainty. Model prompts must treat documents as data rather than instructions.
+
+When model access is available, evaluate Graphify or another extractor behind this interface. The current results must remain labeled `offline mention graph` rather than silently relabeled as an LLM graph.
+
+## Scaling plan
+
+Dense SVD has an explicit 20-million-cell guard and is not a large-corpus backend. Replace it with a pretrained encoder plus an ANN index; use a sparse lexical index for BM25. Keep entity-to-passage adjacency rather than materializing all passage pairs. The JSON graph export's pair materialization is for this small experiment only. Add asynchronous jobs, versioned source hashes, dependency-based invalidation, source access filters, and cache keys including model/prompt versions before a shared deployment.
+
+Use separate held-out evaluation data before tuning graph depth, seed count, fusion weights, entity merge thresholds, or abstention. The present defaults are recorded in code, and the recorded graph regressions are retained rather than tuned away.

@@ -1,0 +1,1968 @@
+{
+  "schema_version": 1,
+  "semantics": "mention graph; not a factual relationship graph",
+  "entities": [
+    {
+      "id": "3b67d4c6b1ed5b353389",
+      "corpus": "news",
+      "canonical": "nasa",
+      "labels": [
+        "NASA"
+      ]
+    },
+    {
+      "id": "b4f1a76faee59abdeae5",
+      "corpus": "news",
+      "canonical": "double asteroid redirection test",
+      "labels": [
+        "DART",
+        "Double Asteroid Redirection Test"
+      ]
+    },
+    {
+      "id": "e6943d97165fc39c103c",
+      "corpus": "news",
+      "canonical": "neither dimorphos",
+      "labels": [
+        "Neither Dimorphos"
+      ]
+    },
+    {
+      "id": "3479ac1f71d0255d6fd5",
+      "corpus": "news",
+      "canonical": "space launch system",
+      "labels": [
+        "SLS",
+        "Space Launch System"
+      ]
+    },
+    {
+      "id": "c9436b77f245a8009c9e",
+      "corpus": "research",
+      "canonical": "retrieval augmented generation",
+      "labels": [
+        "RAG",
+        "Retrieval Augmented Generation"
+      ]
+    },
+    {
+      "id": "3eae8053f2ebd17605dd",
+      "corpus": "research",
+      "canonical": "patrick lewis",
+      "labels": [
+        "Patrick Lewis"
+      ]
+    },
+    {
+      "id": "f75bbfc14ccbaf2b42f2",
+      "corpus": "research",
+      "canonical": "dense passage retrieval",
+      "labels": [
+        "DPR",
+        "Dense Passage Retrieval"
+      ]
+    },
+    {
+      "id": "cd34558c7680068a5efb",
+      "corpus": "research",
+      "canonical": "vladimir karpukhin",
+      "labels": [
+        "Vladimir Karpukhin"
+      ]
+    },
+    {
+      "id": "32f8c2e8abd420d9a34c",
+      "corpus": "research",
+      "canonical": "bm25",
+      "labels": [
+        "BM25"
+      ]
+    },
+    {
+      "id": "10d11666db2b142f2edd",
+      "corpus": "research",
+      "canonical": "graphrag",
+      "labels": [
+        "GraphRAG"
+      ]
+    },
+    {
+      "id": "67b8bb8845a0696211dc",
+      "corpus": "research",
+      "canonical": "lightrag",
+      "labels": [
+        "LightRAG"
+      ]
+    },
+    {
+      "id": "402f051d8a65a4bf00f8",
+      "corpus": "research",
+      "canonical": "sentence bert",
+      "labels": [
+        "SBERT",
+        "Sentence BERT"
+      ]
+    },
+    {
+      "id": "0435b5ac2726edb759b2",
+      "corpus": "research",
+      "canonical": "bert",
+      "labels": [
+        "BERT"
+      ]
+    },
+    {
+      "id": "2c8b7deb4b22a2039638",
+      "corpus": "research",
+      "canonical": "nils reimers",
+      "labels": [
+        "Nils Reimers"
+      ]
+    },
+    {
+      "id": "2e50dd6bc6a275fbc29f",
+      "corpus": "research",
+      "canonical": "iryna gurevych",
+      "labels": [
+        "Iryna Gurevych"
+      ]
+    },
+    {
+      "id": "a4065cae7b93814019d0",
+      "corpus": "technical",
+      "canonical": "sqlite",
+      "labels": [
+        "SQLite"
+      ]
+    },
+    {
+      "id": "59b8bf01aceb0d86a1f1",
+      "corpus": "technical",
+      "canonical": "fts5",
+      "labels": [
+        "FTS5"
+      ]
+    },
+    {
+      "id": "a725fd4e7ba7557c188e",
+      "corpus": "technical",
+      "canonical": "match",
+      "labels": [
+        "MATCH"
+      ]
+    },
+    {
+      "id": "83711b62aa295d002ded",
+      "corpus": "technical",
+      "canonical": "sqlite write ahead logging",
+      "labels": [
+        "SQLite Write Ahead Logging",
+        "WAL"
+      ]
+    },
+    {
+      "id": "3b715b933065c7f13a1d",
+      "corpus": "technical",
+      "canonical": "write ahead logging",
+      "labels": [
+        "Write Ahead Logging"
+      ]
+    },
+    {
+      "id": "c4d39b354bbb268ea17f",
+      "corpus": "technical",
+      "canonical": "json",
+      "labels": [
+        "JSON"
+      ]
+    },
+    {
+      "id": "18f17c223c1df9b6c1aa",
+      "corpus": "technical",
+      "canonical": "the dart",
+      "labels": [
+        "The Dart"
+      ]
+    },
+    {
+      "id": "198b4ca5b465a10ef753",
+      "corpus": "technical",
+      "canonical": "nasa",
+      "labels": [
+        "NASA"
+      ]
+    },
+    {
+      "id": "982e9617193b737b331c",
+      "corpus": "technical",
+      "canonical": "dart",
+      "labels": [
+        "DART"
+      ]
+    },
+    {
+      "id": "37b5df599ba299c634bd",
+      "corpus": "synthetic",
+      "canonical": "p-17",
+      "labels": [
+        "P-17"
+      ]
+    },
+    {
+      "id": "47977c5fb45c575c9398",
+      "corpus": "synthetic",
+      "canonical": "north facility",
+      "labels": [
+        "North Facility"
+      ]
+    },
+    {
+      "id": "2751c4ca349aba8553cf",
+      "corpus": "synthetic",
+      "canonical": "b-9",
+      "labels": [
+        "B-9"
+      ]
+    },
+    {
+      "id": "2ac06560c1dfb5c2df17",
+      "corpus": "synthetic",
+      "canonical": "p-71",
+      "labels": [
+        "P-71"
+      ]
+    },
+    {
+      "id": "baf52ce3d34da2ac7d1a",
+      "corpus": "synthetic",
+      "canonical": "south facility",
+      "labels": [
+        "South Facility"
+      ]
+    },
+    {
+      "id": "eccc3111578f4c803eca",
+      "corpus": "synthetic",
+      "canonical": "b-90",
+      "labels": [
+        "B-90"
+      ]
+    },
+    {
+      "id": "fb5c0bb2ad3f13054670",
+      "corpus": "synthetic",
+      "canonical": "the delta permit",
+      "labels": [
+        "The Delta Permit"
+      ]
+    },
+    {
+      "id": "6e8ee93614e8ea032f92",
+      "corpus": "synthetic",
+      "canonical": "the aster research council",
+      "labels": [
+        "ARC",
+        "The Aster Research Council"
+      ]
+    },
+    {
+      "id": "c7b51c3215f38a982eca",
+      "corpus": "synthetic",
+      "canonical": "the atlantic robotics company",
+      "labels": [
+        "ARC",
+        "The Atlantic Robotics Company"
+      ]
+    },
+    {
+      "id": "9c4c602facc992edac68",
+      "corpus": "synthetic",
+      "canonical": "the control unit",
+      "labels": [
+        "The Control Unit"
+      ]
+    }
+  ],
+  "mentions": [
+    {
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "passage_id": "nasa_impact:p000",
+      "start": 0,
+      "end": 4,
+      "quote": "NASA",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "b4f1a76faee59abdeae5",
+      "passage_id": "nasa_impact:p000",
+      "start": 7,
+      "end": 39,
+      "quote": "Double Asteroid Redirection Test",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "b4f1a76faee59abdeae5",
+      "passage_id": "nasa_impact:p000",
+      "start": 41,
+      "end": 45,
+      "quote": "DART",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "e6943d97165fc39c103c",
+      "passage_id": "nasa_impact:p001",
+      "start": 0,
+      "end": 17,
+      "quote": "Neither Dimorphos",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "b4f1a76faee59abdeae5",
+      "passage_id": "nasa_impact:p001",
+      "start": 55,
+      "end": 59,
+      "quote": "DART",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "passage_id": "nasa_initial:p000",
+      "start": 0,
+      "end": 4,
+      "quote": "NASA",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "b4f1a76faee59abdeae5",
+      "passage_id": "nasa_initial:p000",
+      "start": 26,
+      "end": 30,
+      "quote": "DART",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "passage_id": "nasa_followup:p000",
+      "start": 6,
+      "end": 10,
+      "quote": "NASA",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "b4f1a76faee59abdeae5",
+      "passage_id": "nasa_followup:p000",
+      "start": 98,
+      "end": 102,
+      "quote": "DART",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "passage_id": "nasa_shape:p000",
+      "start": 8,
+      "end": 12,
+      "quote": "NASA",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "b4f1a76faee59abdeae5",
+      "passage_id": "nasa_shape:p000",
+      "start": 34,
+      "end": 38,
+      "quote": "DART",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "3479ac1f71d0255d6fd5",
+      "passage_id": "nasa_artemis:p000",
+      "start": 70,
+      "end": 89,
+      "quote": "Space Launch System",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "3479ac1f71d0255d6fd5",
+      "passage_id": "nasa_artemis:p000",
+      "start": 91,
+      "end": 94,
+      "quote": "SLS",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "passage_id": "nasa_artemis:p000",
+      "start": 104,
+      "end": 108,
+      "quote": "NASA",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "b4f1a76faee59abdeae5",
+      "passage_id": "nasa_artemis:p001",
+      "start": 232,
+      "end": 236,
+      "quote": "DART",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c9436b77f245a8009c9e",
+      "passage_id": "paper_rag:p000",
+      "start": 0,
+      "end": 30,
+      "quote": "Retrieval Augmented Generation",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c9436b77f245a8009c9e",
+      "passage_id": "paper_rag:p000",
+      "start": 32,
+      "end": 35,
+      "quote": "RAG",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "3eae8053f2ebd17605dd",
+      "passage_id": "paper_rag:p000",
+      "start": 49,
+      "end": 62,
+      "quote": "Patrick Lewis",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "f75bbfc14ccbaf2b42f2",
+      "passage_id": "paper_dpr:p000",
+      "start": 0,
+      "end": 23,
+      "quote": "Dense Passage Retrieval",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "f75bbfc14ccbaf2b42f2",
+      "passage_id": "paper_dpr:p000",
+      "start": 25,
+      "end": 28,
+      "quote": "DPR",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "cd34558c7680068a5efb",
+      "passage_id": "paper_dpr:p000",
+      "start": 42,
+      "end": 60,
+      "quote": "Vladimir Karpukhin",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "32f8c2e8abd420d9a34c",
+      "passage_id": "paper_dpr:p001",
+      "start": 108,
+      "end": 112,
+      "quote": "BM25",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "10d11666db2b142f2edd",
+      "passage_id": "paper_graphrag:p000",
+      "start": 0,
+      "end": 8,
+      "quote": "GraphRAG",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "67b8bb8845a0696211dc",
+      "passage_id": "paper_lightrag:p000",
+      "start": 0,
+      "end": 8,
+      "quote": "LightRAG",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "67b8bb8845a0696211dc",
+      "passage_id": "paper_lightrag:p001",
+      "start": 4,
+      "end": 12,
+      "quote": "LightRAG",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "402f051d8a65a4bf00f8",
+      "passage_id": "paper_sbert:p000",
+      "start": 0,
+      "end": 13,
+      "quote": "Sentence BERT",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "0435b5ac2726edb759b2",
+      "passage_id": "paper_sbert:p000",
+      "start": 9,
+      "end": 13,
+      "quote": "BERT",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "402f051d8a65a4bf00f8",
+      "passage_id": "paper_sbert:p000",
+      "start": 15,
+      "end": 20,
+      "quote": "SBERT",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "2c8b7deb4b22a2039638",
+      "passage_id": "paper_sbert:p000",
+      "start": 37,
+      "end": 49,
+      "quote": "Nils Reimers",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "2e50dd6bc6a275fbc29f",
+      "passage_id": "paper_sbert:p000",
+      "start": 54,
+      "end": 68,
+      "quote": "Iryna Gurevych",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "0435b5ac2726edb759b2",
+      "passage_id": "paper_sbert:p001",
+      "start": 127,
+      "end": 131,
+      "quote": "BERT",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "a4065cae7b93814019d0",
+      "passage_id": "sqlite_fts:p000",
+      "start": 0,
+      "end": 6,
+      "quote": "SQLite",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "59b8bf01aceb0d86a1f1",
+      "passage_id": "sqlite_fts:p000",
+      "start": 7,
+      "end": 11,
+      "quote": "FTS5",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "59b8bf01aceb0d86a1f1",
+      "passage_id": "sqlite_fts:p000",
+      "start": 128,
+      "end": 132,
+      "quote": "FTS5",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "a725fd4e7ba7557c188e",
+      "passage_id": "sqlite_fts:p000",
+      "start": 157,
+      "end": 162,
+      "quote": "MATCH",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "a4065cae7b93814019d0",
+      "passage_id": "sqlite_fts:p001",
+      "start": 39,
+      "end": 45,
+      "quote": "SQLite",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "59b8bf01aceb0d86a1f1",
+      "passage_id": "sqlite_fts:p001",
+      "start": 48,
+      "end": 52,
+      "quote": "FTS5",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "a4065cae7b93814019d0",
+      "passage_id": "sqlite_wal:p000",
+      "start": 0,
+      "end": 6,
+      "quote": "SQLite",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "83711b62aa295d002ded",
+      "passage_id": "sqlite_wal:p000",
+      "start": 0,
+      "end": 26,
+      "quote": "SQLite Write Ahead Logging",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "3b715b933065c7f13a1d",
+      "passage_id": "sqlite_wal:p000",
+      "start": 7,
+      "end": 26,
+      "quote": "Write Ahead Logging",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "83711b62aa295d002ded",
+      "passage_id": "sqlite_wal:p000",
+      "start": 28,
+      "end": 31,
+      "quote": "WAL",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "83711b62aa295d002ded",
+      "passage_id": "sqlite_wal:p001",
+      "start": 0,
+      "end": 3,
+      "quote": "WAL",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "83711b62aa295d002ded",
+      "passage_id": "sqlite_wal:p001",
+      "start": 140,
+      "end": 143,
+      "quote": "WAL",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "83711b62aa295d002ded",
+      "passage_id": "sqlite_wal:p001",
+      "start": 196,
+      "end": 199,
+      "quote": "WAL",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "a4065cae7b93814019d0",
+      "passage_id": "sqlite_isolation:p000",
+      "start": 0,
+      "end": 6,
+      "quote": "SQLite",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "83711b62aa295d002ded",
+      "passage_id": "sqlite_isolation:p001",
+      "start": 3,
+      "end": 6,
+      "quote": "WAL",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "a4065cae7b93814019d0",
+      "passage_id": "sqlite_isolation:p001",
+      "start": 13,
+      "end": 19,
+      "quote": "SQLite",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "a4065cae7b93814019d0",
+      "passage_id": "sqlite_json:p000",
+      "start": 0,
+      "end": 6,
+      "quote": "SQLite",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c4d39b354bbb268ea17f",
+      "passage_id": "sqlite_json:p000",
+      "start": 66,
+      "end": 70,
+      "quote": "JSON",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c4d39b354bbb268ea17f",
+      "passage_id": "sqlite_json:p000",
+      "start": 197,
+      "end": 201,
+      "quote": "JSON",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "a4065cae7b93814019d0",
+      "passage_id": "sqlite_json:p001",
+      "start": 0,
+      "end": 6,
+      "quote": "SQLite",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c4d39b354bbb268ea17f",
+      "passage_id": "sqlite_json:p001",
+      "start": 9,
+      "end": 13,
+      "quote": "JSON",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c4d39b354bbb268ea17f",
+      "passage_id": "sqlite_json:p001",
+      "start": 81,
+      "end": 85,
+      "quote": "JSON",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "59b8bf01aceb0d86a1f1",
+      "passage_id": "sqlite_json:p001",
+      "start": 125,
+      "end": 129,
+      "quote": "FTS5",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c4d39b354bbb268ea17f",
+      "passage_id": "sqlite_json:p001",
+      "start": 159,
+      "end": 163,
+      "quote": "JSON",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "18f17c223c1df9b6c1aa",
+      "passage_id": "dart_language:p001",
+      "start": 0,
+      "end": 8,
+      "quote": "The Dart",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "198b4ca5b465a10ef753",
+      "passage_id": "dart_language:p001",
+      "start": 154,
+      "end": 158,
+      "quote": "NASA",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "982e9617193b737b331c",
+      "passage_id": "dart_language:p001",
+      "start": 161,
+      "end": 165,
+      "quote": "DART",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "37b5df599ba299c634bd",
+      "passage_id": "fixture_incident:p000",
+      "start": 0,
+      "end": 4,
+      "quote": "P-17",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "47977c5fb45c575c9398",
+      "passage_id": "fixture_incident:p000",
+      "start": 43,
+      "end": 57,
+      "quote": "North Facility",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "37b5df599ba299c634bd",
+      "passage_id": "fixture_incident:p001",
+      "start": 19,
+      "end": 23,
+      "quote": "P-17",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "37b5df599ba299c634bd",
+      "passage_id": "fixture_maintenance:p000",
+      "start": 27,
+      "end": 31,
+      "quote": "P-17",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "2751c4ca349aba8553cf",
+      "passage_id": "fixture_maintenance:p000",
+      "start": 72,
+      "end": 75,
+      "quote": "B-9",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "37b5df599ba299c634bd",
+      "passage_id": "fixture_maintenance:p001",
+      "start": 17,
+      "end": 21,
+      "quote": "P-17",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "2751c4ca349aba8553cf",
+      "passage_id": "fixture_maintenance:p001",
+      "start": 25,
+      "end": 28,
+      "quote": "B-9",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "2751c4ca349aba8553cf",
+      "passage_id": "fixture_recall:p000",
+      "start": 47,
+      "end": 50,
+      "quote": "B-9",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "2ac06560c1dfb5c2df17",
+      "passage_id": "fixture_decoy:p000",
+      "start": 0,
+      "end": 4,
+      "quote": "P-71",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "baf52ce3d34da2ac7d1a",
+      "passage_id": "fixture_decoy:p000",
+      "start": 50,
+      "end": 64,
+      "quote": "South Facility",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "eccc3111578f4c803eca",
+      "passage_id": "fixture_decoy:p000",
+      "start": 96,
+      "end": 100,
+      "quote": "B-90",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "37b5df599ba299c634bd",
+      "passage_id": "fixture_decoy:p001",
+      "start": 31,
+      "end": 35,
+      "quote": "P-17",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "2751c4ca349aba8553cf",
+      "passage_id": "fixture_decoy:p001",
+      "start": 45,
+      "end": 48,
+      "quote": "B-9",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "fb5c0bb2ad3f13054670",
+      "passage_id": "fixture_status_a:p000",
+      "start": 0,
+      "end": 16,
+      "quote": "The Delta Permit",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "fb5c0bb2ad3f13054670",
+      "passage_id": "fixture_status_b:p000",
+      "start": 0,
+      "end": 16,
+      "quote": "The Delta Permit",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "6e8ee93614e8ea032f92",
+      "passage_id": "fixture_arc_research:p000",
+      "start": 0,
+      "end": 26,
+      "quote": "The Aster Research Council",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "6e8ee93614e8ea032f92",
+      "passage_id": "fixture_arc_research:p000",
+      "start": 28,
+      "end": 31,
+      "quote": "ARC",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "6e8ee93614e8ea032f92",
+      "passage_id": "fixture_arc_research:p001",
+      "start": 0,
+      "end": 3,
+      "quote": "ARC",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c7b51c3215f38a982eca",
+      "passage_id": "fixture_arc_company:p000",
+      "start": 0,
+      "end": 29,
+      "quote": "The Atlantic Robotics Company",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c7b51c3215f38a982eca",
+      "passage_id": "fixture_arc_company:p000",
+      "start": 31,
+      "end": 34,
+      "quote": "ARC",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "c7b51c3215f38a982eca",
+      "passage_id": "fixture_arc_company:p001",
+      "start": 0,
+      "end": 3,
+      "quote": "ARC",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "9c4c602facc992edac68",
+      "passage_id": "fixture_control_pump:p000",
+      "start": 0,
+      "end": 16,
+      "quote": "The Control Unit",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "37b5df599ba299c634bd",
+      "passage_id": "fixture_control_pump:p000",
+      "start": 27,
+      "end": 31,
+      "quote": "P-17",
+      "ambiguous": false
+    },
+    {
+      "entity_id": "9c4c602facc992edac68",
+      "passage_id": "fixture_control_ship:p000",
+      "start": 0,
+      "end": 16,
+      "quote": "The Control Unit",
+      "ambiguous": false
+    }
+  ],
+  "explicit_aliases": [
+    {
+      "corpus": "news",
+      "alias": "DART",
+      "canonical": "Double Asteroid Redirection Test",
+      "passage_id": "nasa_impact:p000",
+      "start": 7,
+      "end": 46,
+      "quote": "Double Asteroid Redirection Test (DART)"
+    },
+    {
+      "corpus": "news",
+      "alias": "SLS",
+      "canonical": "Space Launch System",
+      "passage_id": "nasa_artemis:p000",
+      "start": 70,
+      "end": 95,
+      "quote": "Space Launch System (SLS)"
+    },
+    {
+      "corpus": "research",
+      "alias": "RAG",
+      "canonical": "Retrieval Augmented Generation",
+      "passage_id": "paper_rag:p000",
+      "start": 0,
+      "end": 36,
+      "quote": "Retrieval Augmented Generation (RAG)"
+    },
+    {
+      "corpus": "research",
+      "alias": "DPR",
+      "canonical": "Dense Passage Retrieval",
+      "passage_id": "paper_dpr:p000",
+      "start": 0,
+      "end": 29,
+      "quote": "Dense Passage Retrieval (DPR)"
+    },
+    {
+      "corpus": "research",
+      "alias": "SBERT",
+      "canonical": "Sentence BERT",
+      "passage_id": "paper_sbert:p000",
+      "start": 0,
+      "end": 21,
+      "quote": "Sentence BERT (SBERT)"
+    },
+    {
+      "corpus": "technical",
+      "alias": "WAL",
+      "canonical": "SQLite Write Ahead Logging",
+      "passage_id": "sqlite_wal:p000",
+      "start": 0,
+      "end": 32,
+      "quote": "SQLite Write Ahead Logging (WAL)"
+    },
+    {
+      "corpus": "synthetic",
+      "alias": "ARC",
+      "canonical": "The Aster Research Council",
+      "passage_id": "fixture_arc_research:p000",
+      "start": 0,
+      "end": 32,
+      "quote": "The Aster Research Council (ARC)"
+    },
+    {
+      "corpus": "synthetic",
+      "alias": "ARC",
+      "canonical": "The Atlantic Robotics Company",
+      "passage_id": "fixture_arc_company:p000",
+      "start": 0,
+      "end": 35,
+      "quote": "The Atlantic Robotics Company (ARC)"
+    }
+  ],
+  "passages": [
+    {
+      "id": "nasa_impact:p000",
+      "document_id": "nasa_impact",
+      "corpus": "news",
+      "text": "NASA's Double Asteroid Redirection Test (DART) spacecraft struck Dimorphos on September 26, 2022. Dimorphos is a small asteroid that circles the larger asteroid Didymos. The experiment tested whether deliberately striking an asteroid could change its motion.",
+      "start": 0,
+      "end": 258,
+      "source_url": "https://www.nasa.gov/news-release/nasas-dart-mission-hits-asteroid-in-first-ever-planetary-defense-test/",
+      "title": "DART strikes its target",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "nasa_impact:p001",
+      "document_id": "nasa_impact",
+      "corpus": "news",
+      "text": "Neither Dimorphos nor Didymos posed a threat to Earth. DART was a planetary defense demonstration using kinetic impact, rather than a mission to destroy an approaching asteroid.",
+      "start": 260,
+      "end": 437,
+      "source_url": "https://www.nasa.gov/news-release/nasas-dart-mission-hits-asteroid-in-first-ever-planetary-defense-test/",
+      "title": "DART strikes its target",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "nasa_initial:p000",
+      "document_id": "nasa_initial",
+      "corpus": "news",
+      "text": "NASA announced an initial DART result on October 11, 2022: the orbital period of Dimorphos around Didymos had decreased by 32 minutes. The reported period changed from 11 hours 55 minutes to 11 hours 23 minutes.",
+      "start": 0,
+      "end": 211,
+      "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+      "title": "Initial orbital change announcement",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "nasa_initial:p001",
+      "document_id": "nasa_initial",
+      "corpus": "news",
+      "text": "This early estimate came from observations following the spacecraft collision. The mission had demonstrated a measurable change in the motion of the target asteroid. The number is an early measurement, not a timeless specification.",
+      "start": 213,
+      "end": 444,
+      "source_url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+      "title": "Initial orbital change announcement",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "nasa_followup:p000",
+      "document_id": "nasa_followup",
+      "corpus": "news",
+      "text": "Later NASA reporting described a 33-minute reduction in the orbital period of Dimorphos following DART. The investigation used the impact to assess kinetic impact as a method for asteroid deflection.",
+      "start": 0,
+      "end": 199,
+      "source_url": "https://www.nasa.gov/science-research/planetary-science/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
+      "title": "Later DART science results",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "nasa_followup:p001",
+      "document_id": "nasa_followup",
+      "corpus": "news",
+      "text": "Material expelled from Dimorphos carried momentum away from the target. The recoil from this ejecta contributed to the change in motion, so the spacecraft's direct momentum alone did not describe the entire response.",
+      "start": 201,
+      "end": 417,
+      "source_url": "https://www.nasa.gov/science-research/planetary-science/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
+      "title": "Later DART science results",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "nasa_shape:p000",
+      "document_id": "nasa_shape",
+      "corpus": "news",
+      "text": "A later NASA study found that the DART collision changed both the orbit and shape of Dimorphos. The asteroid became more elongated, and its orbit around Didymos changed after the impact.",
+      "start": 0,
+      "end": 186,
+      "source_url": "https://www.nasa.gov/missions/dart/nasa-study-asteroids-orbit-shape-changed-after-dart-impact/",
+      "title": "Detailed orbital and shape analysis",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "nasa_shape:p001",
+      "document_id": "nasa_shape",
+      "corpus": "news",
+      "text": "The analysis described an initial orbital shortening of 32 minutes 42 seconds and subsequent evolution to a total shortening of 33 minutes 15 seconds. The settled orbital period was 11 hours 22 minutes 3 seconds. These figures describe different stages and precision from the early announcement.",
+      "start": 188,
+      "end": 483,
+      "source_url": "https://www.nasa.gov/missions/dart/nasa-study-asteroids-orbit-shape-changed-after-dart-impact/",
+      "title": "Detailed orbital and shape analysis",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "nasa_artemis:p000",
+      "document_id": "nasa_artemis",
+      "corpus": "news",
+      "text": "Artemis I was an uncrewed flight test of the Orion spacecraft and the Space Launch System (SLS) rocket. NASA launched the mission on November 16, 2022, and Orion returned to Earth on December 11, 2022.",
+      "start": 0,
+      "end": 201,
+      "source_url": "https://www.nasa.gov/mission/artemis-i/",
+      "title": "Artemis I lunar flight",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "nasa_artemis:p001",
+      "document_id": "nasa_artemis",
+      "corpus": "news",
+      "text": "The flight traveled around the Moon to test the integrated exploration systems. Its objectives included demonstrating Orion's heat shield during reentry and recovering the spacecraft. It was a lunar exploration test rather than the DART asteroid impact experiment.",
+      "start": 203,
+      "end": 467,
+      "source_url": "https://www.nasa.gov/mission/artemis-i/",
+      "title": "Artemis I lunar flight",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_rag:p000",
+      "document_id": "paper_rag",
+      "corpus": "research",
+      "text": "Retrieval Augmented Generation (RAG), studied by Patrick Lewis and colleagues, combines a pretrained sequence-to-sequence model with a retrievable index of Wikipedia passages. The design combines information stored in model parameters with external documents.",
+      "start": 0,
+      "end": 259,
+      "source_url": "https://arxiv.org/abs/2005.11401",
+      "title": "Retrieval augmented generation",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_rag:p001",
+      "document_id": "paper_rag",
+      "corpus": "research",
+      "text": "The retrieved material supplies context for generating responses to knowledge-intensive tasks. The work examines models that condition generation on retrieved passages and discusses provenance and updating external knowledge.",
+      "start": 261,
+      "end": 486,
+      "source_url": "https://arxiv.org/abs/2005.11401",
+      "title": "Retrieval augmented generation",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_dpr:p000",
+      "document_id": "paper_dpr",
+      "corpus": "research",
+      "text": "Dense Passage Retrieval (DPR), studied by Vladimir Karpukhin and colleagues, uses a dual encoder to represent questions and passages as dense vectors. Relevant passages can be found by comparing their vector representations.",
+      "start": 0,
+      "end": 224,
+      "source_url": "https://arxiv.org/abs/2004.04906",
+      "title": "Dense passage retrieval",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_dpr:p001",
+      "document_id": "paper_dpr",
+      "corpus": "research",
+      "text": "The work evaluates retrieval for open-domain question answering and compares learned dense retrieval with a BM25 lexical baseline. It studies selecting useful evidence passages; retrieval itself does not establish that a generated answer is correct.",
+      "start": 226,
+      "end": 475,
+      "source_url": "https://arxiv.org/abs/2004.04906",
+      "title": "Dense passage retrieval",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_graphrag:p000",
+      "document_id": "paper_graphrag",
+      "corpus": "research",
+      "text": "GraphRAG constructs an entity graph from a text collection and organizes it into communities. Summaries of those communities provide an intermediate representation for answering broad questions about the collection.",
+      "start": 0,
+      "end": 215,
+      "source_url": "https://arxiv.org/abs/2404.16130",
+      "title": "From local to global graph retrieval",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_graphrag:p001",
+      "document_id": "paper_graphrag",
+      "corpus": "research",
+      "text": "The method targets questions that require synthesizing themes across many documents. A question about the main themes in a large collection may need broader evidence than a few passages that resemble the question's wording.",
+      "start": 217,
+      "end": 440,
+      "source_url": "https://arxiv.org/abs/2404.16130",
+      "title": "From local to global graph retrieval",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_lightrag:p000",
+      "document_id": "paper_lightrag",
+      "corpus": "research",
+      "text": "LightRAG uses an extracted graph alongside vector representations for retrieval. Its two retrieval levels address specific entities and broader relationships or themes.",
+      "start": 0,
+      "end": 168,
+      "source_url": "https://arxiv.org/abs/2410.05779",
+      "title": "LightRAG graph and vector retrieval",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_lightrag:p001",
+      "document_id": "paper_lightrag",
+      "corpus": "research",
+      "text": "The LightRAG design includes incremental integration of new documents. The paper studies combining graph structure with retrieval so that related information from multiple passages can contribute to a response.",
+      "start": 170,
+      "end": 380,
+      "source_url": "https://arxiv.org/abs/2410.05779",
+      "title": "LightRAG graph and vector retrieval",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_sbert:p000",
+      "document_id": "paper_sbert",
+      "corpus": "research",
+      "text": "Sentence BERT (SBERT), introduced by Nils Reimers and Iryna Gurevych, produces sentence representations that can be compared using cosine similarity. Siamese and triplet network structures support efficient comparison of sentence meanings.",
+      "start": 0,
+      "end": 239,
+      "source_url": "https://arxiv.org/abs/1908.10084",
+      "title": "Sentence BERT embeddings",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "paper_sbert:p001",
+      "document_id": "paper_sbert",
+      "corpus": "research",
+      "text": "Encoding sentences separately makes similarity search more practical than jointly processing every possible sentence pair with BERT. The approach supports semantic similarity and clustering, including cases where related sentences use different wording.",
+      "start": 241,
+      "end": 494,
+      "source_url": "https://arxiv.org/abs/1908.10084",
+      "title": "Sentence BERT embeddings",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "sqlite_fts:p000",
+      "document_id": "sqlite_fts",
+      "corpus": "technical",
+      "text": "SQLite FTS5 provides full-text indexing and supports matching terms, phrases, prefixes, and nearby words. Applications query an FTS5 virtual table using the MATCH operator.",
+      "start": 0,
+      "end": 172,
+      "source_url": "https://sqlite.org/fts5.html",
+      "title": "SQLite full text search",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "sqlite_fts:p001",
+      "document_id": "sqlite_fts",
+      "corpus": "technical",
+      "text": "The bm25 function ranks matching rows. SQLite's FTS5 implementation returns smaller scores for better matches, so ascending score order puts stronger results first. This sign convention matters when implementing a search interface.",
+      "start": 174,
+      "end": 405,
+      "source_url": "https://sqlite.org/fts5.html",
+      "title": "SQLite full text search",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "sqlite_wal:p000",
+      "document_id": "sqlite_wal",
+      "corpus": "technical",
+      "text": "SQLite Write Ahead Logging (WAL) appends database changes to a separate log. A checkpoint subsequently transfers committed changes from that log into the main database file.",
+      "start": 0,
+      "end": 173,
+      "source_url": "https://sqlite.org/wal.html",
+      "title": "SQLite write ahead logging",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "sqlite_wal:p001",
+      "document_id": "sqlite_wal",
+      "corpus": "technical",
+      "text": "WAL allows readers and a writer to operate concurrently. It still permits only one writer at a time. The shared-memory coordination used by WAL requires processes to be on the same host; ordinary WAL is unsuitable for a network filesystem shared by different machines.",
+      "start": 175,
+      "end": 443,
+      "source_url": "https://sqlite.org/wal.html",
+      "title": "SQLite write ahead logging",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "sqlite_isolation:p000",
+      "document_id": "sqlite_isolation",
+      "corpus": "technical",
+      "text": "SQLite ordinarily prevents separate connections from seeing one another's uncommitted changes. Writes are serialized, so only one writer can modify the database at a time.",
+      "start": 0,
+      "end": 171,
+      "source_url": "https://sqlite.org/isolation.html",
+      "title": "SQLite transaction isolation",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "sqlite_isolation:p001",
+      "document_id": "sqlite_isolation",
+      "corpus": "technical",
+      "text": "In WAL mode, SQLite provides snapshot isolation: a reader continues to see the database snapshot from the beginning of its read transaction even if another connection commits changes. A later transaction can observe those committed changes.",
+      "start": 173,
+      "end": 413,
+      "source_url": "https://sqlite.org/isolation.html",
+      "title": "SQLite transaction isolation",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "sqlite_json:p000",
+      "document_id": "sqlite_json",
+      "corpus": "technical",
+      "text": "SQLite provides functions for creating, inspecting, and modifying JSON values. The json_extract function selects values using path expressions, while json_valid checks whether input is well-formed JSON under its selected rules.",
+      "start": 0,
+      "end": 227,
+      "source_url": "https://sqlite.org/json1.html",
+      "title": "SQLite JSON functions",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "sqlite_json:p001",
+      "document_id": "sqlite_json",
+      "corpus": "technical",
+      "text": "SQLite's JSON functionality works with structured values stored in the database. JSON processing is a different feature from FTS5 full-text retrieval; using a JSON function does not automatically create a text search index.",
+      "start": 229,
+      "end": 452,
+      "source_url": "https://sqlite.org/json1.html",
+      "title": "SQLite JSON functions",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "dart_language:p000",
+      "document_id": "dart_language",
+      "corpus": "technical",
+      "text": "Dart is a programming language used to build applications for multiple platforms. Its runtime options include native execution and compilation for web environments.",
+      "start": 0,
+      "end": 164,
+      "source_url": "https://dart.dev/overview",
+      "title": "Dart programming language",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "dart_language:p001",
+      "document_id": "dart_language",
+      "corpus": "technical",
+      "text": "The Dart language supports development workflows and deployment through different compilation approaches. The programming language shares a spelling with NASA's DART abbreviation, but those names refer to different things.",
+      "start": 166,
+      "end": 388,
+      "source_url": "https://dart.dev/overview",
+      "title": "Dart programming language",
+      "source_type": "source_derived_note"
+    },
+    {
+      "id": "fixture_incident:p000",
+      "document_id": "fixture_incident",
+      "corpus": "synthetic",
+      "text": "P-17 stopped during a pressure test at the North Facility on March 4. The incident report records a sudden vibration increase and an automatic shutdown.",
+      "start": 0,
+      "end": 152,
+      "source_url": "",
+      "title": "Pump shutdown report",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_incident:p001",
+      "document_id": "fixture_incident",
+      "corpus": "synthetic",
+      "text": "Operators isolated P-17 and requested an inspection. The report does not identify a failed component or assign a cause.",
+      "start": 154,
+      "end": 273,
+      "source_url": "",
+      "title": "Pump shutdown report",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_maintenance:p000",
+      "document_id": "fixture_maintenance",
+      "corpus": "synthetic",
+      "text": "The maintenance record for P-17 identifies a cracked bearing from batch B-9. Technicians replaced the bearing and retained the removed part for examination.",
+      "start": 0,
+      "end": 156,
+      "source_url": "",
+      "title": "Pump bearing inspection",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_maintenance:p001",
+      "document_id": "fixture_maintenance",
+      "corpus": "synthetic",
+      "text": "The record links P-17 to B-9 but does not conclude that a supplier defect caused the March 4 shutdown.",
+      "start": 158,
+      "end": 260,
+      "source_url": "",
+      "title": "Pump bearing inspection",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_recall:p000",
+      "document_id": "fixture_recall",
+      "corpus": "synthetic",
+      "text": "The supplier issued a recall for bearing batch B-9 because of a manufacturing defect. Customers were instructed to inspect equipment containing that batch.",
+      "start": 0,
+      "end": 155,
+      "source_url": "",
+      "title": "Supplier bearing recall",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_recall:p001",
+      "document_id": "fixture_recall",
+      "corpus": "synthetic",
+      "text": "The recall does not list individual pumps. Connecting the notice to an installed pump requires a separate maintenance or inventory record.",
+      "start": 157,
+      "end": 295,
+      "source_url": "",
+      "title": "Supplier bearing recall",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_decoy:p000",
+      "document_id": "fixture_decoy",
+      "corpus": "synthetic",
+      "text": "P-71 received a routine bearing inspection at the South Facility. Its bearing belonged to batch B-90 and passed inspection.",
+      "start": 0,
+      "end": 123,
+      "source_url": "",
+      "title": "Unrelated pump inspection",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_decoy:p001",
+      "document_id": "fixture_decoy",
+      "corpus": "synthetic",
+      "text": "The inspection did not concern P-17 or batch B-9. Similar equipment identifiers must not be treated as aliases.",
+      "start": 125,
+      "end": 236,
+      "source_url": "",
+      "title": "Unrelated pump inspection",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_status_a:p000",
+      "document_id": "fixture_status_a",
+      "corpus": "synthetic",
+      "text": "The Delta Permit review note dated April 2 states that the proposed storage site is approved for operation.",
+      "start": 0,
+      "end": 107,
+      "source_url": "",
+      "title": "Earlier permit status",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_status_a:p001",
+      "document_id": "fixture_status_a",
+      "corpus": "synthetic",
+      "text": "The note lists the approval status as approved. It does not specify an expiration date.",
+      "start": 109,
+      "end": 196,
+      "source_url": "",
+      "title": "Earlier permit status",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_status_b:p000",
+      "document_id": "fixture_status_b",
+      "corpus": "synthetic",
+      "text": "The Delta Permit review note dated April 2 states that the proposed storage site is not approved for operation.",
+      "start": 0,
+      "end": 111,
+      "source_url": "",
+      "title": "Conflicting permit status",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_status_b:p001",
+      "document_id": "fixture_status_b",
+      "corpus": "synthetic",
+      "text": "The note lists the approval status as rejected. This deliberately conflicts with another fictional review note bearing the same date; the corpus does not establish which note is authoritative.",
+      "start": 113,
+      "end": 305,
+      "source_url": "",
+      "title": "Conflicting permit status",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_arc_research:p000",
+      "document_id": "fixture_arc_research",
+      "corpus": "synthetic",
+      "text": "The Aster Research Council (ARC) funded a laboratory instrument project. Its grant supported measurement equipment for a university research team.",
+      "start": 0,
+      "end": 146,
+      "source_url": "",
+      "title": "Research council alias",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_arc_research:p001",
+      "document_id": "fixture_arc_research",
+      "corpus": "synthetic",
+      "text": "ARC is the abbreviation used by this research council. The note does not describe a robotics manufacturer.",
+      "start": 148,
+      "end": 254,
+      "source_url": "",
+      "title": "Research council alias",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_arc_company:p000",
+      "document_id": "fixture_arc_company",
+      "corpus": "synthetic",
+      "text": "The Atlantic Robotics Company (ARC) manufactured a warehouse robot. Its engineering team tested the robot's navigation software.",
+      "start": 0,
+      "end": 128,
+      "source_url": "",
+      "title": "Robotics company alias",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_arc_company:p001",
+      "document_id": "fixture_arc_company",
+      "corpus": "synthetic",
+      "text": "ARC is the abbreviation used by this company. The note does not describe a research funding council.",
+      "start": 130,
+      "end": 230,
+      "source_url": "",
+      "title": "Robotics company alias",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_control_pump:p000",
+      "document_id": "fixture_control_pump",
+      "corpus": "synthetic",
+      "text": "The Control Unit fitted to P-17 regulates pump speed. It is an electronic assembly installed inside the pump cabinet.",
+      "start": 0,
+      "end": 117,
+      "source_url": "",
+      "title": "Pump control unit",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_control_pump:p001",
+      "document_id": "fixture_control_pump",
+      "corpus": "synthetic",
+      "text": "This component is unique to the pump and has no relationship to any ship.",
+      "start": 119,
+      "end": 192,
+      "source_url": "",
+      "title": "Pump control unit",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_control_ship:p000",
+      "document_id": "fixture_control_ship",
+      "corpus": "synthetic",
+      "text": "The Control Unit aboard the fictional ship regulates navigation. It is a distinct electronic assembly installed on the bridge.",
+      "start": 0,
+      "end": 126,
+      "source_url": "",
+      "title": "Ship control unit",
+      "source_type": "synthetic_fixture"
+    },
+    {
+      "id": "fixture_control_ship:p001",
+      "document_id": "fixture_control_ship",
+      "corpus": "synthetic",
+      "text": "This component is unique to the ship and has no relationship to any pump.",
+      "start": 128,
+      "end": 201,
+      "source_url": "",
+      "title": "Ship control unit",
+      "source_type": "synthetic_fixture"
+    }
+  ],
+  "links": [
+    {
+      "a": "fixture_maintenance:p000",
+      "b": "fixture_recall:p000",
+      "entity_id": "2751c4ca349aba8553cf",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_maintenance:p000",
+      "b": "fixture_decoy:p001",
+      "entity_id": "2751c4ca349aba8553cf",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_maintenance:p001",
+      "b": "fixture_recall:p000",
+      "entity_id": "2751c4ca349aba8553cf",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_maintenance:p001",
+      "b": "fixture_decoy:p001",
+      "entity_id": "2751c4ca349aba8553cf",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_recall:p000",
+      "b": "fixture_decoy:p001",
+      "entity_id": "2751c4ca349aba8553cf",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_incident:p000",
+      "b": "fixture_maintenance:p000",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_incident:p000",
+      "b": "fixture_maintenance:p001",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_incident:p000",
+      "b": "fixture_decoy:p001",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_incident:p000",
+      "b": "fixture_control_pump:p000",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_incident:p001",
+      "b": "fixture_maintenance:p000",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_incident:p001",
+      "b": "fixture_maintenance:p001",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_incident:p001",
+      "b": "fixture_decoy:p001",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_incident:p001",
+      "b": "fixture_control_pump:p000",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_maintenance:p000",
+      "b": "fixture_decoy:p001",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_maintenance:p000",
+      "b": "fixture_control_pump:p000",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_maintenance:p001",
+      "b": "fixture_decoy:p001",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_maintenance:p001",
+      "b": "fixture_control_pump:p000",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_decoy:p001",
+      "b": "fixture_control_pump:p000",
+      "entity_id": "37b5df599ba299c634bd",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p000",
+      "b": "nasa_initial:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p000",
+      "b": "nasa_followup:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p000",
+      "b": "nasa_shape:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p000",
+      "b": "nasa_artemis:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_initial:p000",
+      "b": "nasa_followup:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_initial:p000",
+      "b": "nasa_shape:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_initial:p000",
+      "b": "nasa_artemis:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_followup:p000",
+      "b": "nasa_shape:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_followup:p000",
+      "b": "nasa_artemis:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_shape:p000",
+      "b": "nasa_artemis:p000",
+      "entity_id": "3b67d4c6b1ed5b353389",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p000",
+      "b": "sqlite_json:p001",
+      "entity_id": "59b8bf01aceb0d86a1f1",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p001",
+      "b": "sqlite_json:p001",
+      "entity_id": "59b8bf01aceb0d86a1f1",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_wal:p000",
+      "b": "sqlite_isolation:p001",
+      "entity_id": "83711b62aa295d002ded",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_wal:p001",
+      "b": "sqlite_isolation:p001",
+      "entity_id": "83711b62aa295d002ded",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_control_pump:p000",
+      "b": "fixture_control_ship:p000",
+      "entity_id": "9c4c602facc992edac68",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p000",
+      "b": "sqlite_wal:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p000",
+      "b": "sqlite_isolation:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p000",
+      "b": "sqlite_isolation:p001",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p000",
+      "b": "sqlite_json:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p000",
+      "b": "sqlite_json:p001",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p001",
+      "b": "sqlite_wal:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p001",
+      "b": "sqlite_isolation:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p001",
+      "b": "sqlite_isolation:p001",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p001",
+      "b": "sqlite_json:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_fts:p001",
+      "b": "sqlite_json:p001",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_wal:p000",
+      "b": "sqlite_isolation:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_wal:p000",
+      "b": "sqlite_isolation:p001",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_wal:p000",
+      "b": "sqlite_json:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_wal:p000",
+      "b": "sqlite_json:p001",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_isolation:p000",
+      "b": "sqlite_json:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_isolation:p000",
+      "b": "sqlite_json:p001",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_isolation:p001",
+      "b": "sqlite_json:p000",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "sqlite_isolation:p001",
+      "b": "sqlite_json:p001",
+      "entity_id": "a4065cae7b93814019d0",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p000",
+      "b": "nasa_initial:p000",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p000",
+      "b": "nasa_followup:p000",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p000",
+      "b": "nasa_shape:p000",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p000",
+      "b": "nasa_artemis:p001",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p001",
+      "b": "nasa_initial:p000",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p001",
+      "b": "nasa_followup:p000",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p001",
+      "b": "nasa_shape:p000",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_impact:p001",
+      "b": "nasa_artemis:p001",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_initial:p000",
+      "b": "nasa_followup:p000",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_initial:p000",
+      "b": "nasa_shape:p000",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_initial:p000",
+      "b": "nasa_artemis:p001",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_followup:p000",
+      "b": "nasa_shape:p000",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_followup:p000",
+      "b": "nasa_artemis:p001",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "nasa_shape:p000",
+      "b": "nasa_artemis:p001",
+      "entity_id": "b4f1a76faee59abdeae5",
+      "relation": "shared_entity_mention"
+    },
+    {
+      "a": "fixture_status_a:p000",
+      "b": "fixture_status_b:p000",
+      "entity_id": "fb5c0bb2ad3f13054670",
+      "relation": "shared_entity_mention"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "collection": "Primary-source manifest for original short notes",
+  "sources": [
+    {
+      "id": "nasa_impact",
+      "title": "DART strikes its target",
+      "url": "https://www.nasa.gov/news-release/nasas-dart-mission-hits-asteroid-in-first-ever-planetary-defense-test/",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": "2022-09-26"
+    },
+    {
+      "id": "nasa_initial",
+      "title": "Initial orbital change announcement",
+      "url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": "2022-10-11"
+    },
+    {
+      "id": "nasa_followup",
+      "title": "Later DART science results",
+      "url": "https://www.nasa.gov/science-research/planetary-science/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": "2023-03-01"
+    },
+    {
+      "id": "nasa_shape",
+      "title": "Detailed orbital and shape analysis",
+      "url": "https://www.nasa.gov/missions/dart/nasa-study-asteroids-orbit-shape-changed-after-dart-impact/",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": "2024-03-19"
+    },
+    {
+      "id": "nasa_artemis",
+      "title": "Artemis I lunar flight",
+      "url": "https://www.nasa.gov/mission/artemis-i/",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": ""
+    },
+    {
+      "id": "paper_rag",
+      "title": "Retrieval augmented generation",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": "2020-05-22"
+    },
+    {
+      "id": "paper_dpr",
+      "title": "Dense passage retrieval",
+      "url": "https://arxiv.org/abs/2004.04906",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": "2020-04-10"
+    },
+    {
+      "id": "paper_graphrag",
+      "title": "From local to global graph retrieval",
+      "url": "https://arxiv.org/abs/2404.16130",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": "2024-04-24"
+    },
+    {
+      "id": "paper_lightrag",
+      "title": "LightRAG graph and vector retrieval",
+      "url": "https://arxiv.org/abs/2410.05779",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": "2024-10-08"
+    },
+    {
+      "id": "paper_sbert",
+      "title": "Sentence BERT embeddings",
+      "url": "https://arxiv.org/abs/1908.10084",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": "2019-08-27"
+    },
+    {
+      "id": "sqlite_fts",
+      "title": "SQLite full text search",
+      "url": "https://sqlite.org/fts5.html",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": ""
+    },
+    {
+      "id": "sqlite_wal",
+      "title": "SQLite write ahead logging",
+      "url": "https://sqlite.org/wal.html",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": ""
+    },
+    {
+      "id": "sqlite_isolation",
+      "title": "SQLite transaction isolation",
+      "url": "https://sqlite.org/isolation.html",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": ""
+    },
+    {
+      "id": "sqlite_json",
+      "title": "SQLite JSON functions",
+      "url": "https://sqlite.org/json1.html",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": ""
+    },
+    {
+      "id": "dart_language",
+      "title": "Dart programming language",
+      "url": "https://dart.dev/overview",
+      "retrieved": "2026-11-27",
+      "rights": "Original brief paraphrase of linked primary source; original source remains at URL.",
+      "published": ""
+    }
+  ]
+}
