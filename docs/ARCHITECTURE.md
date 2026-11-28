@@ -4,12 +4,13 @@
 
 1. `data.py` reads UTF-8 JSONL or a folder of TXT, Markdown, and HTML. HTML scripts/styles are removed; other layout cleanup is intentionally basic. Binary PDFs, Office files, audio, and OCR need an external adapter.
 2. Paragraph boundaries and exact text offsets produce passages of at most 160 whitespace-separated words. Long paragraphs use fixed-size word windows without overlap. No invented page coordinates are added.
-3. `retrieval.py` builds BM25 and a distributional vector baseline: TF-IDF projected through truncated SVD into 16 dimensions (LSI). An optional Sentence Transformers backend supplies pretrained neural embeddings.
+3. `retrieval.py` builds BM25 with inverted postings and a distributional vector baseline. The original dense LSI uses 16 dimensions; the `sparse_lsi` backend uses sparse TF-IDF and 64-dimensional seeded randomized SVD without allocating the full term matrix. The external benchmarks use the latter. An optional Sentence Transformers backend supplies pretrained neural embeddings but was not run in the recorded experiments.
 4. `graph.py` extracts literal candidate names, acronyms, and identifiers, detects explicit long-name/acronym declarations, and records the exact mention spans. Unique explicit aliases are shared within a corpus. Ambiguous acronym expansions resolve only within a document when possible. Otherwise the mention remains document-scoped.
 5. Entity identity is namespaced by `corpus`. Cross-corpus homonyms cannot merge, at the cost of missing genuine cross-domain identity. Generic exact names within a corpus can still merge incorrectly; the audit includes this failure.
 6. Hybrid retrieval combines top-30 BM25 and semantic lists with RRF constant 60. The graph experiment starts from the top three hybrid seeds, traverses one shared-entity hop, downweights high-degree entities, filters very broad hubs, and fuses the expansion list with hybrid. All methods return the same top-k budget.
 7. Responses contain original passage text, document IDs, offsets, source URLs, scores, and optional graph paths. The evidence gate uses any lexical hit plus 25% query-term coverage across the leading candidates. It is deliberately weak and is measured as such.
 8. `evaluation.py` reads questions only after constructing the index. It calculates retrieval, evidence coverage, abstention, citation integrity, latency, and a selected-pair entity audit. It exports exact per-query predictions.
+9. `benchmarks.py` verifies pinned source files, indexes full MultiHop-RAG/SciFact corpora, then loads their external labels. It scores unique evidence-document coverage in top-5/top-10 passages and saves rankings, category results, gate errors, cost/timing and a deterministic review sample. The benchmark JSONL traces contain IDs and proof paths; resolve IDs against the saved index to inspect source text.
 
 ## Two separate stages
 
@@ -31,6 +32,6 @@ When model access is available, evaluate Graphify or another extractor behind th
 
 ## Scaling plan
 
-Dense SVD has an explicit 20-million-cell guard and is not a large-corpus backend. Replace it with a pretrained encoder plus an ANN index; use a sparse lexical index for BM25. Keep entity-to-passage adjacency rather than materializing all passage pairs. The JSON graph export's pair materialization is for this small experiment only. Add asynchronous jobs, versioned source hashes, dependency-based invalidation, source access filters, and cache keys including model/prompt versions before a shared deployment.
+Dense SVD retains its explicit 20-million-cell guard. The external runner now uses sparse-row randomized SVD and inverted lexical postings, and saves compact graph incidence information without quadratic passage-pair materialization. The CLI also omits pair materialization for indexes exceeding 1,000 passages. This supports the measured tens-of-thousands-of-passages experiments; it is not a million-document capacity claim. Query-time scoring still scans vector rows and sorts candidates. A production system should evaluate a pretrained encoder plus an ANN index, a resident lexical index, asynchronous jobs, source access filters and dependency-based invalidation.
 
 Use separate held-out evaluation data before tuning graph depth, seed count, fusion weights, entity merge thresholds, or abstention. The present defaults are recorded in code, and the recorded graph regressions are retained rather than tuned away.

@@ -1,0 +1,28 @@
+{
+  "multihop": {
+    "homepage": "https://huggingface.co/datasets/yixuantt/MultiHopRAG",
+    "paper": "https://arxiv.org/abs/2401.15391",
+    "license": "ODC-BY; original news content retains its own rights",
+    "expected_documents": 609,
+    "expected_queries": 2556,
+    "provenance": "Official author repository historical non-LFS blobs. SHA-256 values match the later release's LFS pointers, including the updated question file.",
+    "files": [
+      {"path": "corpus.json", "url": "https://raw.githubusercontent.com/yixuantt/MultiHop-RAG/652ce7107b1558fd934f882ac0d45d83cb534ea6/dataset/corpus.json", "sha256": "20b61b5ab84de84a927420c5d265b7ec8d859ae49980699958a787ade9e4d28f"},
+      {"path": "MultiHopRAG.json", "url": "https://raw.githubusercontent.com/yixuantt/MultiHop-RAG/ea283c4df1eeb58a08fcffdf0d6eca27c3947901/dataset/MultiHopRAG.json", "sha256": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff"}
+    ]
+  },
+  "scifact": {
+    "homepage": "https://huggingface.co/datasets/BeIR/scifact",
+    "official_download": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+    "paper": "https://aclanthology.org/2020.emnlp-main.609/",
+    "license": "CC-BY-SA-4.0 per BEIR dataset card",
+    "expected_documents": 5183,
+    "expected_queries": 300,
+    "provenance": "BEIR-format copy from a pinned public mirror. Verified blob bytes, row counts, identifiers, and qrel references; not independently byte-compared against the original BEIR ZIP. Only qrels/test.tsv queries are scored, not all 1109 queries.",
+    "files": [
+      {"path": "corpus.jsonl", "url": "https://raw.githubusercontent.com/Jonas-Gustafsson/retrieval-evaluation-thesis/c9420bc105273a72b78f2e3d644d2cfd0fb88e6d/data/raw/scifact/corpus.jsonl", "sha256": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6"},
+      {"path": "queries.jsonl", "url": "https://raw.githubusercontent.com/Jonas-Gustafsson/retrieval-evaluation-thesis/c9420bc105273a72b78f2e3d644d2cfd0fb88e6d/data/raw/scifact/queries.jsonl", "sha256": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313"},
+      {"path": "qrels/test.tsv", "url": "https://raw.githubusercontent.com/Jonas-Gustafsson/retrieval-evaluation-thesis/c9420bc105273a72b78f2e3d644d2cfd0fb88e6d/data/raw/scifact/qrels/test.tsv", "sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"}
+    ]
+  }
+}

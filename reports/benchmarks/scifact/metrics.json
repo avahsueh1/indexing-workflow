@@ -1,0 +1,432 @@
+{
+  "dataset": "scifact",
+  "created_utc": "2026-11-28T03:18:24.300269+00:00",
+  "index": {
+    "corpus_sha256": "d15a66996d09bbbf6d6a1199bf0ee7d7b89a301ff78ec7395a5bf46682ca05c6",
+    "document_count": 5183,
+    "passage_count": 9477,
+    "semantic_backend": "sparse_lsi",
+    "embedding_model": "TF-IDF + randomized SVD (64 dimensions; seed 42)",
+    "model_revision": null,
+    "max_words": 160,
+    "index_seconds": 5.946765700005926,
+    "paid_api_calls": 0,
+    "stage_seconds": {
+      "chunking": 0.5032399999909103,
+      "bm25": 1.0893398000043817,
+      "semantic": 3.394052699964959,
+      "graph": 0.8500003999797627
+    },
+    "api_cost_usd": 0,
+    "llm_input_tokens": 0,
+    "llm_output_tokens": 0,
+    "cost_scope": "No paid APIs used; excludes hardware, electricity, and labor."
+  },
+  "serialization_seconds": 1.5450436999672092,
+  "evaluation_seconds": 8.872359599976335,
+  "index_disk_bytes": 64374013,
+  "question_count": 300,
+  "question_types": {
+    "scientific_claim": 300
+  },
+  "source_manifest": {
+    "homepage": "https://huggingface.co/datasets/BeIR/scifact",
+    "official_download": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+    "paper": "https://aclanthology.org/2020.emnlp-main.609/",
+    "license": "CC-BY-SA-4.0 per BEIR dataset card",
+    "expected_documents": 5183,
+    "expected_queries": 300,
+    "provenance": "BEIR-format copy from a pinned public mirror. Verified blob bytes, row counts, identifiers, and qrel references; not independently byte-compared against the original BEIR ZIP. Only qrels/test.tsv queries are scored, not all 1109 queries.",
+    "files": [
+      {
+        "path": "corpus.jsonl",
+        "url": "https://raw.githubusercontent.com/Jonas-Gustafsson/retrieval-evaluation-thesis/c9420bc105273a72b78f2e3d644d2cfd0fb88e6d/data/raw/scifact/corpus.jsonl",
+        "sha256": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6"
+      },
+      {
+        "path": "queries.jsonl",
+        "url": "https://raw.githubusercontent.com/Jonas-Gustafsson/retrieval-evaluation-thesis/c9420bc105273a72b78f2e3d644d2cfd0fb88e6d/data/raw/scifact/queries.jsonl",
+        "sha256": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313"
+      },
+      {
+        "path": "qrels/test.tsv",
+        "url": "https://raw.githubusercontent.com/Jonas-Gustafsson/retrieval-evaluation-thesis/c9420bc105273a72b78f2e3d644d2cfd0fb88e6d/data/raw/scifact/qrels/test.tsv",
+        "sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+      }
+    ]
+  },
+  "protocol": {
+    "version": 1,
+    "status": "Fixed before the first benchmark scoring run; no tuning on either evaluation set",
+    "datasets": [
+      "multihop",
+      "scifact"
+    ],
+    "semantic_backend": "sparse_lsi",
+    "lsi_dimensions": 64,
+    "lsi_seed": 42,
+    "lsi_power_iterations": 2,
+    "lsi_oversamples": 16,
+    "max_words_per_passage": 160,
+    "methods": [
+      "bm25",
+      "semantic",
+      "hybrid",
+      "graph"
+    ],
+    "cutoffs": [
+      5,
+      10
+    ],
+    "rrf_k": 60,
+    "fusion_candidate_limit": 30,
+    "graph_seed_count": 3,
+    "graph_hops": 1,
+    "abstention_min_query_token_coverage": 0.25,
+    "evaluation_unit": "Top-k passages; unique gold documents covered within those passages",
+    "review_sampling": "15 MultiHop-RAG and 10 SciFact unique returned graph proof paths, ordered by SHA-256 of dataset/from/to/entity; no selection by success",
+    "bootstrap_seed": 42,
+    "bootstrap_repetitions": 2000,
+    "hotpotqa": "Not run. Distractor supplies 10 paragraphs per question; fullwiki requires corpus-wide retrieval. Never report one as the other."
+  },
+  "protocol_sha256": "69b3aacc351a626fc817cf9ec810feaefd75ef599eb5e1aa05001bf08efff4b8",
+  "runtime": {
+    "python": "3.14.5 (main, May 12 2026, 01:59:30)  [MINGW GCC UCRT 16.1.0 64 bit (AMD64)]",
+    "numpy": "2.4.6",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "metrics": {
+    "bm25": {
+      "5": {
+        "queries": 300,
+        "answerable": 300,
+        "unanswerable": 0,
+        "document_recall": 0.6863888888888889,
+        "all_gold_documents": 0.67,
+        "unique_gold_precision": 0.14733333333333334,
+        "novel_document_ndcg": 0.5973735348155472,
+        "abstention_recall": null,
+        "abstention_precision": 0.0,
+        "false_abstention_rate": 0.0033333333333333335,
+        "unsupported_accepted": 0,
+        "answerable_rejected": 1,
+        "median_query_ms": 2.2485500085167587,
+        "p95_query_ms": 3.905489973840304
+      },
+      "10": {
+        "queries": 300,
+        "answerable": 300,
+        "unanswerable": 0,
+        "document_recall": 0.7438333333333333,
+        "all_gold_documents": 0.7266666666666667,
+        "unique_gold_precision": 0.08166666666666667,
+        "novel_document_ndcg": 0.6178918753723998,
+        "abstention_recall": null,
+        "abstention_precision": 0.0,
+        "false_abstention_rate": 0.0033333333333333335,
+        "unsupported_accepted": 0,
+        "answerable_rejected": 1,
+        "median_query_ms": 2.2485500085167587,
+        "p95_query_ms": 3.905489973840304
+      }
+    },
+    "semantic": {
+      "5": {
+        "queries": 300,
+        "answerable": 300,
+        "unanswerable": 0,
+        "document_recall": 0.19744444444444445,
+        "all_gold_documents": 0.18333333333333332,
+        "unique_gold_precision": 0.046,
+        "novel_document_ndcg": 0.14582320325831155,
+        "abstention_recall": null,
+        "abstention_precision": 0.0,
+        "false_abstention_rate": 0.26666666666666666,
+        "unsupported_accepted": 0,
+        "answerable_rejected": 80,
+        "median_query_ms": 7.472250028513372,
+        "p95_query_ms": 10.0253749958938
+      },
+      "10": {
+        "queries": 300,
+        "answerable": 300,
+        "unanswerable": 0,
+        "document_recall": 0.2952222222222222,
+        "all_gold_documents": 0.2833333333333333,
+        "unique_gold_precision": 0.034333333333333334,
+        "novel_document_ndcg": 0.17854170311219514,
+        "abstention_recall": null,
+        "abstention_precision": 0.0,
+        "false_abstention_rate": 0.26666666666666666,
+        "unsupported_accepted": 0,
+        "answerable_rejected": 80,
+        "median_query_ms": 7.472250028513372,
+        "p95_query_ms": 10.0253749958938
+      }
+    },
+    "hybrid": {
+      "5": {
+        "queries": 300,
+        "answerable": 300,
+        "unanswerable": 0,
+        "document_recall": 0.5145555555555555,
+        "all_gold_documents": 0.49666666666666665,
+        "unique_gold_precision": 0.11133333333333334,
+        "novel_document_ndcg": 0.39443725820506736,
+        "abstention_recall": null,
+        "abstention_precision": 0.0,
+        "false_abstention_rate": 0.013333333333333334,
+        "unsupported_accepted": 0,
+        "answerable_rejected": 4,
+        "median_query_ms": 7.33464999939315,
+        "p95_query_ms": 10.527479983284138
+      },
+      "10": {
+        "queries": 300,
+        "answerable": 300,
+        "unanswerable": 0,
+        "document_recall": 0.6553888888888889,
+        "all_gold_documents": 0.6433333333333333,
+        "unique_gold_precision": 0.07166666666666667,
+        "novel_document_ndcg": 0.44196493324983577,
+        "abstention_recall": null,
+        "abstention_precision": 0.0,
+        "false_abstention_rate": 0.013333333333333334,
+        "unsupported_accepted": 0,
+        "answerable_rejected": 4,
+        "median_query_ms": 7.33464999939315,
+        "p95_query_ms": 10.527479983284138
+      }
+    },
+    "graph": {
+      "5": {
+        "queries": 300,
+        "answerable": 300,
+        "unanswerable": 0,
+        "document_recall": 0.3877777777777778,
+        "all_gold_documents": 0.37,
+        "unique_gold_precision": 0.084,
+        "novel_document_ndcg": 0.2386469164626948,
+        "abstention_recall": null,
+        "abstention_precision": 0.0,
+        "false_abstention_rate": 0.05,
+        "unsupported_accepted": 0,
+        "answerable_rejected": 15,
+        "median_query_ms": 8.860050002112985,
+        "p95_query_ms": 12.55172998062335
+      },
+      "10": {
+        "queries": 300,
+        "answerable": 300,
+        "unanswerable": 0,
+        "document_recall": 0.5592777777777778,
+        "all_gold_documents": 0.54,
+        "unique_gold_precision": 0.06066666666666667,
+        "novel_document_ndcg": 0.29429023131436954,
+        "abstention_recall": null,
+        "abstention_precision": 0.0,
+        "false_abstention_rate": 0.05,
+        "unsupported_accepted": 0,
+        "answerable_rejected": 15,
+        "median_query_ms": 8.860050002112985,
+        "p95_query_ms": 12.55172998062335
+      }
+    }
+  },
+  "by_category": {
+    "scientific_claim": {
+      "bm25": {
+        "5": {
+          "queries": 300,
+          "answerable": 300,
+          "unanswerable": 0,
+          "document_recall": 0.6863888888888889,
+          "all_gold_documents": 0.67,
+          "unique_gold_precision": 0.14733333333333334,
+          "novel_document_ndcg": 0.5973735348155472,
+          "abstention_recall": null,
+          "abstention_precision": 0.0,
+          "false_abstention_rate": 0.0033333333333333335,
+          "unsupported_accepted": 0,
+          "answerable_rejected": 1,
+          "median_query_ms": 2.2485500085167587,
+          "p95_query_ms": 3.905489973840304
+        },
+        "10": {
+          "queries": 300,
+          "answerable": 300,
+          "unanswerable": 0,
+          "document_recall": 0.7438333333333333,
+          "all_gold_documents": 0.7266666666666667,
+          "unique_gold_precision": 0.08166666666666667,
+          "novel_document_ndcg": 0.6178918753723998,
+          "abstention_recall": null,
+          "abstention_precision": 0.0,
+          "false_abstention_rate": 0.0033333333333333335,
+          "unsupported_accepted": 0,
+          "answerable_rejected": 1,
+          "median_query_ms": 2.2485500085167587,
+          "p95_query_ms": 3.905489973840304
+        }
+      },
+      "semantic": {
+        "5": {
+          "queries": 300,
+          "answerable": 300,
+          "unanswerable": 0,
+          "document_recall": 0.19744444444444445,
+          "all_gold_documents": 0.18333333333333332,
+          "unique_gold_precision": 0.046,
+          "novel_document_ndcg": 0.14582320325831155,
+          "abstention_recall": null,
+          "abstention_precision": 0.0,
+          "false_abstention_rate": 0.26666666666666666,
+          "unsupported_accepted": 0,
+          "answerable_rejected": 80,
+          "median_query_ms": 7.472250028513372,
+          "p95_query_ms": 10.0253749958938
+        },
+        "10": {
+          "queries": 300,
+          "answerable": 300,
+          "unanswerable": 0,
+          "document_recall": 0.2952222222222222,
+          "all_gold_documents": 0.2833333333333333,
+          "unique_gold_precision": 0.034333333333333334,
+          "novel_document_ndcg": 0.17854170311219514,
+          "abstention_recall": null,
+          "abstention_precision": 0.0,
+          "false_abstention_rate": 0.26666666666666666,
+          "unsupported_accepted": 0,
+          "answerable_rejected": 80,
+          "median_query_ms": 7.472250028513372,
+          "p95_query_ms": 10.0253749958938
+        }
+      },
+      "hybrid": {
+        "5": {
+          "queries": 300,
+          "answerable": 300,
+          "unanswerable": 0,
+          "document_recall": 0.5145555555555555,
+          "all_gold_documents": 0.49666666666666665,
+          "unique_gold_precision": 0.11133333333333334,
+          "novel_document_ndcg": 0.39443725820506736,
+          "abstention_recall": null,
+          "abstention_precision": 0.0,
+          "false_abstention_rate": 0.013333333333333334,
+          "unsupported_accepted": 0,
+          "answerable_rejected": 4,
+          "median_query_ms": 7.33464999939315,
+          "p95_query_ms": 10.527479983284138
+        },
+        "10": {
+          "queries": 300,
+          "answerable": 300,
+          "unanswerable": 0,
+          "document_recall": 0.6553888888888889,
+          "all_gold_documents": 0.6433333333333333,
+          "unique_gold_precision": 0.07166666666666667,
+          "novel_document_ndcg": 0.44196493324983577,
+          "abstention_recall": null,
+          "abstention_precision": 0.0,
+          "false_abstention_rate": 0.013333333333333334,
+          "unsupported_accepted": 0,
+          "answerable_rejected": 4,
+          "median_query_ms": 7.33464999939315,
+          "p95_query_ms": 10.527479983284138
+        }
+      },
+      "graph": {
+        "5": {
+          "queries": 300,
+          "answerable": 300,
+          "unanswerable": 0,
+          "document_recall": 0.3877777777777778,
+          "all_gold_documents": 0.37,
+          "unique_gold_precision": 0.084,
+          "novel_document_ndcg": 0.2386469164626948,
+          "abstention_recall": null,
+          "abstention_precision": 0.0,
+          "false_abstention_rate": 0.05,
+          "unsupported_accepted": 0,
+          "answerable_rejected": 15,
+          "median_query_ms": 8.860050002112985,
+          "p95_query_ms": 12.55172998062335
+        },
+        "10": {
+          "queries": 300,
+          "answerable": 300,
+          "unanswerable": 0,
+          "document_recall": 0.5592777777777778,
+          "all_gold_documents": 0.54,
+          "unique_gold_precision": 0.06066666666666667,
+          "novel_document_ndcg": 0.29429023131436954,
+          "abstention_recall": null,
+          "abstention_precision": 0.0,
+          "false_abstention_rate": 0.05,
+          "unsupported_accepted": 0,
+          "answerable_rejected": 15,
+          "median_query_ms": 8.860050002112985,
+          "p95_query_ms": 12.55172998062335
+        }
+      }
+    }
+  },
+  "graph_vs_hybrid": {
+    "5": {
+      "document_recall": {
+        "graph_minus_hybrid": -0.12677777777777777,
+        "query_bootstrap_95_percent_interval": [
+          -0.1799472222222222,
+          -0.07400000000000001
+        ],
+        "wins": 19,
+        "ties": 222,
+        "losses": 59
+      },
+      "all_gold_documents": {
+        "graph_minus_hybrid": -0.12666666666666668,
+        "query_bootstrap_95_percent_interval": [
+          -0.18,
+          -0.07666666666666666
+        ],
+        "wins": 16,
+        "ties": 230,
+        "losses": 54
+      }
+    },
+    "10": {
+      "document_recall": {
+        "graph_minus_hybrid": -0.0961111111111111,
+        "query_bootstrap_95_percent_interval": [
+          -0.14223611111111115,
+          -0.05055555555555556
+        ],
+        "wins": 14,
+        "ties": 240,
+        "losses": 46
+      },
+      "all_gold_documents": {
+        "graph_minus_hybrid": -0.10333333333333333,
+        "query_bootstrap_95_percent_interval": [
+          -0.15666666666666668,
+          -0.06
+        ],
+        "wins": 13,
+        "ties": 243,
+        "losses": 44
+      }
+    }
+  },
+  "citation_integrity": 1.0,
+  "citation_count": 12000,
+  "distinct_returned_graph_paths": 1868,
+  "metric_scope": "Unique gold documents in top-k passages. Does not establish passage entailment or answer correctness.",
+  "cost": {
+    "paid_api_calls": 0,
+    "api_usd": 0,
+    "llm_tokens": 0,
+    "excludes": "hardware, electricity, data transfer, development and review labor"
+  }
+}

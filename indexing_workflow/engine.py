@@ -2,14 +2,16 @@ from __future__ import annotations
 
 from dataclasses import asdict
 import json
+import os
 from pathlib import Path
 import time
 
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np
 
 from .data import make_passages, corpus_hash, read_documents
 from .graph import EvidenceGraph
-from .retrieval import BM25, LSI, Neural, ranked, rrf, tokens
+from .retrieval import BM25, LSI, SparseLSI, Neural, ranked, rrf, tokens
 
 
 class Engine:
@@ -18,36 +20,47 @@ class Engine:
         self.documents = documents
         self.passages = make_passages(documents, max_words)
         texts = [p.text for p in self.passages]
+        chunk_seconds = time.perf_counter() - start
+        stage = time.perf_counter()
         self.bm25 = BM25(texts)
+        lexical_seconds = time.perf_counter() - stage
         self.semantic_name = semantic
+        stage = time.perf_counter()
         if semantic == "lsi":
             self.semantic = LSI(texts)
+        elif semantic == "sparse_lsi":
+            self.semantic = SparseLSI(texts)
         elif semantic == "neural":
             self.semantic = Neural(texts, model or "sentence-transformers/all-MiniLM-L6-v2", revision)
         else:
-            raise ValueError("semantic must be lsi or neural")
+            raise ValueError("semantic must be lsi, sparse_lsi or neural")
+        semantic_seconds = time.perf_counter() - stage
+        stage = time.perf_counter()
         self.graph = EvidenceGraph(self.passages)
+        graph_seconds = time.perf_counter() - stage
         self.metadata = {"corpus_sha256": corpus_hash(documents), "document_count": len(documents),
                          "passage_count": len(self.passages), "semantic_backend": semantic,
-                         "embedding_model": (model or "sentence-transformers/all-MiniLM-L6-v2") if semantic == "neural" else "TF-IDF + truncated SVD (16 dimensions)",
+                         "embedding_model": (model or "sentence-transformers/all-MiniLM-L6-v2") if semantic == "neural" else ("TF-IDF + randomized SVD (64 dimensions; seed 42)" if semantic == "sparse_lsi" else "TF-IDF + truncated SVD (16 dimensions)"),
                          "model_revision": revision, "max_words": max_words,
                          "index_seconds": time.perf_counter() - start, "paid_api_calls": 0,
+                         "stage_seconds": {"chunking": chunk_seconds, "bm25": lexical_seconds,
+                                           "semantic": semantic_seconds, "graph": graph_seconds},
                          "api_cost_usd": 0, "llm_input_tokens": 0, "llm_output_tokens": 0,
                          "cost_scope": "No paid APIs used; excludes hardware, electricity, and labor."}
 
-    def save(self, directory):
+    def save(self, directory, include_graph_links=True):
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
         (directory / "documents.jsonl").write_text("".join(json.dumps(asdict(d), ensure_ascii=False) + "\n" for d in self.documents), encoding="utf-8")
         state = {"schema_version": 1, "metadata": self.metadata}
-        if self.semantic_name == "lsi":
+        if self.semantic_name in {"lsi", "sparse_lsi"}:
             state["vocab"] = self.semantic.vocab
             np.savez_compressed(directory / "vectors.npz", idf=self.semantic.idf,
                                 components=self.semantic.components, vectors=self.semantic.vectors)
         else:
             np.savez_compressed(directory / "vectors.npz", vectors=self.semantic.vectors)
         (directory / "state.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
-        (directory / "graph.json").write_text(json.dumps(self.graph.export(), indent=2), encoding="utf-8")
+        (directory / "graph.json").write_text(json.dumps(self.graph.export(include_graph_links), indent=2), encoding="utf-8")
 
     @classmethod
     def load(cls, directory):
@@ -65,8 +78,9 @@ class Engine:
         obj.graph = EvidenceGraph(obj.passages)
         obj.semantic_name = obj.metadata["semantic_backend"]
         with np.load(directory / "vectors.npz", allow_pickle=False) as arrays:
-            if obj.semantic_name == "lsi":
-                obj.semantic = LSI.__new__(LSI)
+            if obj.semantic_name in {"lsi", "sparse_lsi"}:
+                backend = SparseLSI if obj.semantic_name == "sparse_lsi" else LSI
+                obj.semantic = backend.__new__(backend)
                 obj.semantic.vocab = state["vocab"]
                 obj.semantic.idf = arrays["idf"].copy()
                 obj.semantic.components = arrays["components"].copy()

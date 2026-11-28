@@ -32,14 +32,20 @@ class BM25:
         self.avg_length = sum(self.lengths) / max(1, len(texts)) or 1
         df = Counter(t for c in self.counts for t in c)
         self.idf = {t: math.log(1 + (len(texts) - n + .5) / (n + .5)) for t, n in df.items()}
+        postings = {}
+        for i, counts in enumerate(self.counts):
+            for term, f in counts.items():
+                value = self.idf[term] * f * 2.5 / (f + 1.5 * (.25 + .75 * self.lengths[i] / self.avg_length))
+                postings.setdefault(term, []).append((i, value))
+        self.postings = {term: (np.array([i for i, _ in rows], dtype=np.int64),
+                                np.array([v for _, v in rows])) for term, rows in postings.items()}
 
     def scores(self, query):
         scores = np.zeros(len(self.counts))
-        for term in set(tokens(query)):
-            for i, counts in enumerate(self.counts):
-                f = counts.get(term, 0)
-                if f:
-                    scores[i] += self.idf.get(term, 0) * f * 2.5 / (f + 1.5 * (.25 + .75 * self.lengths[i] / self.avg_length))
+        for term in sorted(set(tokens(query))):
+            if term in self.postings:
+                indices, values = self.postings[term]
+                scores[indices] += values
         return scores
 
 
@@ -78,6 +84,57 @@ class LSI:
     def scores(self, query):
         q = self._normalize(self._matrix([Counter(tokens(query))]) @ self.components)
         return self.vectors @ q[0]
+
+
+class SparseLSI(LSI):
+    """Sparse-row TF-IDF and seeded randomized SVD, requiring only NumPy.
+
+    Stores nonzero term weights and O((passages + vocabulary) * rank) arrays,
+    never the full passages-by-vocabulary matrix. No pretrained model or labels.
+    """
+    def __init__(self, texts, dimensions=64, seed=42, power_iterations=2, oversamples=16):
+        if not texts or dimensions < 1:
+            raise ValueError("Sparse LSI needs documents and positive dimensions")
+        counts = [Counter(tokens(t)) for t in texts]
+        df = Counter(t for c in counts for t in c)
+        self.vocab = {t: i for i, t in enumerate(sorted(df))}
+        self.idf = np.array([math.log((1 + len(texts)) / (1 + df[t])) + 1 for t in self.vocab])
+        if not self.vocab:
+            self.components = np.zeros((0, 1))
+            self.vectors = np.zeros((len(texts), 1))
+            return
+        rows = []
+        for count in counts:
+            indices = np.array([self.vocab[t] for t in count], dtype=np.int64)
+            values = np.array([(1 + math.log(f)) * self.idf[self.vocab[t]] for t, f in count.items()])
+            values /= max(float(np.linalg.norm(values)), 1e-12)
+            rows.append((indices, values))
+        width = min(dimensions + oversamples, len(texts), len(self.vocab))
+        def multiply(right):
+            return np.array([values @ right[indices] for indices, values in rows])
+        def transpose_multiply(right):
+            result = np.zeros((len(self.vocab), right.shape[1]))
+            for i, (indices, values) in enumerate(rows):
+                result[indices] += values[:, None] * right[i]
+            return result
+        rng = np.random.default_rng(seed)
+        q, _ = np.linalg.qr(multiply(rng.standard_normal((len(self.vocab), width))), mode="reduced")
+        for _ in range(power_iterations):
+            z, _ = np.linalg.qr(transpose_multiply(q), mode="reduced")
+            q, _ = np.linalg.qr(multiply(z), mode="reduced")
+        _, _, vt = np.linalg.svd(transpose_multiply(q).T, full_matrices=False)
+        self.components = vt[:min(dimensions, width)].T
+        self.vectors = self._normalize(multiply(self.components))
+
+    def scores(self, query):
+        count = Counter(t for t in tokens(query) if t in self.vocab)
+        if not count:
+            return np.zeros(len(self.vectors))
+        indices = [self.vocab[t] for t in count]
+        weights = np.array([(1 + math.log(f)) * self.idf[self.vocab[t]] for t, f in count.items()])
+        vector = weights @ self.components[indices]
+        vector /= max(float(np.linalg.norm(vector)), 1e-12)
+        return self.vectors @ vector
 
 
 class Neural:

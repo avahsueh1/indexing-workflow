@@ -11,3 +11,4 @@ dist/
 data/raw/
 artifacts/
 .cache/
+reports/benchmarks/*/predictions.jsonl

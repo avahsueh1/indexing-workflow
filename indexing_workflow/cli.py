@@ -15,7 +15,7 @@ def main(argv=None):
     for name in ("index", "evaluate"):
         p = sub.add_parser(name)
         p.add_argument("--input", default="data/corpus.jsonl")
-        p.add_argument("--semantic", choices=["lsi", "neural"], default="lsi")
+        p.add_argument("--semantic", choices=["lsi", "sparse_lsi", "neural"], default="lsi")
         p.add_argument("--model", default=None)
         p.add_argument("--revision", default=None)
         p.add_argument("--out", default="artifacts/index" if name == "index" else "reports/latest")
@@ -36,7 +36,7 @@ def main(argv=None):
         if args.command in {"index", "evaluate"}:
             engine = Engine(read_documents(args.input), semantic=args.semantic, model=args.model, revision=args.revision)
             if args.command == "index":
-                engine.save(args.out)
+                engine.save(args.out, include_graph_links=len(engine.passages) <= 1000)
                 output = engine.metadata
             else:
                 result = evaluate(engine, args.questions, args.link_audit, args.out, args.top_k)

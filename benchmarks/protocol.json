@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "status": "Fixed before the first benchmark scoring run; no tuning on either evaluation set",
+  "datasets": ["multihop", "scifact"],
+  "semantic_backend": "sparse_lsi",
+  "lsi_dimensions": 64,
+  "lsi_seed": 42,
+  "lsi_power_iterations": 2,
+  "lsi_oversamples": 16,
+  "max_words_per_passage": 160,
+  "methods": ["bm25", "semantic", "hybrid", "graph"],
+  "cutoffs": [5, 10],
+  "rrf_k": 60,
+  "fusion_candidate_limit": 30,
+  "graph_seed_count": 3,
+  "graph_hops": 1,
+  "abstention_min_query_token_coverage": 0.25,
+  "evaluation_unit": "Top-k passages; unique gold documents covered within those passages",
+  "review_sampling": "15 MultiHop-RAG and 10 SciFact unique returned graph proof paths, ordered by SHA-256 of dataset/from/to/entity; no selection by success",
+  "bootstrap_seed": 42,
+  "bootstrap_repetitions": 2000,
+  "hotpotqa": "Not run. Distractor supplies 10 paragraphs per question; fullwiki requires corpus-wide retrieval. Never report one as the other."
+}

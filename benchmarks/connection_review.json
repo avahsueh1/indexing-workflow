@@ -1,0 +1,808 @@
+{
+  "reviewer": "Assistant close reading of the sampled source passages; not independent human adjudication",
+  "sampling": "Fixed protocol: 15 news + 10 scientific directed returned proof paths by SHA-256 order, without filtering on outcome. One scientific pair is present in both directions.",
+  "scope": "Entity identity/extraction and whether the target adds evidence for the specific query. A useful target need not answer every part. Partial means related context or incomplete support. Unsupported means the inspected target does not establish the requested connection. No scientific claim truth assessment.",
+  "reviewed_paths": 25,
+  "distinct_undirected_pairs": 24,
+  "entity_resolution_counts": {
+    "correct_shared_entity": 16,
+    "incorrect_alias": 1,
+    "generic_role": 1,
+    "generic_concept": 2,
+    "malformed_entity_label": 1,
+    "non_entity_heading": 1,
+    "fragment_identifier": 2,
+    "generic_statistic": 1
+  },
+  "target_usefulness_counts": {
+    "unsupported": 17,
+    "useful": 4,
+    "partial": 4
+  },
+  "alias_error_trace": {
+    "passage_id": "mhr-0535:p012",
+    "observed_text": "Date Kickoff (ET)",
+    "incorrect_canonical": "Date Kickoff",
+    "alias": "ET"
+  },
+  "cases": [
+    {
+      "id": "multihop-01",
+      "sample_key": "000295b8d0071a6db7b216d4fee78790e61197e5db1fb19e4b34c9e33a700a2a",
+      "dataset": "multihop",
+      "question_id": "mhr-q1204",
+      "entity": "buffalo bills",
+      "entity_labels": [
+        "Buffalo Bills"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "Both mentions identify the Buffalo Bills, but a Trump financing allegation and a league standings entry do not address the Bankman-Fried question.",
+      "origin": {
+        "id": "mhr-0529:p025",
+        "document_id": "mhr-0529",
+        "title": "Donald Trump defrauded banks with 'fantasy' to build his real estate empire, judge rules in a major repudiation against the former president",
+        "source_url": "https://fortune.com/2023/09/26/donald-trump-fraud-banks-insurers-real-estate-judge-new-york/",
+        "start": 6629,
+        "end": 6969,
+        "text_sha256": "21b46256e61266629fedb9f686670acddb71d08624ad09b7b6890e89cd7878c0"
+      },
+      "target": {
+        "id": "mhr-0040:p015",
+        "document_id": "mhr-0040",
+        "title": "NFL standings: Updated AFC, NFC playoff picture for Week 13 of 2023 season",
+        "source_url": "https://www.sportingnews.com/us/nfl/news/nfl-standings-2023-playoff-picture-week-13/d51dfe0fbd879c7a1bbadb06",
+        "start": 3140,
+        "end": 3163,
+        "text_sha256": "ebe8c2c849d69800e556a59e7390c721b4a5feb2804d51cb8497b0bda4c15011"
+      }
+    },
+    {
+      "id": "multihop-02",
+      "sample_key": "000c792482d8b005cf23534b4a756d3ba8538c5870a9725ea43f53866975dbb1",
+      "dataset": "multihop",
+      "question_id": "mhr-q1445",
+      "entity": "date kickoff",
+      "entity_labels": [
+        "Date Kickoff",
+        "ET"
+      ],
+      "entity_resolution": "incorrect_alias",
+      "target_usefulness": "useful",
+      "reason": "Both excerpts identify Valve and the same Steam Deck release date, so the target is useful. However ET is globally canonicalized to Date Kickoff after misreading a football table heading as an acronym definition; this is not a valid expansion of Eastern Time.",
+      "origin": {
+        "id": "mhr-0169:p028",
+        "document_id": "mhr-0169",
+        "title": "Steam Deck OLED review: It's just better",
+        "source_url": "https://www.engadget.com/steam-deck-oled-review-its-just-better-180038030.html?src=rss",
+        "start": 7371,
+        "end": 7920,
+        "text_sha256": "c9f2a3bde6cb03c272ae51e8dafc00d86f874540b9ceecaab353f297f9fe8e8b"
+      },
+      "target": {
+        "id": "mhr-0524:p017",
+        "document_id": "mhr-0524",
+        "title": "The Steam Deck OLED arrives November 16 with an improved screen and longer battery life",
+        "source_url": "https://www.engadget.com/the-steam-deck-oled-arrives-november-16-with-an-improved-screen-and-longer-battery-life-180032945.html?src=rss",
+        "start": 5885,
+        "end": 6102,
+        "text_sha256": "af893e2d86e93f237fd52c4ae32ea5199f6d67660fb855cbc569d5faecde2b44"
+      }
+    },
+    {
+      "id": "multihop-03",
+      "sample_key": "0010a4467ba9b2cbf5ba2188ff142aaac0c182c789b17051093e3401106c4390",
+      "dataset": "multihop",
+      "question_id": "mhr-q0041",
+      "entity": "all blacks",
+      "entity_labels": [
+        "All Blacks"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "The same rugby team is mentioned, but the target concerns disciplinary decisions in a different match and adds no evidence for the specified Argentina results or reporting dates.",
+      "origin": {
+        "id": "mhr-0023:p018",
+        "document_id": "mhr-0023",
+        "title": "‘It happens’: All Blacks defend star centre after spray as Cheika heaps pressure on ‘favourites’ New Zealand",
+        "source_url": "https://www.theroar.com.au/2023/10/19/it-happens-all-blacks-defend-star-centre-after-spray-as-cheika-heaps-pressure-on-favourites-new-zealand/",
+        "start": 2667,
+        "end": 2795,
+        "text_sha256": "44521712476cba3d00d52809e91169eaa6e42146254cc8569fb860319de761b4"
+      },
+      "target": {
+        "id": "mhr-0022:p006",
+        "document_id": "mhr-0022",
+        "title": "THE GREATEST! Boks beat All Blacks in instant classic to claim record FOURTH RWC in controversial, dramatic final",
+        "source_url": "https://www.theroar.com.au/2023/10/29/the-greatest-boks-beat-all-blacks-in-instant-classic-to-claim-record-fourth-rwc-in-controversial-dramatic-final/",
+        "start": 1090,
+        "end": 1396,
+        "text_sha256": "4ff52877264d6191794fa03fbf2e5a920b94309d92b17a9826cceeb83288e73b"
+      }
+    },
+    {
+      "id": "multihop-04",
+      "sample_key": "001c319f4478ce82f9448117b016326a99fc63b9c087a2dcdf165d5ce7b30a06",
+      "dataset": "multihop",
+      "question_id": "mhr-q0282",
+      "entity": "adamschefter",
+      "entity_labels": [
+        "AdamSchefter"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "The reporter handle is the same. Player availability for a November 19 game does not establish the requested comparison of offensive performance on November 13 and 27.",
+      "origin": {
+        "id": "mhr-0144:p106",
+        "document_id": "mhr-0144",
+        "title": "Bears vs. Vikings live score, updates, highlights from NFL 'Monday Night Football' game",
+        "source_url": "https://www.sportingnews.com/us/nfl/news/bears-vikings-live-score-highlights-monday-night-football/9e0ddaf702f99e7aec9645db",
+        "start": 16111,
+        "end": 16251,
+        "text_sha256": "9b847bf5c097b64dde48a1b0d4ed8a3aab8676ae6e1ae303dba65efd51d02743"
+      },
+      "target": {
+        "id": "mhr-0037:p072",
+        "document_id": "mhr-0037",
+        "title": "Vikings vs. Broncos live score, updates, highlights from NFL 'Sunday Night Football' game",
+        "source_url": "https://www.sportingnews.com/us/nfl/news/vikings-broncos-score-highlights-sunday-night-football/769a666fb9639b096c22b356",
+        "start": 12163,
+        "end": 12282,
+        "text_sha256": "5753fc2619743c40526c91daf0977ad539b617290eb1a54f797d96d61dd025a3"
+      }
+    },
+    {
+      "id": "multihop-05",
+      "sample_key": "0036dbb680ef2f8aba0a432ea9f201222369646b498e5d9d79b1091de315b000",
+      "dataset": "multihop",
+      "question_id": "mhr-q0355",
+      "entity": "new jersey",
+      "entity_labels": [
+        "New Jersey"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "Both passages concern the same US state, but publisher advertising and an NFL visit do not support the Koramangala contractor question.",
+      "origin": {
+        "id": "mhr-0076:p048",
+        "document_id": "mhr-0076",
+        "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+        "source_url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373",
+        "start": 14475,
+        "end": 14762,
+        "text_sha256": "5c26138a80befa764147a3964ecb7cea7dd3ec7da3dfecd553d5ae47ed765d1f"
+      },
+      "target": {
+        "id": "mhr-0059:p073",
+        "document_id": "mhr-0059",
+        "title": "Taylor Swift-Travis Kelce timeline: Everything to know about rumored romance between pop star, Chiefs TE",
+        "source_url": "https://www.cbssports.com/nfl/news/taylor-swift-travis-kelce-timeline-everything-to-know-about-rumored-romance-between-pop-star-chiefs-te/",
+        "start": 10205,
+        "end": 10557,
+        "text_sha256": "7157c41ee6673b158fe7f07a2f9fa646b5a1032c2318901b7cb91aaa7e1de052"
+      }
+    },
+    {
+      "id": "multihop-06",
+      "sample_key": "005b6273e570c21c7ef98d5453c80f3ed15494d71ff4f7643e7f1ac828f85239",
+      "dataset": "multihop",
+      "question_id": "mhr-q1394",
+      "entity": "techcrunch",
+      "entity_labels": [
+        "TechCrunch"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "partial",
+      "reason": "TechCrunch is the same publisher, but publisher identity is a weak bridge. The target identifies OpenAI as the company behind GPT-4; it supplies background rather than the requested launch and founding evidence.",
+      "origin": {
+        "id": "mhr-0196:p001",
+        "document_id": "mhr-0196",
+        "title": "With Amo, the founder of Zenly wants to make social apps social again",
+        "source_url": "https://techcrunch.com/2023/11/19/with-amo-the-founder-of-zenly-wants-to-make-social-apps-social-again/",
+        "start": 304,
+        "end": 539,
+        "text_sha256": "81bcd4245cd5804b32f82278cbda424896ba6876a31269af3bc0189001d51376"
+      },
+      "target": {
+        "id": "mhr-0415:p000",
+        "document_id": "mhr-0415",
+        "title": "A timeline of Sam Altman’s firing from OpenAI — and the fallout",
+        "source_url": "https://techcrunch.com/2023/11/18/a-timeline-of-sam-altmans-firing-from-openai-and-the-fallout/",
+        "start": 0,
+        "end": 533,
+        "text_sha256": "d425b4cd2697d7fff1a7de31eff7a256f02be89745ef941f9b29e61ef88e8daf"
+      }
+    },
+    {
+      "id": "multihop-07",
+      "sample_key": "005d898da477273aa65c08c56cd8daeffb316504e4bea249388f2c2264fcf1fd",
+      "dataset": "multihop",
+      "question_id": "mhr-q2356",
+      "entity": "eras tour",
+      "entity_labels": [
+        "Eras Tour"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "useful",
+      "reason": "The same tour is referenced, and the target adds facts linking Swift, her tour and Kelce. It helps identify the person but does not independently establish every premise about privacy or the bracelet.",
+      "origin": {
+        "id": "mhr-0295:p017",
+        "document_id": "mhr-0295",
+        "title": "Taylor Swift reveals secret start to her relationship with Travis Kelce",
+        "source_url": "https://www.independent.co.uk/life-style/taylor-swift-travis-kelce-relationship-b2459441.html",
+        "start": 4030,
+        "end": 4516,
+        "text_sha256": "1c941a021f47e66dcf37c83f22b7be1397839eccd29a969e0c3a5fc292186a3c"
+      },
+      "target": {
+        "id": "mhr-0046:p006",
+        "document_id": "mhr-0046",
+        "title": "Taylor Swift is Time’s Person of the Year",
+        "source_url": "https://www.independent.co.uk/life-style/taylor-swift-time-person-of-the-year-b2459419.html",
+        "start": 1807,
+        "end": 2191,
+        "text_sha256": "fe05842c877685f147bf745420b1b5c6086754dbfac0c812338564cffe5fd6fb"
+      }
+    },
+    {
+      "id": "multihop-08",
+      "sample_key": "0069074af78d34a26be28d9a00691ea572a76dc62fa3e59921fb88c2095c110b",
+      "dataset": "multihop",
+      "question_id": "mhr-q1324",
+      "entity": "google search",
+      "entity_labels": [
+        "Google Search"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "The same search service is referenced. The target discusses Gemini news summaries, not the advertising and publisher-revenue allegations needed for the comparison.",
+      "origin": {
+        "id": "mhr-0032:p006",
+        "document_id": "mhr-0032",
+        "title": "Is Google Search better than the rest? And is that fair?",
+        "source_url": "https://www.theage.com.au/technology/is-google-search-better-than-the-rest-and-is-that-fair-20231012-p5ebsk.html?ref=rss&utm_medium=rss&utm_source=rss_technology",
+        "start": 4316,
+        "end": 5246,
+        "text_sha256": "ea07784149470dea38d2dc86ac723fb793c5eaaf217faf8e915622a196f69d52"
+      },
+      "target": {
+        "id": "mhr-0126:p012",
+        "document_id": "mhr-0126",
+        "title": "Early impressions of Google’s Gemini aren’t great",
+        "source_url": "https://techcrunch.com/2023/12/07/early-impressions-of-googles-gemini-arent-great/",
+        "start": 2369,
+        "end": 2524,
+        "text_sha256": "c45efa4189c7a223dbe85f402a348e9dd58f055e8dbdd2b1ed38d83681b8fdcc"
+      }
+    },
+    {
+      "id": "multihop-09",
+      "sample_key": "006fec755e7bbf814b0bc81df23a93c0dc9cd0e7c5a23e2fef991255640df5f8",
+      "dataset": "multihop",
+      "question_id": "mhr-q1472",
+      "entity": "hipgnosis songs fund",
+      "entity_labels": [
+        "HSF",
+        "Hipgnosis Songs Fund"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "useful",
+      "reason": "The fund and its explicit HSF alias are consistent. The origin discusses the valuation/results issue and the target supplies the chair departure, making this a useful cross-document connection.",
+      "origin": {
+        "id": "mhr-0263:p029",
+        "document_id": "mhr-0263",
+        "title": "Hipgnosis Songs Fund’s board is concerned over Citrin Cooperman’s latest valuation of the company. What’s it going to do about it?",
+        "source_url": "https://www.musicbusinessworldwide.com/hipgnosis-songs-funds-board-is-concerned-over-citrin-coopermans-latest-valuation-of-the-company-whats-it-going-to-do-about-it/",
+        "start": 5814,
+        "end": 6094,
+        "text_sha256": "cb6818ece0082d53d88b21e13dc003dbacbc6defad2cd8275ec1c2a4ff17f019"
+      },
+      "target": {
+        "id": "mhr-0464:p000",
+        "document_id": "mhr-0464",
+        "title": "Hipgnosis Songs Fund Chair, Andrew Sutch, to step down; all-important ‘continuation vote’ likely to take place on October 26",
+        "source_url": "https://www.musicbusinessworldwide.com/hipgnosis-songs-fund-chair-andrew-sutch-to-step-down-all-important-continuation-vote/",
+        "start": 0,
+        "end": 439,
+        "text_sha256": "02df6f7596077487ab2ea84f71714425a17ab55ab2332d5ebded1763fdeaca27"
+      }
+    },
+    {
+      "id": "multihop-10",
+      "sample_key": "00705d3c3876c7e3997148af2c8765b11362b134e74dceb1133e972e55551613",
+      "dataset": "multihop",
+      "question_id": "mhr-q0775",
+      "entity": "bayern munich",
+      "entity_labels": [
+        "Bayern Munich"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "The club identity is consistent, but a Manchester United/Galatasaray qualification scenario does not supply the Joelinton report or its publication date.",
+      "origin": {
+        "id": "mhr-0093:p000",
+        "document_id": "mhr-0093",
+        "title": "European football: Eintracht Frankfurt hit Bayern for five in famous thrashing",
+        "source_url": "https://www.theguardian.com/football/2023/dec/09/european-football-eintracht-frankfurt-hit-bayern-for-five-in-famous-thrashing",
+        "start": 0,
+        "end": 484,
+        "text_sha256": "e490421b467c64f4fb2167e0251d422527529bf114ed364ccb3e6de4bf284b98"
+      },
+      "target": {
+        "id": "mhr-0013:p002",
+        "document_id": "mhr-0013",
+        "title": "Manchester United face Galatasaray with high hopes but bad memories",
+        "source_url": "https://www.theguardian.com/football/2023/nov/27/manchester-united-head-for-istanbul-with-good-intentions-but-bad-memories-galatasaray-champions-league",
+        "start": 1026,
+        "end": 1646,
+        "text_sha256": "fb1e39c8bdaf0fb525826596ce17e4c287559d7421a793027c4fd5512a4793fb"
+      }
+    },
+    {
+      "id": "multihop-11",
+      "sample_key": "0070600d5769769a6ea9696a612fcd33afddbe2ff6f859b41a4d06ffdf38c193",
+      "dataset": "multihop",
+      "question_id": "mhr-q1007",
+      "entity": "ceo",
+      "entity_labels": [
+        "CEO"
+      ],
+      "entity_resolution": "generic_role",
+      "target_usefulness": "partial",
+      "reason": "CEO is a job title referring here to different people, Mitchell Baker and Sundar Pichai, and must not imply personal identity. The target adds related antitrust context but not the specified September/December source comparison.",
+      "origin": {
+        "id": "mhr-0015:p047",
+        "document_id": "mhr-0015",
+        "title": "More from the US v Google trial: vertical search, pre-installs and the case of Firefox/Yahoo",
+        "source_url": "https://techcrunch.com/2023/11/13/more-from-the-us-v-google-trial-vertical-search-pre-installs-and-the-case-of-firefox-yahoo/",
+        "start": 7664,
+        "end": 7937,
+        "text_sha256": "e849b79a249a7668a59b36e0fc032923445c27fdc99c58ab028aa288acd6d2e7"
+      },
+      "target": {
+        "id": "mhr-0237:p000",
+        "document_id": "mhr-0237",
+        "title": "5 things we learned so far about the Google antitrust case",
+        "source_url": "https://techcrunch.com/2023/10/30/5-things-we-learned-so-far-about-the-google-antitrust-case/",
+        "start": 0,
+        "end": 410,
+        "text_sha256": "6511075871769088f2b3d39c1b2132f501ec106984c20ea4aa62d967deaf6d2b"
+      }
+    },
+    {
+      "id": "multihop-12",
+      "sample_key": "007d0a73e73a71d1381c8222233b3cf9488de37d1756f01575527d689265d211",
+      "dataset": "multihop",
+      "question_id": "mhr-q1228",
+      "entity": "ipo",
+      "entity_labels": [
+        "IPO"
+      ],
+      "entity_resolution": "generic_concept",
+      "target_usefulness": "unsupported",
+      "reason": "IPO has the same general financial meaning, but the examples are not the same offering or person and do not support the customer-funds/fraud question.",
+      "origin": {
+        "id": "mhr-0252:p011",
+        "document_id": "mhr-0252",
+        "title": "Investment options for high networth investors",
+        "source_url": "https://www.thehindubusinessline.com/portfolio/personal-finance/investment-options-for-high-networth-investors/article67465515.ece",
+        "start": 3033,
+        "end": 3396,
+        "text_sha256": "b336fa16fde2ab6bebb0cbb5aa5b96b996b0b277bf58b5403e5649283ed38f0b"
+      },
+      "target": {
+        "id": "mhr-0116:p019",
+        "document_id": "mhr-0116",
+        "title": "OpenAI hosts a dev day, TechCrunch reviews the M3 iMac and MacBook Pro, and Bumble gets a new CEO",
+        "source_url": "https://techcrunch.com/2023/11/11/openai-hosts-a-dev-day-techcrunch-reviews-the-m3-imac-and-macbook-air-and-bumble-gets-a-new-ceo/",
+        "start": 5615,
+        "end": 5957,
+        "text_sha256": "8b57246ab9562be03534fa1ab39cd792fbb7d9b91c14a378a672aceff84eb508"
+      }
+    },
+    {
+      "id": "multihop-13",
+      "sample_key": "0086efca6fd1444c4a465d84750afd530efa4173aa0b57e793b64d5aeedabeac",
+      "dataset": "multihop",
+      "question_id": "mhr-q1421",
+      "entity": "on wall street",
+      "entity_labels": [
+        "On Wall Street"
+      ],
+      "entity_resolution": "malformed_entity_label",
+      "target_usefulness": "useful",
+      "reason": "The extractor includes the preposition in On Wall Street. The financial-market reference is compatible across passages, and the target adds the Fed's data-dependent rate decision, but this malformed label is an imprecise basis for the link.",
+      "origin": {
+        "id": "mhr-0029:p008",
+        "document_id": "mhr-0029",
+        "title": "ASX set to open higher as Wall Street rebounds; $A rises",
+        "source_url": "https://www.theage.com.au/business/markets/asx-set-to-edge-up-as-wall-street-steadies-a-rises-20231005-p5e9va.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "start": 5620,
+        "end": 6269,
+        "text_sha256": "81a3e6bc3ce8e03b947626766d7510ec2e9863c0aa679cea3c1256f6681cd7f5"
+      },
+      "target": {
+        "id": "mhr-0087:p006",
+        "document_id": "mhr-0087",
+        "title": "ASX set to open lower as Wall Street closes September with more losses",
+        "source_url": "https://www.smh.com.au/business/markets/asx-set-to-open-lower-as-wall-street-closes-september-with-more-losses-20231002-p5e8zn.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "start": 4159,
+        "end": 4570,
+        "text_sha256": "a151bee31a222ebe4b3095728ed4da1b304303b4abf2100c56cd2c897435159f"
+      }
+    },
+    {
+      "id": "multihop-14",
+      "sample_key": "009562785b893ffd3148ed7228d03cd2fc8f5868455360093db06592273c28f4",
+      "dataset": "multihop",
+      "question_id": "mhr-q1914",
+      "entity": "president donald trump",
+      "entity_labels": [
+        "President Donald Trump"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "Both mentions identify Donald Trump. Neither passage addresses Prashanth Prakash, his advisory appointment or his operating city.",
+      "origin": {
+        "id": "mhr-0076:p001",
+        "document_id": "mhr-0076",
+        "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+        "source_url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373",
+        "start": 255,
+        "end": 497,
+        "text_sha256": "e70c74ca2b6b6aabd2b00f656c27e0df0b31eb09d084d45c638fe9b7458fc7c5"
+      },
+      "target": {
+        "id": "mhr-0138:p004",
+        "document_id": "mhr-0138",
+        "title": "Gen Z just saw the worst war in Israel in 50 years break out all over the internet, but they were raised on 'disturbing images'",
+        "source_url": "https://fortune.com/2023/10/10/gen-z-disturbing-images-social-media-digital-native-israel-hamas-war/",
+        "start": 2315,
+        "end": 3022,
+        "text_sha256": "2b827ffbc0aa1ab32e46c30351e1bcdae7faf8fd94e0bad66b787ad4e0a69966"
+      }
+    },
+    {
+      "id": "multihop-15",
+      "sample_key": "00a8cce4bc7d9624ca1eba9a0ee961305698ae33c2ea00a45791461de40e1fbd",
+      "dataset": "multihop",
+      "question_id": "mhr-q0736",
+      "entity": "sam bankman-fried",
+      "entity_labels": [
+        "Sam Bankman-Fried"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "partial",
+      "reason": "The person identity is consistent and the target provides later fraud-trial context. The excerpts do not settle the exact source-to-source comparison or Yedidia relationship; a changing timeline should not be treated as agreement or contradiction by identity alone.",
+      "origin": {
+        "id": "mhr-0226:p002",
+        "document_id": "mhr-0226",
+        "title": "Sex, Signal messages, and sabotaging FTX's code: SBF execs and Bahamas roommates tell all in court",
+        "source_url": "https://www.cnbc.com/2023/10/06/sex-signal-messages-and-sabotaging-ftxs-code-sbf-criminal-trial.html",
+        "start": 1452,
+        "end": 2276,
+        "text_sha256": "8098c4db2b9be01fe46736e1b5140cd31f6831eabd7b0b4d6413c30bd1401900"
+      },
+      "target": {
+        "id": "mhr-0053:p004",
+        "document_id": "mhr-0053",
+        "title": "The jury finally hears from Sam Bankman-Fried",
+        "source_url": "https://www.theverge.com/2023/10/27/23935683/sam-bankman-fried-ftx-fraud-direct-testimony-jury",
+        "start": 740,
+        "end": 1131,
+        "text_sha256": "832a01c9a4483066632de3ba5caed90f96bde0619e8019935d942b19c66310cb"
+      }
+    },
+    {
+      "id": "scifact-01",
+      "sample_key": "001bc812f4b902138914d7068e4c4ead79a331ce51df01e084c7e3888de96d6c",
+      "dataset": "scifact",
+      "question_id": "sci-q1100",
+      "entity": "conclusions",
+      "entity_labels": [
+        "CONCLUSIONS"
+      ],
+      "entity_resolution": "non_entity_heading",
+      "target_usefulness": "unsupported",
+      "reason": "CONCLUSIONS is an abstract section heading, not a biomedical entity. It links weight-loss drug findings to lumbar-puncture/meningitis findings without evidence about statins.",
+      "origin": {
+        "id": "sci-7552215:p001",
+        "document_id": "sci-7552215",
+        "title": "Long term pharmacotherapy for obesity and overweight: updated meta-analysis.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 1073,
+        "end": 2033,
+        "text_sha256": "46ba192bbfdca2922bcbf051ebe515f98a36628d3f43ea17206dd83a333fa574"
+      },
+      "target": {
+        "id": "sci-52874170:p002",
+        "document_id": "sci-52874170",
+        "title": "How do I perform a lumbar puncture and analyze the results to diagnose bacterial meningitis?",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 2167,
+        "end": 2807,
+        "text_sha256": "3328279e4a589d9d5dd5f32dae5eecd86f63bb558cb4e7c11f9f10db57944249"
+      }
+    },
+    {
+      "id": "scifact-02",
+      "sample_key": "008f2ba0c31a9f7006d3953adf5e5368bafe69d50c8f999ee3012f5e25bcc75d",
+      "dataset": "scifact",
+      "question_id": "sci-q623",
+      "entity": "oh",
+      "entity_labels": [
+        "OH"
+      ],
+      "entity_resolution": "fragment_identifier",
+      "target_usefulness": "unsupported",
+      "reason": "OH was extracted from the compound notation 25(OH)D rather than resolving the complete analyte name. The target concerns diabetes/insulin resistance, not multiple sclerosis.",
+      "origin": {
+        "id": "sci-4462079:p000",
+        "document_id": "sci-4462079",
+        "title": "Estimation of optimal serum concentrations of 25-hydroxyvitamin D for multiple health outcomes.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 0,
+        "end": 1089,
+        "text_sha256": "34e89b967be8bce52f75be7862c24e22c9f9928887b599db49a4918bbe59a72a"
+      },
+      "target": {
+        "id": "sci-25599283:p001",
+        "document_id": "sci-25599283",
+        "title": "Low serum vitamin D is associated with high risk of diabetes in Korean adults.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 1036,
+        "end": 1654,
+        "text_sha256": "b7585ea84fbfeafb55d0f541d499a6a9c90642af9c5aced74d5544b1f0faef57"
+      }
+    },
+    {
+      "id": "scifact-03",
+      "sample_key": "00b40d24cfda7b9d35422cb42a6cf2b90d0e254948bc07a3ff759c90b5b92560",
+      "dataset": "scifact",
+      "question_id": "sci-q1104",
+      "entity": "aor",
+      "entity_labels": [
+        "AOR",
+        "aOR"
+      ],
+      "entity_resolution": "generic_statistic",
+      "target_usefulness": "unsupported",
+      "reason": "AOR/aOR denotes adjusted odds ratio in both studies, but the estimates concern different populations and outcomes. A childbirth study does not address anticoagulant-associated stroke mortality.",
+      "origin": {
+        "id": "sci-3898784:p001",
+        "document_id": "sci-3898784",
+        "title": "Association of Intracerebral Hemorrhage Among Patients Taking Non–Vitamin K Antagonist vs Vitamin K Antagonist Oral Anticoagulants With In-Hospital Mortality",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 1137,
+        "end": 2126,
+        "text_sha256": "d0234aa0bcc91a1b6bc0eee8d734c2fbe84d85d975960f86b016548e771ac444"
+      },
+      "target": {
+        "id": "sci-8842332:p001",
+        "document_id": "sci-8842332",
+        "title": "Contemporary type 1 diabetes pregnancy outcomes: impact of obesity and glycaemic control.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 1061,
+        "end": 2039,
+        "text_sha256": "40dc08a17a2ca4ead7d08e9ac87f9eceaeaf5777882f00b3b0678dfd0788939a"
+      }
+    },
+    {
+      "id": "scifact-04",
+      "sample_key": "00c45d3769279525519528b9587dc5ae8aed4ed5a4ab50554076c11bfc8fc39b",
+      "dataset": "scifact",
+      "question_id": "sci-q70",
+      "entity": "her-2",
+      "entity_labels": [
+        "HER-2"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "HER-2/neu is used consistently, but the target concerns BRCA-associated tumor characteristics and does not address PPM1D suppression of p53.",
+      "origin": {
+        "id": "sci-21307488:p000",
+        "document_id": "sci-21307488",
+        "title": "HER-2/neu induces p53 ubiquitination via Akt-mediated MDM2 phosphorylation",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 0,
+        "end": 1047,
+        "text_sha256": "0fe4c6ecb38508485ba450ccca29995642f4ac1a84ae3d5854ce9359cb9aba2b"
+      },
+      "target": {
+        "id": "sci-3285322:p001",
+        "document_id": "sci-3285322",
+        "title": "Clinical and pathologic characteristics of patients with BRCA-positive and BRCA-negative breast cancer.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 1168,
+        "end": 1927,
+        "text_sha256": "320b12617fa9010fa05083500508c467fd0b210c2d400494488932fee303ada7"
+      }
+    },
+    {
+      "id": "scifact-05",
+      "sample_key": "00d5239d23302e4118e9a6492c42597ffae6db9ad7f1b5bdef7f568369ee2a7c",
+      "dataset": "scifact",
+      "question_id": "sci-q913",
+      "entity": "mapk",
+      "entity_labels": [
+        "MAPK"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "MAPK is a compatible pathway-family reference in both excerpts. Neural induction via FGF/BMP does not provide evidence for the PPAR-RXR ligand claim; no particular isoform identity is inferred.",
+      "origin": {
+        "id": "sci-4662264:p000",
+        "document_id": "sci-4662264",
+        "title": "Activation of the estrogen receptor through phosphorylation by mitogen-activated protein kinase.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 0,
+        "end": 895,
+        "text_sha256": "16d043b5e7fba5a3d30e69a6d2cb4c1ff58deb87cff3342d79fb6e2552031ccc"
+      },
+      "target": {
+        "id": "sci-39291138:p002",
+        "document_id": "sci-39291138",
+        "title": "Integration of Smad and MAPK pathways: a link and a linker revisited.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 2156,
+        "end": 3200,
+        "text_sha256": "dd2528bba601aa92ad1f9529bf9f7bfc698310e9734af0f26ef86f89cdc6af8e"
+      }
+    },
+    {
+      "id": "scifact-06",
+      "sample_key": "00d9f2175c77782c8bd07ae3ccda96edd00ff4a03f5b3e7a37fb83acc8d52219",
+      "dataset": "scifact",
+      "question_id": "sci-q971",
+      "entity": "dna",
+      "entity_labels": [
+        "DNA"
+      ],
+      "entity_resolution": "generic_concept",
+      "target_usefulness": "partial",
+      "reason": "DNA is a very broad bridge, but the target independently discusses HPV screening sensitivity and CIN2 detection. It adds relevant evidence without establishing the query's longitudinal comparison by itself.",
+      "origin": {
+        "id": "sci-9764256:p000",
+        "document_id": "sci-9764256",
+        "title": "Human papillomavirus testing for the detection of high-grade cervical intraepithelial neoplasia and cancer: final results of the POBASCAM randomised controlled trial.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 0,
+        "end": 1060,
+        "text_sha256": "438ea82096982e01cb7e683b93ac190cdd3f5d169712d3d942899ff38f43b1ad"
+      },
+      "target": {
+        "id": "sci-28617573:p001",
+        "document_id": "sci-28617573",
+        "title": "Evidence regarding human papillomavirus testing in secondary prevention of cervical cancer.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 1158,
+        "end": 2218,
+        "text_sha256": "44d11b28f855f90a673156424ecf9779aa715afe2cc3a15c6a6b2329cf2bf05d"
+      }
+    },
+    {
+      "id": "scifact-07",
+      "sample_key": "00eff642136dc25e82e1f236d686eb68cab8745f6463973d0ba1b5999d90c052",
+      "dataset": "scifact",
+      "question_id": "sci-q936",
+      "entity": "tcr",
+      "entity_labels": [
+        "TCR"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "Both excerpts use TCR in T-cell signaling. The target discusses cytokine-dependent Th1 differentiation, with no evidence for peroxynitrite or receptor nitration.",
+      "origin": {
+        "id": "sci-18758057:p001",
+        "document_id": "sci-18758057",
+        "title": "NSOM/QD-Based Direct Visualization of CD3-Induced and CD28-Enhanced Nanospatial Coclustering of TCR and Coreceptor in Nanodomains in T Cell Activation",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 1158,
+        "end": 1942,
+        "text_sha256": "f05221c02dda4b33bb539d91c54de7c5148fd3eff0d1a5b4b4f1d7d27ccf8e5d"
+      },
+      "target": {
+        "id": "sci-39539647:p000",
+        "document_id": "sci-39539647",
+        "title": "A direct role for IFN-gamma in regulation of Th1 cell development.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 0,
+        "end": 1120,
+        "text_sha256": "f1c3256d3f5d914f69f40d6c6b56d8b6d5f7d219a5286fee225e0f6e26c7f7a6"
+      }
+    },
+    {
+      "id": "scifact-08",
+      "sample_key": "00f6e4fa12dc5bf214ba9c109e2f57ef47e70b579ab4e37d16f60922516d7d15",
+      "dataset": "scifact",
+      "question_id": "sci-q1332",
+      "entity": "il-6",
+      "entity_labels": [
+        "IL-6"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "IL-6 identity is consistent. The target studies arthritis and cytokine expression; it does not establish the claimed inhibitory relationship involving IL-10. This is a support judgment about the excerpt, not a medical truth judgment.",
+      "origin": {
+        "id": "sci-44935041:p001",
+        "document_id": "sci-44935041",
+        "title": "The precursor form of IL-1alpha is an intracrine proinflammatory activator of transcription.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 1154,
+        "end": 1811,
+        "text_sha256": "12392669faad1540c9f60f59a70b7f1f44dbdf8ad1e5d61b89ed6a3dc5be02bb"
+      },
+      "target": {
+        "id": "sci-24998637:p000",
+        "document_id": "sci-24998637",
+        "title": "Interleukin 6 plays a key role in the development of antigen-induced arthritis.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 0,
+        "end": 1057,
+        "text_sha256": "03f69da1920361f204a7b1a664bd187260b0d9742df48a31ee6c9d63f5787295"
+      }
+    },
+    {
+      "id": "scifact-09",
+      "sample_key": "0105710d3b56970676583dc37084cba915a481b6ddb3972bfc01ea544880f15a",
+      "dataset": "scifact",
+      "question_id": "sci-q623",
+      "entity": "oh",
+      "entity_labels": [
+        "OH"
+      ],
+      "entity_resolution": "fragment_identifier",
+      "target_usefulness": "unsupported",
+      "reason": "This is the reverse direction of SciFact sample 2. The same truncated OH notation connects vitamin-D papers, but the target lists other health outcomes rather than multiple sclerosis.",
+      "origin": {
+        "id": "sci-25599283:p001",
+        "document_id": "sci-25599283",
+        "title": "Low serum vitamin D is associated with high risk of diabetes in Korean adults.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 1036,
+        "end": 1654,
+        "text_sha256": "b7585ea84fbfeafb55d0f541d499a6a9c90642af9c5aced74d5544b1f0faef57"
+      },
+      "target": {
+        "id": "sci-4462079:p000",
+        "document_id": "sci-4462079",
+        "title": "Estimation of optimal serum concentrations of 25-hydroxyvitamin D for multiple health outcomes.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 0,
+        "end": 1089,
+        "text_sha256": "34e89b967be8bce52f75be7862c24e22c9f9928887b599db49a4918bbe59a72a"
+      }
+    },
+    {
+      "id": "scifact-10",
+      "sample_key": "010b6b899a35956bc283538568389f1475c7c8072bbddb32da70bad0af53f176",
+      "dataset": "scifact",
+      "question_id": "sci-q443",
+      "entity": "hsc",
+      "entity_labels": [
+        "HSC"
+      ],
+      "entity_resolution": "correct_shared_entity",
+      "target_usefulness": "unsupported",
+      "reason": "HSC denotes hematopoietic stem cells in both excerpts. The target concerns PTPMT1, not GATA-3; shared cell type does not justify transferring a gene-specific mechanism.",
+      "origin": {
+        "id": "sci-13116880:p000",
+        "document_id": "sci-13116880",
+        "title": "Hematopoietic stem cell: self-renewal versus differentiation.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 0,
+        "end": 1076,
+        "text_sha256": "813e0e1f8e1a2555b9de881c91f6f1b6419f6c1b731f650c61873ae26507d86d"
+      },
+      "target": {
+        "id": "sci-11289247:p000",
+        "document_id": "sci-11289247",
+        "title": "Metabolic regulation by the mitochondrial phosphatase PTPMT1 is required for hematopoietic stem cell differentiation.",
+        "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+        "start": 0,
+        "end": 1237,
+        "text_sha256": "ba356e17a0449c28b3b09b058a65dceadbae4f44eed87ec1e14e54571bd9ea6f"
+      }
+    }
+  ]
+}

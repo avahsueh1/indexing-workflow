@@ -109,11 +109,13 @@ class EvidenceGraph:
                                       "entity_id": eid, "relation": "shared_entity_mention"})
         return links
 
-    def export(self):
+    def export(self, include_links=True):
         return {"schema_version": 1, "semantics": "mention graph; not a factual relationship graph",
                 "entities": [{**e, "labels": sorted(e["labels"])} for e in self.entities.values()],
                 "mentions": self.mentions, "explicit_aliases": self.alias_evidence,
-                "passages": [asdict(p) for p in self.passages], "links": self.passage_links()}
+                "passages": [asdict(p) for p in self.passages],
+                "links_materialized": include_links,
+                "links": self.passage_links() if include_links else []}
 
     def stories(self, limit=12):
         """Evidence bundles around shared entities, not generated narratives."""
