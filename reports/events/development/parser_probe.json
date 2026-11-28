@@ -1,0 +1,1008 @@
+[
+  {
+    "claim": "Noor Patel resigned as chief executive of Elara Systems.",
+    "source": "Elara Systems staff threatened to resign next month unless their working hours changed.",
+    "claim_frames": [
+      {
+        "actor": {
+          "text": "Noor Patel",
+          "start": 0,
+          "end": 10,
+          "head": "patel",
+          "head_is_proper": true,
+          "names": [
+            "noor patel"
+          ],
+          "persons": [
+            "noor patel"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "resign",
+        "family": "resign",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 56,
+        "sentence": "Noor Patel resigned as chief executive of Elara Systems.",
+        "verb_start": 11,
+        "verb_end": 19,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "source_frames": [
+      {
+        "actor": {
+          "text": "Elara Systems staff",
+          "start": 0,
+          "end": 19,
+          "head": "staff",
+          "head_is_proper": false,
+          "names": [
+            "elara systems"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "threaten",
+        "family": "threaten",
+        "negated": false,
+        "uncertain": true,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [
+          "changed",
+          "hours",
+          "working"
+        ],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 87,
+        "sentence": "Elara Systems staff threatened to resign next month unless their working hours changed.",
+        "verb_start": 20,
+        "verb_end": 30,
+        "status": "syntactic_event_candidate"
+      },
+      {
+        "actor": {
+          "text": "Elara Systems staff",
+          "start": 0,
+          "end": 19,
+          "head": "staff",
+          "head_is_proper": false,
+          "names": [
+            "elara systems"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "resign",
+        "family": "resign",
+        "negated": false,
+        "uncertain": true,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [
+          "changed",
+          "hours",
+          "working"
+        ],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 87,
+        "sentence": "Elara Systems staff threatened to resign next month unless their working hours changed.",
+        "verb_start": 34,
+        "verb_end": 40,
+        "status": "syntactic_event_candidate"
+      },
+      {
+        "actor": null,
+        "target": null,
+        "action": "work",
+        "family": "work",
+        "negated": false,
+        "uncertain": true,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [
+          "changed",
+          "hours",
+          "working"
+        ],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 87,
+        "sentence": "Elara Systems staff threatened to resign next month unless their working hours changed.",
+        "verb_start": 65,
+        "verb_end": 72,
+        "status": "syntactic_event_candidate"
+      },
+      {
+        "actor": {
+          "text": "their working hours",
+          "start": 59,
+          "end": 78,
+          "head": "hour",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "change",
+        "family": "change",
+        "negated": false,
+        "uncertain": true,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [
+          "changed",
+          "hours",
+          "working"
+        ],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 87,
+        "sentence": "Elara Systems staff threatened to resign next month unless their working hours changed.",
+        "verb_start": 79,
+        "verb_end": 86,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "alignments": [
+      {
+        "aligned": false,
+        "reasons": [
+          "different_action",
+          "actor_not_matched",
+          "planned_or_conditional_not_actual",
+          "unmatched_condition"
+        ],
+        "explicit_opposition": false
+      },
+      {
+        "aligned": false,
+        "reasons": [
+          "actor_not_matched",
+          "planned_or_conditional_not_actual",
+          "unmatched_condition"
+        ],
+        "explicit_opposition": false
+      },
+      {
+        "aligned": false,
+        "reasons": [
+          "different_action",
+          "actor_not_matched",
+          "planned_or_conditional_not_actual",
+          "unmatched_condition"
+        ],
+        "explicit_opposition": false
+      },
+      {
+        "aligned": false,
+        "reasons": [
+          "different_action",
+          "actor_not_matched",
+          "planned_or_conditional_not_actual",
+          "unmatched_condition"
+        ],
+        "explicit_opposition": false
+      }
+    ]
+  },
+  {
+    "claim": "Noor Patel resigned as chief executive of Elara Systems.",
+    "source": "Elara Systems announced that chief executive Noor Patel stepped down on 2025-10-02.",
+    "claim_frames": [
+      {
+        "actor": {
+          "text": "Noor Patel",
+          "start": 0,
+          "end": 10,
+          "head": "patel",
+          "head_is_proper": true,
+          "names": [
+            "noor patel"
+          ],
+          "persons": [
+            "noor patel"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "resign",
+        "family": "resign",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 56,
+        "sentence": "Noor Patel resigned as chief executive of Elara Systems.",
+        "verb_start": 11,
+        "verb_end": 19,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "source_frames": [
+      {
+        "actor": {
+          "text": "Elara Systems",
+          "start": 0,
+          "end": 13,
+          "head": "systems",
+          "head_is_proper": true,
+          "names": [
+            "elara systems"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "announce",
+        "family": "announce",
+        "negated": false,
+        "uncertain": false,
+        "dates": [
+          "2025-10-02"
+        ],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 83,
+        "sentence": "Elara Systems announced that chief executive Noor Patel stepped down on 2025-10-02.",
+        "verb_start": 14,
+        "verb_end": 23,
+        "status": "syntactic_event_candidate"
+      },
+      {
+        "actor": {
+          "text": "chief executive Noor Patel",
+          "start": 29,
+          "end": 55,
+          "head": "patel",
+          "head_is_proper": true,
+          "names": [
+            "noor patel"
+          ],
+          "persons": [
+            "noor patel"
+          ],
+          "modifiers": [
+            "chief",
+            "executive"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "step",
+        "family": "step",
+        "negated": false,
+        "uncertain": false,
+        "dates": [
+          "2025-10-02"
+        ],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 83,
+        "sentence": "Elara Systems announced that chief executive Noor Patel stepped down on 2025-10-02.",
+        "verb_start": 56,
+        "verb_end": 63,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "alignments": [
+      {
+        "aligned": false,
+        "reasons": [
+          "different_action",
+          "actor_not_matched"
+        ],
+        "explicit_opposition": false
+      },
+      {
+        "aligned": false,
+        "reasons": [
+          "different_action"
+        ],
+        "explicit_opposition": false
+      }
+    ]
+  },
+  {
+    "claim": "Birch Logistics acquired Cedar Freight.",
+    "source": "Cedar Freight was purchased by Birch Logistics on 2025-03-12.",
+    "claim_frames": [
+      {
+        "actor": {
+          "text": "Birch Logistics",
+          "start": 0,
+          "end": 15,
+          "head": "logistics",
+          "head_is_proper": true,
+          "names": [
+            "birch logistics"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "Cedar Freight",
+          "start": 25,
+          "end": 38,
+          "head": "freight",
+          "head_is_proper": true,
+          "names": [
+            "cedar freight"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "action": "acquire",
+        "family": "acquire",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 39,
+        "sentence": "Birch Logistics acquired Cedar Freight.",
+        "verb_start": 16,
+        "verb_end": 24,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "source_frames": [
+      {
+        "actor": {
+          "text": "Birch Logistics",
+          "start": 31,
+          "end": 46,
+          "head": "logistics",
+          "head_is_proper": true,
+          "names": [
+            "birch logistics"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "Cedar Freight",
+          "start": 0,
+          "end": 13,
+          "head": "freight",
+          "head_is_proper": true,
+          "names": [
+            "cedar freight"
+          ],
+          "persons": [
+            "cedar freight"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "action": "acquire",
+        "family": "acquire",
+        "negated": false,
+        "uncertain": false,
+        "dates": [
+          "2025-03-12"
+        ],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 61,
+        "sentence": "Cedar Freight was purchased by Birch Logistics on 2025-03-12.",
+        "verb_start": 18,
+        "verb_end": 27,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "alignments": [
+      {
+        "aligned": false,
+        "reasons": [
+          "target_not_matched"
+        ],
+        "explicit_opposition": false
+      }
+    ]
+  },
+  {
+    "claim": "PineOS version 1.2 enables telemetry by default.",
+    "source": "PineOS version 1.2 disables telemetry by default. Users must opt in to telemetry.",
+    "claim_frames": [
+      {
+        "actor": {
+          "text": "PineOS",
+          "start": 0,
+          "end": 6,
+          "head": "pineos",
+          "head_is_proper": true,
+          "names": [
+            "pineos"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "1.2 enables telemetry",
+          "start": 15,
+          "end": 36,
+          "head": "telemetry",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "enable"
+          ],
+          "unresolved": false
+        },
+        "action": "version",
+        "family": "version",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [
+          "1.2"
+        ],
+        "values": [],
+        "conditions": [],
+        "scope": [
+          "default"
+        ],
+        "sentence_start": 0,
+        "sentence_end": 48,
+        "sentence": "PineOS version 1.2 enables telemetry by default.",
+        "verb_start": 7,
+        "verb_end": 14,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "source_frames": [
+      {
+        "actor": {
+          "text": "PineOS",
+          "start": 0,
+          "end": 6,
+          "head": "pineos",
+          "head_is_proper": true,
+          "names": [
+            "pineos"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "1.2 disables telemetry",
+          "start": 15,
+          "end": 37,
+          "head": "telemetry",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "disable"
+          ],
+          "unresolved": false
+        },
+        "action": "version",
+        "family": "version",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [
+          "1.2"
+        ],
+        "values": [],
+        "conditions": [],
+        "scope": [
+          "default"
+        ],
+        "sentence_start": 0,
+        "sentence_end": 49,
+        "sentence": "PineOS version 1.2 disables telemetry by default.",
+        "verb_start": 7,
+        "verb_end": 14,
+        "status": "syntactic_event_candidate"
+      },
+      {
+        "actor": {
+          "text": "Users",
+          "start": 50,
+          "end": 55,
+          "head": "user",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "opt",
+        "family": "opt",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 50,
+        "sentence_end": 81,
+        "sentence": "Users must opt in to telemetry.",
+        "verb_start": 61,
+        "verb_end": 64,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "alignments": [
+      {
+        "aligned": false,
+        "reasons": [
+          "target_not_matched"
+        ],
+        "explicit_opposition": false
+      },
+      {
+        "aligned": false,
+        "reasons": [
+          "different_action",
+          "actor_not_matched",
+          "target_not_matched"
+        ],
+        "explicit_opposition": false
+      }
+    ]
+  },
+  {
+    "claim": "Kestrel Studio sold all Pixel Workshop patents to a foreign government.",
+    "source": "Kestrel Studio bought Pixel Workshop on 2025-09-03.",
+    "claim_frames": [
+      {
+        "actor": {
+          "text": "Kestrel Studio",
+          "start": 0,
+          "end": 14,
+          "head": "studio",
+          "head_is_proper": true,
+          "names": [
+            "kestrel studio"
+          ],
+          "persons": [
+            "kestrel studio"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "Pixel Workshop patents",
+          "start": 24,
+          "end": 46,
+          "head": "patent",
+          "head_is_proper": false,
+          "names": [
+            "pixel workshop"
+          ],
+          "persons": [
+            "pixel workshop"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "action": "sell",
+        "family": "sell",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 71,
+        "sentence": "Kestrel Studio sold all Pixel Workshop patents to a foreign government.",
+        "verb_start": 15,
+        "verb_end": 19,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "source_frames": [
+      {
+        "actor": {
+          "text": "Kestrel Studio",
+          "start": 0,
+          "end": 14,
+          "head": "studio",
+          "head_is_proper": true,
+          "names": [
+            "kestrel studio"
+          ],
+          "persons": [
+            "kestrel studio"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "Pixel Workshop",
+          "start": 22,
+          "end": 36,
+          "head": "workshop",
+          "head_is_proper": true,
+          "names": [
+            "pixel workshop"
+          ],
+          "persons": [
+            "pixel workshop"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "action": "acquire",
+        "family": "acquire",
+        "negated": false,
+        "uncertain": false,
+        "dates": [
+          "2025-09-03"
+        ],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 51,
+        "sentence": "Kestrel Studio bought Pixel Workshop on 2025-09-03.",
+        "verb_start": 15,
+        "verb_end": 21,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "alignments": [
+      {
+        "aligned": false,
+        "reasons": [
+          "different_action"
+        ],
+        "explicit_opposition": false
+      }
+    ]
+  },
+  {
+    "claim": "Harbor Tunnel reopened on 2025-01-03.",
+    "source": "Harbor Tunnel remained closed on 2025-01-03.",
+    "claim_frames": [
+      {
+        "actor": {
+          "text": "Harbor Tunnel",
+          "start": 0,
+          "end": 13,
+          "head": "tunnel",
+          "head_is_proper": true,
+          "names": [
+            "harbor tunnel"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "open",
+        "family": "open_close",
+        "negated": false,
+        "uncertain": false,
+        "dates": [
+          "2025-01-03"
+        ],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 37,
+        "sentence": "Harbor Tunnel reopened on 2025-01-03.",
+        "verb_start": 14,
+        "verb_end": 22,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "source_frames": [
+      {
+        "actor": {
+          "text": "Harbor Tunnel",
+          "start": 0,
+          "end": 13,
+          "head": "tunnel",
+          "head_is_proper": true,
+          "names": [
+            "harbor tunnel"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "close",
+        "family": "open_close",
+        "negated": false,
+        "uncertain": false,
+        "dates": [
+          "2025-01-03"
+        ],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 44,
+        "sentence": "Harbor Tunnel remained closed on 2025-01-03.",
+        "verb_start": 14,
+        "verb_end": 22,
+        "status": "syntactic_event_candidate"
+      },
+      {
+        "actor": null,
+        "target": null,
+        "action": "close",
+        "family": "open_close",
+        "negated": false,
+        "uncertain": false,
+        "dates": [
+          "2025-01-03"
+        ],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 44,
+        "sentence": "Harbor Tunnel remained closed on 2025-01-03.",
+        "verb_start": 23,
+        "verb_end": 29,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "alignments": [
+      {
+        "aligned": true,
+        "reasons": [],
+        "explicit_opposition": true
+      },
+      {
+        "aligned": false,
+        "reasons": [
+          "actor_not_matched"
+        ],
+        "explicit_opposition": true
+      }
+    ]
+  },
+  {
+    "claim": "Protein C7 reduced glucose uptake in yeast cells.",
+    "source": "In yeast cells, glucose uptake fell after treatment with protein C7.",
+    "claim_frames": [
+      {
+        "actor": {
+          "text": "Protein",
+          "start": 0,
+          "end": 7,
+          "head": "protein",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "glucose uptake",
+          "start": 19,
+          "end": 33,
+          "head": "uptake",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "glucose"
+          ],
+          "unresolved": false
+        },
+        "action": "decrease",
+        "family": "change_quantity",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 49,
+        "sentence": "Protein C7 reduced glucose uptake in yeast cells.",
+        "verb_start": 11,
+        "verb_end": 18,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "source_frames": [
+      {
+        "actor": {
+          "text": "glucose uptake",
+          "start": 16,
+          "end": 30,
+          "head": "uptake",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "glucose"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "decrease",
+        "family": "change_quantity",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 68,
+        "sentence": "In yeast cells, glucose uptake fell after treatment with protein C7.",
+        "verb_start": 31,
+        "verb_end": 35,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "alignments": [
+      {
+        "aligned": false,
+        "reasons": [
+          "actor_not_matched",
+          "target_not_matched"
+        ],
+        "explicit_opposition": false
+      }
+    ]
+  },
+  {
+    "claim": "Harbor Council lifted the water restriction.",
+    "source": "Harbor Council did not lift the water restriction.",
+    "claim_frames": [
+      {
+        "actor": {
+          "text": "Harbor Council",
+          "start": 0,
+          "end": 14,
+          "head": "council",
+          "head_is_proper": true,
+          "names": [
+            "harbor council"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "water restriction",
+          "start": 26,
+          "end": 43,
+          "head": "restriction",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "water"
+          ],
+          "unresolved": false
+        },
+        "action": "remove",
+        "family": "remove",
+        "negated": false,
+        "uncertain": false,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 44,
+        "sentence": "Harbor Council lifted the water restriction.",
+        "verb_start": 15,
+        "verb_end": 21,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "source_frames": [
+      {
+        "actor": {
+          "text": "Harbor Council",
+          "start": 0,
+          "end": 14,
+          "head": "council",
+          "head_is_proper": true,
+          "names": [
+            "harbor council"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "water restriction",
+          "start": 32,
+          "end": 49,
+          "head": "restriction",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "water"
+          ],
+          "unresolved": false
+        },
+        "action": "remove",
+        "family": "remove",
+        "negated": true,
+        "uncertain": false,
+        "dates": [],
+        "versions": [],
+        "values": [],
+        "conditions": [],
+        "scope": [],
+        "sentence_start": 0,
+        "sentence_end": 50,
+        "sentence": "Harbor Council did not lift the water restriction.",
+        "verb_start": 23,
+        "verb_end": 27,
+        "status": "syntactic_event_candidate"
+      }
+    ],
+    "alignments": [
+      {
+        "aligned": true,
+        "reasons": [],
+        "explicit_opposition": true
+      }
+    ]
+  }
+]
