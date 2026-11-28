@@ -2,6 +2,8 @@
 
 A runnable experiment for finding and explaining connections across document collections. It compares keyword search, a vector baseline, hybrid search, and graph expansion using identical passages and result limits. It includes full **MultiHop-RAG (609 articles, 2,556 queries)** and **SciFact (5,183 abstracts, 300 test queries)** experiments, plus a small 25-question development example.
 
+**New: [try the connection explorer](docs/CONNECTION_DEMO.md)** to search a collection, inspect cited document pairs, and optionally check a specific statement with a local model. Read the [diversity and claim-checking results](reports/connections/RESULTS.md) and [25-case review](reports/connections/CONNECTION_REVIEW.md); false connections remain a material limitation.
+
 Start with the [pretrained experiment findings](reports/neural/RESULTS.md), [neural workflow and commands](docs/NEURAL_WORKFLOW.md), [original benchmark findings](reports/benchmarks/RESULTS.md), [Graphify source review](docs/GRAPHIFY_REVIEW.md), and [architecture](docs/ARCHITECTURE.md).
 
 ## What is included
@@ -32,7 +34,7 @@ python -m indexing_workflow.neural_benchmark query artifacts/my-neural-index "Yo
 python -m indexing_workflow.neural_benchmark stories artifacts/my-neural-index --limit 10
 ```
 
-See [NEURAL_WORKFLOW.md](docs/NEURAL_WORKFLOW.md) for all six benchmark commands, the frozen protocol, model revisions, graph semantics and timing limits. Event links retain source evidence but do not assert that two passages describe the same event. No generated-answer or factual-support classifier is implemented.
+See [NEURAL_WORKFLOW.md](docs/NEURAL_WORKFLOW.md) for all six benchmark commands, the frozen protocol, model revisions, graph semantics and timing limits. Event links retain source evidence but do not assert that two passages describe the same event. That earlier workflow has no generated-answer or factual-support classifier. The separate [connection demo](docs/CONNECTION_DEMO.md) now adds optional explicit-statement NLI assessment; it still does not generate answers or establish factual truth.
 
 ## Run it
 

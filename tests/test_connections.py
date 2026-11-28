@@ -86,6 +86,21 @@ class ConnectionTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;",html)
         self.assertIn('name="claim"',html)
 
+    def test_passage_conflict_with_unknown_or_different_dates_stays_unverified(self):
+        class ContradictionVerifier:
+            def score(self, pairs):
+                return [{"assessment":"model_scored","entailment":.005,"contradiction":.99,"neutral":.005} for _ in pairs]
+        for first, second, expected in [("", "", "possible_change_or_conflict"),
+                                        ("2025-01-01", "2025-01-02", "possible_change_or_conflict"),
+                                        ("2025-01-01", "2025-01-01", "conflicting_accounts")]:
+            docs=[Document("a","x","A","Harbor Tunnel reopened.","","fixture",first),
+                  Document("b","x","B","Harbor Tunnel remained closed.","","fixture",second)]
+            result=ConnectionExplorer(ConnectionIndex(docs,self.config()),ContradictionVerifier()).explore("Harbor Tunnel")
+            self.assertEqual(result["connections"][0]["relation"],expected)
+            self.assertEqual(result["claim_status"],"not_assessed")
+            if expected=="possible_change_or_conflict":
+                self.assertEqual(result["connections"][0]["assessment"],"unverified")
+
     def test_publication_dates_are_calendar_dates_not_event_order(self):
         self.assertEqual(date_key("2024-01-03T12:00:00Z"),"2024-01-03")
         self.assertIsNone(date_key("sometime later"))
