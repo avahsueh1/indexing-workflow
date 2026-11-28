@@ -7,30 +7,7 @@ on:
 permissions:
   contents: write
 jobs:
-  cancel_superseded_preliminary_run:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    permissions:
-      actions: write
-    steps:
-      - name: Stop the superseded preliminary experiment
-        env:
-          RUN_TOKEN: ${{ github.token }}
-        run: |
-          python - <<'PY'
-          import os, urllib.request, urllib.error
-          url = 'https://api.github.com/repos/avahsueh1/indexing-workflow/actions/runs/46104956198/cancel'
-          request = urllib.request.Request(url, data=b'', method='POST', headers={'Authorization': 'Bearer '+os.environ['RUN_TOKEN'], 'Accept': 'application/vnd.github+json'})
-          try:
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  print('Superseded run cancellation status:', response.status)
-          except urllib.error.HTTPError as error:
-              if error.code not in (409, 422):
-                  raise
-              print('Superseded run already finished or stopping.')
-          PY
   benchmark:
-    needs: cancel_superseded_preliminary_run
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:

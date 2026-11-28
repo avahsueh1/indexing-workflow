@@ -19,13 +19,16 @@ Start with the [pretrained experiment findings](reports/neural/RESULTS.md), [neu
 
 ## Pretrained experiment
 
-The new experiment compares seven methods under two passage policies on all MultiHop-RAG and SciFact documents/queries, plus **NFCorpus (3,633 documents, 323 test queries)**. It separates the effects of passage construction, neural retrieval, relevance reranking and graph expansion. Read [the measured comparison](reports/neural/RESULTS.md) before choosing a method.
+Measured results favor **packed BM25 for news** and **pretrained hybrid retrieval for scientific collections** as practical starting points. Graph expansion did not deliver consistent gains; keep it as an optional exploration tool. The neural query CLI defaults to hybrid, and all methods remain selectable. The unsupported-question heuristic is still unreliable.
+
+The new experiment compares seven methods under two passage policies on all MultiHop-RAG and SciFact documents/queries, plus **NFCorpus (3,633 documents, 323 test queries)**. It separates the effects of passage construction, neural retrieval, relevance reranking and graph expansion. Read [the measured comparison](reports/neural/RESULTS.md), [all 42 configurations](reports/neural/ALL_METRICS.md), and [the 25-case connection review](reports/neural/CONNECTION_REVIEW.md) before choosing a method.
 
 ```sh
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e '.[neural]' 'transformers<5'
 python -m indexing_workflow.neural_benchmark index path/to/documents --output artifacts/my-neural-index --mode packed
-python -m indexing_workflow.neural_benchmark query artifacts/my-neural-index "Your question" --method hybrid_rerank
+python -m indexing_workflow.neural_benchmark query artifacts/my-neural-index "Your question" --method bm25
+python -m indexing_workflow.neural_benchmark query artifacts/my-neural-index "Your question" --method hybrid
 python -m indexing_workflow.neural_benchmark stories artifacts/my-neural-index --limit 10
 ```
 
@@ -92,7 +95,7 @@ python -m indexing_workflow query "Which recall might relate to P-17?" --index a
 python -m indexing_workflow stories --index artifacts/index
 ```
 
-The CLI retains its original hybrid default; use `--method bm25` for the strongest baseline in the full external runs. Select `bm25`, `semantic`, `hybrid`, or `graph` to compare. On the development corpus, use `--corpus news`, `research`, `technical`, or `synthetic` to restrict retrieval.
+The original CLI retains its hybrid default; use `--method bm25` for the strongest baseline in the original LSI experiments. Select `bm25`, `semantic`, `hybrid`, or `graph` to compare. On the development corpus, use `--corpus news`, `research`, `technical`, or `synthetic` to restrict retrieval.
 
 The response returns evidence candidates and source locations. `candidate_evidence` does **not** mean a question has been answered correctly. `insufficient_evidence` is a weak heuristic, not a reliable factual verifier. A graph connection means shared entity mentions; it does not prove causation, agreement, or identical events.
 

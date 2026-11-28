@@ -250,7 +250,7 @@ def main():
     p = sub.add_parser('query')
     p.add_argument('index')
     p.add_argument('query')
-    p.add_argument('--method', default='hybrid_rerank')
+    p.add_argument('--method', default='hybrid')
     p.add_argument('--top-k', type=int, default=5)
     p = sub.add_parser('stories')
     p.add_argument('index')

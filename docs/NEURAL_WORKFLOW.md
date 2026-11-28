@@ -63,9 +63,11 @@ Story bundles group these event mentions by candidate entity and order them by *
 
 ## Use your own corpus
 
+The query CLI defaults to hybrid retrieval. Packed BM25 led on the news collection; hybrid is a useful starting comparison for scientific collections. Reranking and graph expansion remain explicit options. Choose using your own evaluation set; see [measured findings](../reports/neural/RESULTS.md).
+
 ```sh
 python -m indexing_workflow.neural_benchmark index path/to/documents --output artifacts/my-neural-index --mode packed
-python -m indexing_workflow.neural_benchmark query artifacts/my-neural-index "Which documents describe the recall?" --method hybrid_rerank
+python -m indexing_workflow.neural_benchmark query artifacts/my-neural-index "Which documents describe the recall?" --method hybrid
 python -m indexing_workflow.neural_benchmark query artifacts/my-neural-index "Which documents describe the recall?" --method event_graph_rerank
 python -m indexing_workflow.neural_benchmark stories artifacts/my-neural-index --limit 10
 ```
