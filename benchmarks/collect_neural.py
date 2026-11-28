@@ -61,6 +61,7 @@ def main():
     review_spans = []
     chunk_rows = {}
     source_hashes = {}
+    evaluation_scope = {}
     for dataset in config['datasets']:
         source = prepare(dataset, 'data/raw', config)
         docs = corpus(dataset, 'data/raw')
@@ -84,6 +85,15 @@ def main():
             # Reconstructed features use only documents. Labels enter evaluation here.
             qs = {q['id']: q for q in questions(dataset, 'data/raw', docs)}
             assert len(qs) == summary['question_count']
+            if dataset not in evaluation_scope:
+                counts = [len(q['relevant_documents']) for q in qs.values() if q['answerable']]
+                evaluation_scope[dataset] = {
+                    'answerable_queries': len(counts), 'null_queries': len(qs)-len(counts),
+                    'gold_document_count_mean': float(np.mean(counts)),
+                    'gold_document_count_median': float(np.median(counts)),
+                    'gold_document_count_max': max(counts),
+                    'best_possible_document_recall': {str(k): float(np.mean([min(k, n)/n for n in counts])) for k in config['cutoffs']},
+                    'all_gold_possible_fraction': {str(k): float(np.mean([n <= k for n in counts])) for k in config['cutoffs']}
             with gzip.open(out / 'per_question.csv.gz', 'rt', encoding='utf-8', newline='') as f:
                 rows = {(r['question_id'], r['method'], int(r['k'])): r for r in csv.DictReader(f)}
             chunk_rows[(dataset, mode)] = rows
@@ -159,6 +169,7 @@ def main():
                                       'wins': int((delta > 0).sum()), 'ties': int((delta == 0).sum()), 'losses': int((delta < 0).sum())}
                 paired[dataset][method][str(k)] = result
     write_json('reports/neural/chunk_comparisons.json', paired)
+    write_json('reports/neural/evaluation_scope.json', evaluation_scope)
     write_json('reports/neural/validation.json', {'source_run_id': run_id, 'source_commit': run['head_sha'],
                'rankings': total_predictions, 'metric_rows': total_predictions * 2, 'returned_passages': total_hits,
                'graph_proofs_checked': total_paths, 'sampled_passage_pairs_checked': len(review_spans),
