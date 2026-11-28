@@ -58,6 +58,8 @@ All checkers return exactly the same passage IDs and order. On the held-out case
 
 Strict marked-span recall is only 58.3% at five and ten results (macro-average over evidence-bearing cases). A document being present does not mean the precise supporting sentence is present. Held-out news has 100% marked-span recall, technical documents 75%, and research papers 0%. Reference spans are not exhaustive: another passage can express the same fact, and a span split at a passage boundary fails this strict containment metric.
 
+Saved [rejection diagnostics](evaluation/event_rejection_diagnostics.json) identify concrete parser failures. In the Orion example, the source actor is extracted as a spacecraft headed by the word spacecraft, while the claim actor is Orion; strict role matching rejects the true match. Research descriptions using we are left unresolved, and Python/CPython naming plus version syntax cause further mismatches. These failures were inspected after the frozen run and were not patched against held-out outcomes.
+
 Thus both passage selection and verification need work. Making the participant filter stricter cannot recover evidence that was not selected. Conversely, full reference evidence is retrieved for the news cases and most still receive abstentions.
 
 Reference-pair recovery measures matching document IDs and the expected relation. An unlisted pair is not automatically false; the reference labels are non-exhaustive. The JSON explicitly names its pair-match rate NOT_precision. Only reviewed pair judgments can support a semantic precision claim.
