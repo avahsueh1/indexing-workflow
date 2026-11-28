@@ -1,0 +1,194 @@
+{
+  "query": "OSIRIS-REx Bennu sample",
+  "claim": "OSIRIS-REx found living bacteria in its Bennu sample.",
+  "claim_status": "insufficient_evidence",
+  "question_answerability": "not_assessed",
+  "status": "needs_review",
+  "method": "bm25",
+  "max_per_document": 2,
+  "result_limit": 10,
+  "retrieved": [
+    {
+      "rank": 1,
+      "retrieval_score": 15.542854273643949,
+      "citation": {
+        "passage_id": "public-osiris-b:c0000",
+        "document_id": "public-osiris-b",
+        "title": "OSIRIS-REx sample mass announced",
+        "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/",
+        "published": "2024-02-15",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 259,
+        "text": "NASA announced that the OSIRIS-REx sample from asteroid Bennu had a total mass of 121.6 grams. The sample returned to Earth on September 24, 2023. The mission's minimum required sample mass was 60 grams, and the final collected mass exceeded that requirement.",
+        "sha256": "a6d7a77973684ea2cc77a8a8918a2e2fa5e5539134e427b1936020787bda2d09"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.0017203143797814846,
+          "entailment": 7.337792339967564e-05,
+          "neutral": 0.9982062578201294
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "retrieval_score": 13.313878476906664,
+      "citation": {
+        "passage_id": "public-osiris-a:c0000",
+        "document_id": "public-osiris-a",
+        "title": "OSIRIS-REx capsule reaches Utah",
+        "url": "https://www.nasa.gov/news-release/nasas-first-asteroid-sample-has-landed-now-secure-in-clean-room/",
+        "published": "2023-09-24",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 248,
+        "text": "The OSIRIS-REx mission returned rocks and dust collected from asteroid Bennu to Earth. Its sample capsule landed at the Utah Test and Training Range on September 24, 2023. The capsule was moved to a temporary clean room within about ninety minutes.",
+        "sha256": "47613cf95defe55acc06b78bae826c2c2db4177918603784542a370630fcd85a"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.01174978632479906,
+          "entailment": 2.6485997295822017e-05,
+          "neutral": 0.988223671913147
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "retrieval_score": 5.713552061298223,
+      "citation": {
+        "passage_id": "fiction-cobalt-a:c0001",
+        "document_id": "fiction-cobalt-a",
+        "title": "Fictional report: Cobalt Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 997,
+        "end": 1963,
+        "text": "Cobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.",
+        "sha256": "947085cb63605708edcdbc1efbcb51a1d3790936f8edc3a81ec9c92535246900"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "retrieval_score": 5.6618749742536005,
+      "citation": {
+        "passage_id": "fiction-cobalt-a:c0000",
+        "document_id": "fiction-cobalt-a",
+        "title": "Fictional report: Cobalt Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 995,
+        "text": "Cobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.",
+        "sha256": "23e575bdb8f2c87e1fb68cd53457bc89ead205cd077d564ceac2edbd98f95c0f"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "retrieval_score": 4.0642900464647145,
+      "citation": {
+        "passage_id": "public-dart-b:c0000",
+        "document_id": "public-dart-b",
+        "title": "DART imagery confirms changed orbit",
+        "url": "https://www.nasa.gov/solar-system/nasa-dart-imagery-shows-changed-orbit-of-target-asteroid/",
+        "published": "2022-10-11",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 258,
+        "text": "NASA's analysis of observations after DART hit Dimorphos found that the impact changed the asteroid's orbit. The collision occurred on September 26, 2022. Images from the accompanying LICIACube spacecraft showed material escaping from Dimorphos after impact.",
+        "sha256": "c3f0070a72972241a63557ecaa7e8a5c27c4526d27f1b143c08676347d866f28"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "a17a2fbed4729a1f3e2f",
+      "relation": "shared_mention",
+      "assessment": "unverified",
+      "explanation": "A shared mention proposes a connection; it does not establish one.",
+      "shared_entities": [
+        "rex"
+      ],
+      "left": {
+        "passage_id": "public-osiris-b:c0000",
+        "document_id": "public-osiris-b",
+        "title": "OSIRIS-REx sample mass announced",
+        "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/",
+        "published": "2024-02-15",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 259,
+        "text": "NASA announced that the OSIRIS-REx sample from asteroid Bennu had a total mass of 121.6 grams. The sample returned to Earth on September 24, 2023. The mission's minimum required sample mass was 60 grams, and the final collected mass exceeded that requirement.",
+        "sha256": "a6d7a77973684ea2cc77a8a8918a2e2fa5e5539134e427b1936020787bda2d09"
+      },
+      "right": {
+        "passage_id": "public-osiris-a:c0000",
+        "document_id": "public-osiris-a",
+        "title": "OSIRIS-REx capsule reaches Utah",
+        "url": "https://www.nasa.gov/news-release/nasas-first-asteroid-sample-has-landed-now-secure-in-clean-room/",
+        "published": "2023-09-24",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 248,
+        "text": "The OSIRIS-REx mission returned rocks and dust collected from asteroid Bennu to Earth. Its sample capsule landed at the Utah Test and Training Range on September 24, 2023. The capsule was moved to a temporary clean room within about ninety minutes.",
+        "sha256": "47613cf95defe55acc06b78bae826c2c2db4177918603784542a370630fcd85a"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0017203143797814846,
+          "entailment": 7.337792339967564e-05,
+          "neutral": 0.9982062578201294
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.01174978632479906,
+          "entailment": 2.6485997295822017e-05,
+          "neutral": 0.988223671913147
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2023-09-24",
+          "document_id": "public-osiris-a"
+        },
+        {
+          "publication_day": "2024-02-15",
+          "document_id": "public-osiris-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    }
+  ],
+  "wall_seconds": 0.0006094899999879999,
+  "caution": "Model assessments can be wrong. Insufficient evidence describes the retrieved passages, not proof that the entire corpus lacks an answer. Publication order is not event order."
+}

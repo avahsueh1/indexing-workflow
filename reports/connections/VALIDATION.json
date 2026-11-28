@@ -1,0 +1,47 @@
+{
+  "frozen_source_commit": "695b5d06e0f35737acc2c21c318e8adbd09b0317",
+  "validator_commit": "3bc6033d0bfe26953dbf2b31c9c135276bef5494",
+  "diversity": {
+    "multihop": {
+      "documents": 609,
+      "queries": 2556,
+      "rankings": 15336,
+      "metric_rows": 30672,
+      "retrieved_hits_checked": 153360
+    },
+    "scifact": {
+      "documents": 5183,
+      "queries": 300,
+      "rankings": 1800,
+      "metric_rows": 3600,
+      "retrieved_hits_checked": 18000
+    },
+    "nfcorpus": {
+      "documents": 3633,
+      "queries": 323,
+      "rankings": 1938,
+      "metric_rows": 3876,
+      "retrieved_hits_checked": 17552
+    }
+  },
+  "fresh": {
+    "documents": 66,
+    "cases": 50,
+    "query_variants": 150,
+    "citations_checked": 1316,
+    "connections_checked": 180,
+    "review_candidates": 25
+  },
+  "checks": [
+    "Pinned source downloads and document counts",
+    "Exact question/method/cap coverage",
+    "Duplicate and document limits",
+    "Finite scores and stable passage offsets",
+    "Recomputed per-query retrieval metrics and aggregates",
+    "Paired mean deltas and win/tie/loss counts",
+    "Fresh exact citation text, offsets and hashes",
+    "Fresh model-score decisions and claim/connection aggregates",
+    "Audit membership and label consistency"
+  ],
+  "limits": "No model rerun, independent human semantic judgment, bootstrap resampling recheck, or replay of the legacy lexical gate. Diversity traces store offsets but no quote hashes; fresh traces verify full quote bytes."
+}

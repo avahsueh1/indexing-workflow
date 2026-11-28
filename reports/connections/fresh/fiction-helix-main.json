@@ -1,0 +1,302 @@
+{
+  "query": "What do the reports say about Helix Laboratory?",
+  "claim": "Enzyme H4 reduced the assay signal in the Helix Laboratory experiment.",
+  "claim_status": "refuted",
+  "question_answerability": "not_assessed",
+  "status": "needs_review",
+  "method": "bm25",
+  "max_per_document": 2,
+  "result_limit": 10,
+  "retrieved": [
+    {
+      "rank": 1,
+      "retrieval_score": 43.27565875894117,
+      "citation": {
+        "passage_id": "fiction-helix-a:c0001",
+        "document_id": "fiction-helix-a",
+        "title": "Fictional report: Helix Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 1032,
+        "end": 2033,
+        "text": "Helix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.",
+        "sha256": "b3a807d23c527ab81ffbd9f97ebd2cf7878108bb61edf24353eae1f4afab9309"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.0003573125577531755,
+          "entailment": 0.006258780136704445,
+          "neutral": 0.9933839440345764
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "retrieval_score": 42.8842455083737,
+      "citation": {
+        "passage_id": "fiction-helix-a:c0000",
+        "document_id": "fiction-helix-a",
+        "title": "Fictional report: Helix Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1030,
+        "text": "Helix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.",
+        "sha256": "7700f991d34bd86e0d4b0c1621c524bed732d0cec3c89c9d51c3652e706afcee"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.0003107439260929823,
+          "entailment": 0.008427917957305908,
+          "neutral": 0.99126136302948
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "retrieval_score": 33.98718171673408,
+      "citation": {
+        "passage_id": "fiction-helix-b:c0000",
+        "document_id": "fiction-helix-b",
+        "title": "Fictional report: Helix Laboratory B",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 79,
+        "text": "Helix Laboratory reports that enzyme H4 did not reduce the assay signal at all.",
+        "sha256": "ba686d9acc8ff21e07e395dec2dff07ef65684583813f6317a19b9083c40371d"
+      },
+      "claim_assessment": {
+        "decision": "refuted",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.999213457107544,
+          "entailment": 0.00039523988380096853,
+          "neutral": 0.0003913171822205186
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "retrieval_score": 9.884943498442263,
+      "citation": {
+        "passage_id": "fiction-cobalt-a:c0001",
+        "document_id": "fiction-cobalt-a",
+        "title": "Fictional report: Cobalt Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 997,
+        "end": 1963,
+        "text": "Cobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.",
+        "sha256": "947085cb63605708edcdbc1efbcb51a1d3790936f8edc3a81ec9c92535246900"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "retrieval_score": 9.795537629707761,
+      "citation": {
+        "passage_id": "fiction-cobalt-a:c0000",
+        "document_id": "fiction-cobalt-a",
+        "title": "Fictional report: Cobalt Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 995,
+        "text": "Cobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.",
+        "sha256": "23e575bdb8f2c87e1fb68cd53457bc89ead205cd077d564ceac2edbd98f95c0f"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "retrieval_score": 9.422010690317034,
+      "citation": {
+        "passage_id": "fiction-helix-c:c0000",
+        "document_id": "fiction-helix-c",
+        "title": "Fictional report: Helix Laboratory C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 73,
+        "text": "Helix Laboratories sells glassware. Its sales brochure lists assay tubes.",
+        "sha256": "e28b78da76c8f4e6324eebd0068bf0d03e411763170d7008fed47b738385a927"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "retrieval_score": 4.779268150000738,
+      "citation": {
+        "passage_id": "fiction-kestrel-c:c0000",
+        "document_id": "fiction-kestrel-c",
+        "title": "Fictional report: Kestrel Studio C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 64,
+        "text": "Kestrel Wildlife Center held a photography workshop about birds.",
+        "sha256": "f00b447779f0c800480ca18b33d9d85f04ec26d2176e7afb6f8679f2449909e6"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "retrieval_score": 4.711005345158517,
+      "citation": {
+        "passage_id": "fiction-river-c:c0000",
+        "document_id": "fiction-river-c",
+        "title": "Fictional report: River Bridge C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 64,
+        "text": "River Bridge Museum opened an exhibition about old ferry routes.",
+        "sha256": "ae028816c05ce3b420f30f878645904f59282877d623ccd95928686751623e94"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 9,
+      "retrieval_score": 3.958731806047067,
+      "citation": {
+        "passage_id": "fiction-cobalt-b:c0000",
+        "document_id": "fiction-cobalt-b",
+        "title": "Fictional report: Cobalt Laboratory B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 97,
+        "text": "In yeast cells studied at Cobalt Laboratory, glucose uptake fell after treatment with protein C7.",
+        "sha256": "9729a70161d4f71a4baef9bba8ad05c78a3398b36a5b8e90552758119d153f90"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 10,
+      "retrieval_score": 3.705429401862202,
+      "citation": {
+        "passage_id": "public-osiris-a:c0000",
+        "document_id": "public-osiris-a",
+        "title": "OSIRIS-REx capsule reaches Utah",
+        "url": "https://www.nasa.gov/news-release/nasas-first-asteroid-sample-has-landed-now-secure-in-clean-room/",
+        "published": "2023-09-24",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 248,
+        "text": "The OSIRIS-REx mission returned rocks and dust collected from asteroid Bennu to Earth. Its sample capsule landed at the Utah Test and Training Range on September 24, 2023. The capsule was moved to a temporary clean room within about ninety minutes.",
+        "sha256": "47613cf95defe55acc06b78bae826c2c2db4177918603784542a370630fcd85a"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "1dc995450f721dd78077",
+      "relation": "shared_mention",
+      "assessment": "unverified",
+      "explanation": "A shared mention proposes a connection; it does not establish one.",
+      "shared_entities": [
+        "helix laboratory"
+      ],
+      "left": {
+        "passage_id": "fiction-helix-a:c0001",
+        "document_id": "fiction-helix-a",
+        "title": "Fictional report: Helix Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 1032,
+        "end": 2033,
+        "text": "Helix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.",
+        "sha256": "b3a807d23c527ab81ffbd9f97ebd2cf7878108bb61edf24353eae1f4afab9309"
+      },
+      "right": {
+        "passage_id": "fiction-helix-b:c0000",
+        "document_id": "fiction-helix-b",
+        "title": "Fictional report: Helix Laboratory B",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 79,
+        "text": "Helix Laboratory reports that enzyme H4 did not reduce the assay signal at all.",
+        "sha256": "ba686d9acc8ff21e07e395dec2dff07ef65684583813f6317a19b9083c40371d"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0003573125577531755,
+          "entailment": 0.006258780136704445,
+          "neutral": 0.9933839440345764
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.999213457107544,
+          "entailment": 0.00039523988380096853,
+          "neutral": 0.0003913171822205186
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    }
+  ],
+  "wall_seconds": 0.0008200460000580279,
+  "caution": "Model assessments can be wrong. Insufficient evidence describes the retrieved passages, not proof that the entire corpus lacks an answer. Publication order is not event order."
+}
