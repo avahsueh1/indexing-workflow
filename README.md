@@ -6,6 +6,10 @@ A runnable experiment for finding and explaining connections across document col
 
 Start with the [pretrained experiment findings](reports/neural/RESULTS.md), [neural workflow and commands](docs/NEURAL_WORKFLOW.md), [original benchmark findings](reports/benchmarks/RESULTS.md), [Graphify source review](docs/GRAPHIFY_REVIEW.md), and [architecture](docs/ARCHITECTURE.md).
 
+## Event-aware checker experiment
+
+An optional [event checker](docs/EVENT_CHECKER.md) extracts participants, actions, targets and dates and checks exact source sentences. The [new full-document evaluation](reports/events/RESULTS.md) covers 18 public documents and 36 provisional questions, plus the 50 prior regression cases. It removes all eight previously reviewed misleading links but retains only four of 17 useful ones. On the new held-out cases it accepts only one of 12 supported/refuted statements, so it remains experimental. Independent human review is pending; the [review packet](reports/events/evaluation/review/CONNECTIONS.md) and blank judgments are ready.
+
 ## What is included
 
 - 15 short source-derived notes across NASA reporting, retrieval research papers, and technical documentation; every note links its primary source.

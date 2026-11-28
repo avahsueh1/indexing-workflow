@@ -8,6 +8,30 @@ from .event_review import import_reviews
 def main():
     root=Path("reports/events/evaluation")
     traces=[json.loads(line) for line in gzip.decompress((root/"predictions.jsonl.gz").read_bytes()).decode().splitlines()]
+
+    from collections import Counter
+    diagnostics=[]
+    for t in traces:
+        if t["collection"]!="public" or t["method"]!="events":
+            continue
+        counts=Counter()
+        examples=[]
+        for hit in t["response"]["retrieved"]:
+            scores=(hit.get("claim_assessment") or {}).get("scores",{})
+            if scores.get("reason"):
+                counts[scores["reason"]]+=1
+            for rejected in scores.get("rejected_events",[]):
+                counts.update(rejected.get("reasons",[]))
+                if rejected.get("reason"):
+                    counts[rejected["reason"]]+=1
+                if len(examples)<3 and rejected.get("event"):
+                    examples.append({"document_id":hit["citation"]["document_id"],"sentence":rejected["event"]["sentence"],
+                                     "actor":rejected["event"].get("actor"),"target":rejected["event"].get("target"),
+                                     "action":rejected["event"]["action"],"reasons":rejected.get("reasons",[])})
+        diagnostics.append({"id":t["id"],"claim":t["response"]["claim"],"predicted":t["response"]["claim_status"],
+                            "reason_occurrences":dict(counts),"examples":examples})
+    (root/"event_rejection_diagnostics.json").write_text(json.dumps(diagnostics,indent=2,ensure_ascii=False),encoding="utf-8")
+
     old=json.loads(Path("reports/connections/connection_review.json").read_text())
     review=[]
     for n,item in enumerate(old,1):

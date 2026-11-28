@@ -66,7 +66,7 @@ def main():
     result={"status":"passed","prediction_rows":len(traces),"checked_citations":citations,
             "identical_retrieval_checks":len(hit_orders),"public_documents":len(documents["public"]),
             "review_status":review["status"],"human_judgments":review["completed"],
-            "checks":["all 36 label spans","all citation slices and hashes","all question/method combinations",
+            "checks":["all "+str(sum(len(q["evidence"]) for q in questions["public"].values()))+" label spans","all citation slices and hashes","all question/method combinations",
                       "saved case metrics and summaries","identical retrieval order","corpus hash and document schema",
                       "review sheet validation"],"note":"Recomputation verifies arithmetic and provenance, not semantic label correctness."}
     (root/"VALIDATION.json").write_text(json.dumps(result,indent=2),encoding="utf-8")

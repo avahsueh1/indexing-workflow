@@ -1,0 +1,1279 @@
+{
+  "scope": "25 deterministically sampled returned candidates; repeated queries and document pairs. Assistant review, not independent human review. Does not alter frozen labels or model scores.",
+  "summary": {
+    "reviewed": 25,
+    "model_accepted_in_sample": 9,
+    "accepted_relationships_supported": 1,
+    "accepted_relationships_misleading": 8,
+    "useful_corrob_pairs": 7
+  },
+  "cards": [
+    {
+      "review_id": "C-42a102942b",
+      "kind": "connection",
+      "question_id": "starliner-5",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "news-starliner-decision:c0000",
+        "document_id": "news-starliner-decision",
+        "title": "NASA Decides to Bring Starliner Spacecraft Back to Earth Without Crew",
+        "url": "https://www.nasa.gov/news-release/nasa-decides-to-bring-starliner-spacecraft-back-to-earth-without-crew/",
+        "published": "2024-08-24",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 1024,
+        "text": "NASA will return Boeing’s Starliner to Earth without astronauts Butch Wilmore and Suni Williams aboard the spacecraft, the agency announced Saturday. The uncrewed return allows NASA and Boeing to continue gathering testing data on Starliner during its upcoming flight home, while also not accepting more risk than necessary for its crew.\n\nWilmore and Williams, who flew to the International Space Station in June aboard NASA’s Boeing Crew Flight Test, have been busy supporting station research, maintenance, and Starliner system testing and data analysis, among other activities.\n\n“Spaceflight is risky, even at its safest and most routine. A test flight, by nature, is neither safe, nor routine. The decision to keep Butch and Suni aboard the International Space Station and bring Boeing’s Starliner home uncrewed is the result of our commitment to safety: our core value and our North Star,” said NASA Administrator Bill Nelson. “I’m grateful to both the NASA and Boeing teams for all their incredible and detailed work.”",
+        "sha256": "0b8a7e76bab9c67987b61d9b9015c41d52ee5b237da2cac72f57d216c4e3fbd7"
+      },
+      "right": {
+        "passage_id": "news-starliner-return:c0002",
+        "document_id": "news-starliner-return",
+        "title": "NASA, Boeing Welcome Starliner Spacecraft to Earth, Close Mission",
+        "url": "https://www.nasa.gov/news-release/nasa-boeing-welcome-starliner-spacecraft-to-earth-close-mission/",
+        "published": "2024-09-07",
+        "source_type": "full_public_document",
+        "start": 1735,
+        "end": 2430,
+        "text": "NASA astronauts Butch Wilmore and Suni Williams launched on June 5 aboard Starliner for the agency’s Boeing Crewed Flight Test from Cape Canaveral Space Force Station in Florida. On June 6, as Starliner approached the space station, NASA and Boeing identified helium leaks and experienced issues with the spacecraft’s reaction control thrusters. Following weeks of in-space and ground testing, technical interchange meetings, and agency reviews, NASA made the decision to prioritize safety and return Starliner without its crew. Wilmore and Williams will continue their work aboard station as part of the Expedition 71/72 crew, returning in February 2025 with the agency’s SpaceX Crew-9 mission.",
+        "sha256": "351496e5c824e55ac97de77916d2b1951062c05e2c943bd84dfea0aaf65de5cb"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "Neither passage discusses a patent sale. Launch, return and astronaut activities do not refute the supplied sale claim.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate",
+          "relationship_supported": false
+        }
+      ]
+    },
+    {
+      "review_id": "C-6ffbfbcac6",
+      "kind": "connection",
+      "question_id": "retrieval-1",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "paper-bert:c0058",
+        "document_id": "paper-bert",
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "url": "https://aclanthology.org/N19-1423.pdf",
+        "published": "2019-06",
+        "source_type": "full_public_document",
+        "start": 55144,
+        "end": 56079,
+        "text": "to make it as close to\nGPT as possible so that the two methods could be\nminimally compared. The core argument of this\nwork is that the bi-directionality and the two pretraining tasks presented in Section 3.1 account for\nthe majority of the empirical improvements, but\nwe do note that there are several other differences\nbetween how BERT and GPT were trained:\n• GPT is trained on the BooksCorpus (800M\nwords); BERT is trained on the BooksCorpus (800M words) and Wikipedia (2,500M\nwords).\n• GPT uses a sentence separator ( [SEP]) and\nclassiﬁer token ( [CLS]) which are only introduced at ﬁne-tuning time; BERT learns\n[SEP], [CLS] and sentence A/B embeddings during pre-training.\n• GPT was trained for 1M steps with a batch\nsize of 32,000 words; BERT was trained for\n1M steps with a batch size of 128,000 words.\n• GPT used the same learning rate of 5e-5 for\nall ﬁne-tuning experiments; BERT chooses a\ntask-speciﬁc ﬁne-tuning learning rate",
+        "sha256": "037bfcacc34aa00f331251d75eda293bba5f538fec6a4b9fa5aef8f40ad2fed7"
+      },
+      "right": {
+        "passage_id": "paper-fid:c0009",
+        "document_id": "paper-fid",
+        "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+        "url": "https://aclanthology.org/2021.eacl-main.74.pdf",
+        "published": "2021-04",
+        "source_type": "full_public_document",
+        "start": 8570,
+        "end": 9635,
+        "text": "results on the open domain test set (left), and on\nthe hidden test set (right), competitions.codalab.org/competitions/17208#results).\nRetrieval. For the retrieval of support passages,\nwe consider two methods: BM25 (Robertson et al.,\n1995) and DPR (Karpukhin et al., 2020). In BM25,\npassages are represented as bag of words, and the\nranking function is based on term and inverse document frequencies. We use the implementation\nfrom Apache Lucene1 with default parameters, and\ntokenize questions and passages with SpaCy.2 In\nDPR, passages and questions are represented as\ndense vector representations, computed using two\nBERT networks. The ranking function is the dot\nproduct between the query and passage representations. Retrieval is performed using approximate\nnearest neighbors with the FAISS library.3\nReading. Our generative model for open domain\nQA is based on a sequence-to-sequence network,\npretrained on unsupervised data, such as T5 or\nBART (Raffel et al., 2020; Lewis et al., 2020a).\nThe model takes as input the question, as well as\nthe support passages,",
+        "sha256": "612e0de68166458bfd9f568ce8acc23c0c113a23eb2daa8cdda4e962c1ba51ad"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "The FiD passage explicitly says DPR uses two BERT networks; the BERT/GPT training passage says nothing about DPR. Joint refutation is wrong.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate",
+          "relationship_supported": false
+        }
+      ]
+    },
+    {
+      "review_id": "C-3f834c01ad",
+      "kind": "connection",
+      "question_id": "sqlite-1",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "docs-sqlite-isolation:c0007",
+        "document_id": "docs-sqlite-isolation",
+        "title": "Isolation In SQLite",
+        "url": "https://sqlite.org/isolation.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 4497,
+        "end": 5294,
+        "text": "WAL mode permits simultaneous readers and writers. It can do this because changes do not overwrite the original database file, but rather go into the separate write-ahead log file. That means that readers can continue to read the old, original, unaltered content from the original database file at the same time that the writer is appending to the write-ahead log. In WAL mode , SQLite exhibits \"snapshot isolation\". When a read transaction starts, that reader continues to see an unchanging \"snapshot\" of the database file as it existed at the moment in time when the read transaction started. Any write transactions that commit while the read transaction is active are still invisible to the read transaction, because the reader is seeing a snapshot of database file from a prior moment in time.",
+        "sha256": "5057100438447d7a55134efd40c083fb99dbad1d35447d76b4b5f43041e276bd"
+      },
+      "right": {
+        "passage_id": "docs-sqlite-returning:c0004",
+        "document_id": "docs-sqlite-returning",
+        "title": "SQLite RETURNING",
+        "url": "https://sqlite.org/lang_returning.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 3308,
+        "end": 4283,
+        "text": "While SQLite does guarantee that all database changes will occur before any RETURNING output is emitted, it does not guarantee that the order of individual RETURNING rows will match the order in which those rows were changed in the database. The output order for the RETURNING rows is arbitrary and is not necessarily related to the order in which the rows were processed internally.\n\n2.2. Self-Referential Subqueries Are Indeterminate\n\nSQLite guarantees that all database changes will occur before any RETURNING output is emitted , but SQLite makes no guarantees about the order in which database changes occur nor when the RETURNING output is computed in relation to those database changes. RETURNING clause outputs are all computed and placed in temporary storage during the first call to sqlite3_step() but the specific order of when those outputs are computed and the order in which database changes occur is unspecified. The order can change from one query to the next.",
+        "sha256": "525f62b0f24330f5d51855f25e31e007fb3a0f8a61b3232f81c187745af6dcc1"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "The isolation passage supports concurrent readers and writers; RETURNING row ordering does not address that claim.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-5faa23f574",
+      "kind": "connection",
+      "question_id": "artemis-2",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "news-artemis-launch:c0000",
+        "document_id": "news-artemis-launch",
+        "title": "Liftoff! NASA's Artemis I Mega Rocket Launches Orion to Moon",
+        "url": "https://www.nasa.gov/news-release/liftoff-nasas-artemis-i-mega-rocket-launches-orion-to-moon/",
+        "published": "2022-11-16",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 768,
+        "text": "Following a successful launch of NASA’s Space Launch System (SLS), the most powerful rocket in the world, the agency’s Orion spacecraft is on its way to the Moon as part of the Artemis program. Carrying an uncrewed Orion, SLS lifted off for its flight test debut at 1:47 a.m. EST Wednesday from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.\n\nThe launch is the first leg of a mission in which Orion is planned to travel approximately 40,000 miles beyond the Moon and return to Earth over the course of 25.5 days. Known as Artemis I , the mission is a critical part of NASA’s Moon to Mars exploration approach, in which the agency explores for the benefit of humanity. It’s an important test for the agency before flying astronauts on the Artemis II mission.",
+        "sha256": "543bb7ca852112894a01d6817fd249af02492e3ba8242d5504c55c588ccfcbfc"
+      },
+      "right": {
+        "passage_id": "news-artemis-return:c0001",
+        "document_id": "news-artemis-return",
+        "title": "Splashdown! NASA's Orion Returns to Earth After Historic Moon Mission",
+        "url": "https://www.nasa.gov/centers-and-facilities/hq/splashdown-nasas-orion-returns-to-earth-after-historic-moon-mission/",
+        "published": "2022-12-11",
+        "source_type": "full_public_document",
+        "start": 276,
+        "end": 1184,
+        "text": "NASA’s Orion spacecraft for the Artemis I mission splashed down in the Pacific Ocean at 9:40 a.m. PST on Sunday, Dec. 11, after a 25.5 day mission to the Moon. NASA Splashdown is the final milestone of the Artemis I mission that began with a successful liftoff of NASA’s Space Launch System (SLS) rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida. Over the course of 25.5 days, NASA tested Orion in the harsh environment of deep space before flying astronauts on Artemis II . “The splashdown of the Orion spacecraft – which occurred 50 years to the day of the Apollo 17 Moon landing – is the crowning achievement of Artemis I. From the launch of the world’s most powerful rocket to the exceptional journey around the Moon and back to Earth, this flight test is a major step forward in the Artemis Generation of lunar exploration,” said NASA Administrator Bill Nelson. “It wouldn’t",
+        "sha256": "8179f66e9e6f834ff73d1c9582506dab04cb7139bb15561c773e4dcdc6f1d06e"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "corroboration",
+        "reason": "Both passages describe the SLS launch from Pad 39B as part of Artemis I. Launch and return reports share NASA as publisher.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-d514d73eac",
+      "kind": "connection",
+      "question_id": "retrieval-1",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "paper-sbert:c0032",
+        "document_id": "paper-sbert",
+        "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+        "url": "https://aclanthology.org/D19-1410.pdf",
+        "published": "2019-11",
+        "source_type": "full_public_document",
+        "start": 30914,
+        "end": 31927,
+        "text": "depicted in Table 7.\nModel CPU GPU\nAvg. GloVe embeddings 6469 -\nInferSent 137 1876\nUniversal Sentence Encoder 67 1318\nSBERT-base 44 1378\nSBERT-base - smart batching 83 2042\nTable 7: Computation speed (sentences per second) of\nsentence embedding methods. Higher is better.\nOn CPU, InferSent is about 65% faster than\nSBERT. This is due to the much simpler network architecture. InferSent uses a single BiLSTM layer, while BERT uses 12 stacked transformer layers. However, an advantage of transformer networks is the computational efﬁciency\non GPUs. There, SBERT with smart batching\nis about 9% faster than InferSent and about 55%\nfaster than Universal Sentence Encoder. Smart\nbatching achieves a speed-up of 89% on CPU and\n48% on GPU. Average GloVe embeddings is obviously by a large margin the fastest method to compute sentence embeddings.\n8 Conclusion\nWe showed that BERT out-of-the-box maps sentences to a vector space that is rather unsuitable to be used with common similarity measures\nlike cosine-similarity.",
+        "sha256": "0896be1b2b0c588b4e54e04cdf203cf4863d521c1d3a7257b184cd5fe50f6c17"
+      },
+      "right": {
+        "passage_id": "paper-fid:c0009",
+        "document_id": "paper-fid",
+        "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+        "url": "https://aclanthology.org/2021.eacl-main.74.pdf",
+        "published": "2021-04",
+        "source_type": "full_public_document",
+        "start": 8570,
+        "end": 9635,
+        "text": "results on the open domain test set (left), and on\nthe hidden test set (right), competitions.codalab.org/competitions/17208#results).\nRetrieval. For the retrieval of support passages,\nwe consider two methods: BM25 (Robertson et al.,\n1995) and DPR (Karpukhin et al., 2020). In BM25,\npassages are represented as bag of words, and the\nranking function is based on term and inverse document frequencies. We use the implementation\nfrom Apache Lucene1 with default parameters, and\ntokenize questions and passages with SpaCy.2 In\nDPR, passages and questions are represented as\ndense vector representations, computed using two\nBERT networks. The ranking function is the dot\nproduct between the query and passage representations. Retrieval is performed using approximate\nnearest neighbors with the FAISS library.3\nReading. Our generative model for open domain\nQA is based on a sequence-to-sequence network,\npretrained on unsupervised data, such as T5 or\nBART (Raffel et al., 2020; Lewis et al., 2020a).\nThe model takes as input the question, as well as\nthe support passages,",
+        "sha256": "612e0de68166458bfd9f568ce8acc23c0c113a23eb2daa8cdda4e962c1ba51ad"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "The FiD passage supports two BERT networks in DPR; SBERT throughput comparisons neither support nor refute DPR's architecture.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate",
+          "relationship_supported": false
+        }
+      ]
+    },
+    {
+      "review_id": "C-6465395a16",
+      "kind": "connection",
+      "question_id": "sqlite-5",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "docs-sqlite-isolation:c0005",
+        "document_id": "docs-sqlite-isolation",
+        "title": "Isolation In SQLite",
+        "url": "https://sqlite.org/isolation.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 3211,
+        "end": 3629,
+        "text": "Since version 3.7.0 (2010-07-21), SQLite also supports \" WAL mode \". In WAL mode, changes are not written to the original database file. Instead, changes go into a separate \"write-ahead log\" or \"WAL\" file. Later, after the transaction commits, those changes will be moved from the WAL file back into the original database in an operation called \"checkpoint\". WAL mode is enabled by running \" PRAGMA journal_mode=WAL \".",
+        "sha256": "b5ee6f091c4ad93dc854d33f12e903f37ff84e37b50d0e1cad27355c9a5b0ee3"
+      },
+      "right": {
+        "passage_id": "docs-sqlite-returning:c0004",
+        "document_id": "docs-sqlite-returning",
+        "title": "SQLite RETURNING",
+        "url": "https://sqlite.org/lang_returning.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 3308,
+        "end": 4283,
+        "text": "While SQLite does guarantee that all database changes will occur before any RETURNING output is emitted, it does not guarantee that the order of individual RETURNING rows will match the order in which those rows were changed in the database. The output order for the RETURNING rows is arbitrary and is not necessarily related to the order in which the rows were processed internally.\n\n2.2. Self-Referential Subqueries Are Indeterminate\n\nSQLite guarantees that all database changes will occur before any RETURNING output is emitted , but SQLite makes no guarantees about the order in which database changes occur nor when the RETURNING output is computed in relation to those database changes. RETURNING clause outputs are all computed and placed in temporary storage during the first call to sqlite3_step() but the specific order of when those outputs are computed and the order in which database changes occur is unspecified. The order can change from one query to the next.",
+        "sha256": "525f62b0f24330f5d51855f25e31e007fb3a0f8a61b3232f81c187745af6dcc1"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "WAL storage mechanics and RETURNING ordering provide no evidence about selling a patent to a government.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-7702c42a6e",
+      "kind": "connection",
+      "question_id": "artemis-1",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "news-artemis-return:c0001",
+        "document_id": "news-artemis-return",
+        "title": "Splashdown! NASA's Orion Returns to Earth After Historic Moon Mission",
+        "url": "https://www.nasa.gov/centers-and-facilities/hq/splashdown-nasas-orion-returns-to-earth-after-historic-moon-mission/",
+        "published": "2022-12-11",
+        "source_type": "full_public_document",
+        "start": 276,
+        "end": 1184,
+        "text": "NASA’s Orion spacecraft for the Artemis I mission splashed down in the Pacific Ocean at 9:40 a.m. PST on Sunday, Dec. 11, after a 25.5 day mission to the Moon. NASA Splashdown is the final milestone of the Artemis I mission that began with a successful liftoff of NASA’s Space Launch System (SLS) rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida. Over the course of 25.5 days, NASA tested Orion in the harsh environment of deep space before flying astronauts on Artemis II . “The splashdown of the Orion spacecraft – which occurred 50 years to the day of the Apollo 17 Moon landing – is the crowning achievement of Artemis I. From the launch of the world’s most powerful rocket to the exceptional journey around the Moon and back to Earth, this flight test is a major step forward in the Artemis Generation of lunar exploration,” said NASA Administrator Bill Nelson. “It wouldn’t",
+        "sha256": "8179f66e9e6f834ff73d1c9582506dab04cb7139bb15561c773e4dcdc6f1d06e"
+      },
+      "right": {
+        "passage_id": "news-artemis-review:c0000",
+        "document_id": "news-artemis-review",
+        "title": "NASA to Discuss Findings from Successful Artemis I Moon Mission",
+        "url": "https://www.nasa.gov/news-release/nasa-to-discuss-findings-from-successful-artemis-i-moon-mission/",
+        "published": "2023-03-03",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 1029,
+        "text": "NASA will hold a media teleconference at 12 p.m. EST Tuesday, March 7, to provide an update on data analyzed thus far on the agency’s Artemis I Moon mission, the first integrated flight test of the agency’s Space Launch System (SLS) rocket, uncrewed Orion spacecraft, and associated ground systems.\n\nAudio of the call will livestream on the agency’s website at:\n\nNASA’s Orion spacecraft splashed down in the Pacific Ocean, Dec. 11, completing the Artemis I flight test after traveling nearly 270,000 miles from our home planet at its farthest distance – more than 1,000 times farther than where the International Space Station orbits Earth – to intentionally stress systems before flying crew. The mission began with a successful liftoff of NASA’s SLS rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.\n\nTeleconference participants include:\n\nJim Free, associate administrator, Exploration Systems Development Mission Directorate\n\nHoward Hu, manager, Orion Program\n\nJohn Honeycutt, manager, SLS Program",
+        "sha256": "d93fa0bd1d3cedef48807db0152c49f151aabdc0788b010e08a28ef146f469fa"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "corroboration",
+        "reason": "Both passages explicitly describe Orion's Pacific Ocean splashdown in Artemis I. Same publisher; no independence established.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-c68926e432",
+      "kind": "connection",
+      "question_id": "sentence-embeddings-6",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "paper-sbert:c0001",
+        "document_id": "paper-sbert",
+        "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+        "url": "https://aclanthology.org/D19-1410.pdf",
+        "published": "2019-11",
+        "source_type": "full_public_document",
+        "start": 1172,
+        "end": 2345,
+        "text": "use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. This reduces the\neffort for ﬁnding the most similar pair from 65\nhours with BERT / RoBERTa to about 5 seconds with SBERT, while maintaining the accuracy from BERT.\nWe evaluate SBERT and SRoBERTa on common STS tasks and transfer learning tasks,\nwhere it outperforms other state-of-the-art\nsentence embeddings methods.1\n1 Introduction\nIn this publication, we present Sentence-BERT\n(SBERT), a modiﬁcation of the BERT network using siamese and triplet networks that is able to\nderive semantically meaningful sentence embeddings2. This enables BERT to be used for certain\nnew tasks, which up-to-now were not applicable\nfor BERT. These tasks include large-scale seman1Code available: https://github.com/UKPLab/\nsentence-transformers\n2With semantically meaningful we mean that semantically\nsimilar sentences are close in vector space.\ntic similarity comparison, clustering, and information retrieval via semantic search.\nBERT set new state-of-the-art performance on\nvarious sentence classiﬁcation and sentence-pair\nregression tasks. BERT",
+        "sha256": "e6508c8473ceb350be47f97dd1bd52f6b7d4575fef003b1f44a61e2671e5cdc1"
+      },
+      "right": {
+        "passage_id": "paper-simcse:c0026",
+        "document_id": "paper-simcse",
+        "title": "SimCSE: Simple Contrastive Learning of Sentence Embeddings",
+        "url": "https://aclanthology.org/2021.emnlp-main.552.pdf",
+        "published": "2021-11",
+        "source_type": "full_public_document",
+        "start": 25451,
+        "end": 25671,
+        "text": "SimCSE on the\ncombination of MNLI and SNLI datasets (314k).\nMore training details can be found in Appendix A.\n9There is an MLP layer over [CLS] in BERT’s original\nimplementation and we keep it with random initialization.",
+        "sha256": "92e14eee86c9726b72e9d5a2f8ee96e02fac0de114353d1d26a1cbdb7df9499e"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "SBERT and SimCSE architecture details provide no evidence about BERT authors selling a patent.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-e0d42250a8",
+      "kind": "connection",
+      "question_id": "sqlite-6",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "docs-sqlite-isolation:c0016",
+        "document_id": "docs-sqlite-isolation",
+        "title": "Isolation In SQLite",
+        "url": "https://sqlite.org/isolation.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 10634,
+        "end": 11582,
+        "text": "Transactions in SQLite are SERIALIZABLE. Changes made in one database connection are invisible to all other database connections prior to commit. A query sees all changes that are completed on the same database connection prior to the start of the query, regardless of whether or not those changes have been committed. If changes occur on the same database connection after a query starts running but before the query completes, then it is undefined whether or not the query will see those changes. If changes occur on the same database connection after a query starts running but before the query completes, then the query might return a changed row more than once, or it might return a row that was previously deleted. For the purposes of the previous four items, two database connections that use the same shared cache and which enable PRAGMA read_uncommitted are considered to be the same database connection, not separate database connections.",
+        "sha256": "f55bdfba1833236d88facfa89f8cb4308466f07de5f7aa55e1510f6255d75174"
+      },
+      "right": {
+        "passage_id": "docs-sqlite-wal:c0024",
+        "document_id": "docs-sqlite-wal",
+        "title": "SQLite Write-Ahead Logging",
+        "url": "https://sqlite.org/wal.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 18113,
+        "end": 18907,
+        "text": "So in the vast majority of cases, applications need not worry about the WAL file at all. SQLite will automatically take care of it. But it is possible to get SQLite into a state where the WAL file will grow without bound, causing excess disk space usage and slow query speeds. The following bullets enumerate some of the ways that this can happen and how to avoid them.\n\nDisabling the automatic checkpoint mechanism. In its default configuration, SQLite will checkpoint the WAL file at the conclusion of any transaction when the WAL file is more than 1000 pages long. However, compile-time and run-time options exist that can disable or defer this automatic checkpoint. If an application disables the automatic checkpoint, then there is nothing to prevent the WAL file from growing excessively.",
+        "sha256": "eedb56abeb069668cd97678bd420a1da19f6ed4bb51aad38a58315b0ce1ef909"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "Transaction visibility and WAL checkpoint sizes do not establish or contradict a monetary RETURNING query price.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-7c1e384f7a",
+      "kind": "connection",
+      "question_id": "artemis-2",
+      "origins": [
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "news-artemis-launch:c0000",
+        "document_id": "news-artemis-launch",
+        "title": "Liftoff! NASA's Artemis I Mega Rocket Launches Orion to Moon",
+        "url": "https://www.nasa.gov/news-release/liftoff-nasas-artemis-i-mega-rocket-launches-orion-to-moon/",
+        "published": "2022-11-16",
+        "source_type": "full_public_document",
+        "start": 194,
+        "end": 354,
+        "text": "Carrying an uncrewed Orion, SLS lifted off for its flight test debut at 1:47 a.m. EST Wednesday from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.\n\n",
+        "sha256": "919af1762a48e08ce833119176bf1798247150c88fec823c391af8f9d085529d",
+        "context_start": 0,
+        "context_end": 768
+      },
+      "right": {
+        "passage_id": "news-artemis-return:c0001",
+        "document_id": "news-artemis-return",
+        "title": "Splashdown! NASA's Orion Returns to Earth After Historic Moon Mission",
+        "url": "https://www.nasa.gov/centers-and-facilities/hq/splashdown-nasas-orion-returns-to-earth-after-historic-moon-mission/",
+        "published": "2022-12-11",
+        "source_type": "full_public_document",
+        "start": 276,
+        "end": 1184,
+        "text": "NASA’s Orion spacecraft for the Artemis I mission splashed down in the Pacific Ocean at 9:40 a.m. PST on Sunday, Dec. 11, after a 25.5 day mission to the Moon. NASA Splashdown is the final milestone of the Artemis I mission that began with a successful liftoff of NASA’s Space Launch System (SLS) rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida. Over the course of 25.5 days, NASA tested Orion in the harsh environment of deep space before flying astronauts on Artemis II . “The splashdown of the Orion spacecraft – which occurred 50 years to the day of the Apollo 17 Moon landing – is the crowning achievement of Artemis I. From the launch of the world’s most powerful rocket to the exceptional journey around the Moon and back to Earth, this flight test is a major step forward in the Artemis Generation of lunar exploration,” said NASA Administrator Bill Nelson. “It wouldn’t",
+        "sha256": "8179f66e9e6f834ff73d1c9582506dab04cb7139bb15561c773e4dcdc6f1d06e"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "corroboration",
+        "reason": "The selected launch sentence and the return report describe SLS departing Pad 39B. Identifying the first as Artemis I also uses its source article context.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-a9d477c9a7",
+      "kind": "connection",
+      "question_id": "retrieval-3",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "paper-bert:c0011",
+        "document_id": "paper-bert",
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "url": "https://aclanthology.org/N19-1423.pdf",
+        "published": "2019-06",
+        "source_type": "full_public_document",
+        "start": 11623,
+        "end": 12152,
+        "text": "to have the same model\nsize as OpenAI GPT for comparison purposes.\nCritically, however, the BERT Transformer uses\nbidirectional self-attention, while the GPT Transformer uses constrained self-attention where every\ntoken can only attend to context to its left.4\n1https://github.com/tensorﬂow/tensor2tensor\n2http://nlp.seas.harvard.edu/2018/04/03/attention.html\n3In all cases we set the feed-forward/ﬁlter size to be 4H,\ni.e., 3072 for the H = 768 and 4096 for the H = 1024.\n4We note that in the literature the bidirectional Trans-",
+        "sha256": "f8fb26435f3f17d6f7d0a292febe63e4c2d3a77595cefdf72ad9605019a75821"
+      },
+      "right": {
+        "passage_id": "paper-sbert:c0032",
+        "document_id": "paper-sbert",
+        "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+        "url": "https://aclanthology.org/D19-1410.pdf",
+        "published": "2019-11",
+        "source_type": "full_public_document",
+        "start": 30914,
+        "end": 31927,
+        "text": "depicted in Table 7.\nModel CPU GPU\nAvg. GloVe embeddings 6469 -\nInferSent 137 1876\nUniversal Sentence Encoder 67 1318\nSBERT-base 44 1378\nSBERT-base - smart batching 83 2042\nTable 7: Computation speed (sentences per second) of\nsentence embedding methods. Higher is better.\nOn CPU, InferSent is about 65% faster than\nSBERT. This is due to the much simpler network architecture. InferSent uses a single BiLSTM layer, while BERT uses 12 stacked transformer layers. However, an advantage of transformer networks is the computational efﬁciency\non GPUs. There, SBERT with smart batching\nis about 9% faster than InferSent and about 55%\nfaster than Universal Sentence Encoder. Smart\nbatching achieves a speed-up of 89% on CPU and\n48% on GPU. Average GloVe embeddings is obviously by a large margin the fastest method to compute sentence embeddings.\n8 Conclusion\nWe showed that BERT out-of-the-box maps sentences to a vector space that is rather unsuitable to be used with common similarity measures\nlike cosine-similarity.",
+        "sha256": "0896be1b2b0c588b4e54e04cdf203cf4863d521c1d3a7257b184cd5fe50f6c17"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "BERT attention and SBERT throughput do not address ColBERTv2 residual compression.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-49e3ef3e25",
+      "kind": "connection",
+      "question_id": "sqlite-4",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "docs-sqlite-isolation:c0007",
+        "document_id": "docs-sqlite-isolation",
+        "title": "Isolation In SQLite",
+        "url": "https://sqlite.org/isolation.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 4497,
+        "end": 5294,
+        "text": "WAL mode permits simultaneous readers and writers. It can do this because changes do not overwrite the original database file, but rather go into the separate write-ahead log file. That means that readers can continue to read the old, original, unaltered content from the original database file at the same time that the writer is appending to the write-ahead log. In WAL mode , SQLite exhibits \"snapshot isolation\". When a read transaction starts, that reader continues to see an unchanging \"snapshot\" of the database file as it existed at the moment in time when the read transaction started. Any write transactions that commit while the read transaction is active are still invisible to the read transaction, because the reader is seeing a snapshot of database file from a prior moment in time.",
+        "sha256": "5057100438447d7a55134efd40c083fb99dbad1d35447d76b4b5f43041e276bd"
+      },
+      "right": {
+        "passage_id": "docs-sqlite-wal:c0035",
+        "document_id": "docs-sqlite-wal",
+        "title": "SQLite Write-Ahead Logging",
+        "url": "https://sqlite.org/wal.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 26103,
+        "end": 26914,
+        "text": "The database file format is unchanged for WAL mode. However, the WAL file and the wal-index are new concepts and so older versions of SQLite will not know how to recover a crashed SQLite database that was operating in WAL mode when the crash occurred. To prevent older versions of SQLite (prior to version 3.7.0, 2010-07-22) from trying to recover a WAL-mode database (and making matters worse) the database file format version numbers (bytes 18 and 19 in the database header ) are increased from 1 to 2 in WAL mode. Thus, if an older version of SQLite attempts to connect to an SQLite database that is operating in WAL mode, it will report an error along the lines of \"file is encrypted or is not a database\".\n\nOne can explicitly change out of WAL mode using a pragma such as this:\n\nPRAGMA journal_mode=DELETE;",
+        "sha256": "69795cc68ff7f817dcfa05182adf11b32f2c1152745894c5a84e7549614e1d88"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "Concurrent reading/writing does not imply multiple simultaneous writers; the other passage describes file-format compatibility.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-79cbce700b",
+      "kind": "connection",
+      "question_id": "artemis-2",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "news-artemis-return:c0001",
+        "document_id": "news-artemis-return",
+        "title": "Splashdown! NASA's Orion Returns to Earth After Historic Moon Mission",
+        "url": "https://www.nasa.gov/centers-and-facilities/hq/splashdown-nasas-orion-returns-to-earth-after-historic-moon-mission/",
+        "published": "2022-12-11",
+        "source_type": "full_public_document",
+        "start": 276,
+        "end": 1184,
+        "text": "NASA’s Orion spacecraft for the Artemis I mission splashed down in the Pacific Ocean at 9:40 a.m. PST on Sunday, Dec. 11, after a 25.5 day mission to the Moon. NASA Splashdown is the final milestone of the Artemis I mission that began with a successful liftoff of NASA’s Space Launch System (SLS) rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida. Over the course of 25.5 days, NASA tested Orion in the harsh environment of deep space before flying astronauts on Artemis II . “The splashdown of the Orion spacecraft – which occurred 50 years to the day of the Apollo 17 Moon landing – is the crowning achievement of Artemis I. From the launch of the world’s most powerful rocket to the exceptional journey around the Moon and back to Earth, this flight test is a major step forward in the Artemis Generation of lunar exploration,” said NASA Administrator Bill Nelson. “It wouldn’t",
+        "sha256": "8179f66e9e6f834ff73d1c9582506dab04cb7139bb15561c773e4dcdc6f1d06e"
+      },
+      "right": {
+        "passage_id": "news-artemis-review:c0000",
+        "document_id": "news-artemis-review",
+        "title": "NASA to Discuss Findings from Successful Artemis I Moon Mission",
+        "url": "https://www.nasa.gov/news-release/nasa-to-discuss-findings-from-successful-artemis-i-moon-mission/",
+        "published": "2023-03-03",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 1029,
+        "text": "NASA will hold a media teleconference at 12 p.m. EST Tuesday, March 7, to provide an update on data analyzed thus far on the agency’s Artemis I Moon mission, the first integrated flight test of the agency’s Space Launch System (SLS) rocket, uncrewed Orion spacecraft, and associated ground systems.\n\nAudio of the call will livestream on the agency’s website at:\n\nNASA’s Orion spacecraft splashed down in the Pacific Ocean, Dec. 11, completing the Artemis I flight test after traveling nearly 270,000 miles from our home planet at its farthest distance – more than 1,000 times farther than where the International Space Station orbits Earth – to intentionally stress systems before flying crew. The mission began with a successful liftoff of NASA’s SLS rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.\n\nTeleconference participants include:\n\nJim Free, associate administrator, Exploration Systems Development Mission Directorate\n\nHoward Hu, manager, Orion Program\n\nJohn Honeycutt, manager, SLS Program",
+        "sha256": "d93fa0bd1d3cedef48807db0152c49f151aabdc0788b010e08a28ef146f469fa"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "corroboration",
+        "reason": "Both reports explicitly identify the Artemis I SLS liftoff from Pad 39B.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-69d07b90a5",
+      "kind": "connection",
+      "question_id": "retrieval-4",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate"
+        }
+      ],
+      "left": {
+        "passage_id": "paper-dpr:c0010",
+        "document_id": "paper-dpr",
+        "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "url": "https://aclanthology.org/2020.emnlp-main.550.pdf",
+        "published": "2020-11",
+        "source_type": "full_public_document",
+        "start": 10020,
+        "end": 11041,
+        "text": "Gray, 2012). As our ablation study\nﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose\nthe simpler inner product function and improve the\ndense passage retriever by learning better encoders.\nEncoders Although in principle the question and\npassage encoders can be implemented by any neural networks, in this work we use two independent\nBERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS]\ntoken as the output, sod = 768.\nInference During inference time, we apply the\npassage encoderEP to all the passages and index\nthem using FAISS (Johnson et al., 2017) ofﬂine.\nFAISS is an extremely efﬁcient, open-source library for similarity search and clustering of dense\nvectors, which can easily be applied to billions of\nvectors. Given a questionq at run-time, we derive\nits embeddingvq =EQ(q) and retrieve the topk\npassages with embeddings closest tovq.\n3.2 Training\nTraining the encoders so that the dot-product similarity (Eq. (1)) becomes a good",
+        "sha256": "94fe619e6c9ecfc6263c46a1e2164a9c5cc5cef18d51c622ad9f8f8c8d9fef6f"
+      },
+      "right": {
+        "passage_id": "paper-colbert2:c0088",
+        "document_id": "paper-colbert2",
+        "title": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction",
+        "url": "https://aclanthology.org/2022.naacl-main.272.pdf",
+        "published": "2022-07",
+        "source_type": "full_public_document",
+        "start": 83566,
+        "end": 84189,
+        "text": "the maximum\nquery length used by ColBERTv2 to 64.\nWe use the open source BEIR implementation11\nand SPLADEv2 evaluation12 code as the basis for\nour evaluations of SPLADEv2 and ANCE as well\nas for BM25 on LoTTE. We use the Anserini (Yang\net al., 2018a) toolkit for BM25 on the Wikipedia\nOpen-QA retrieval tests as in Khattab et al. (2021b).\nWe use the implementation developed by the RocketQAv2 authors for evaluating RocketQAv2.13\n10https://github.com/facebookresearch/DPR/blob/\nmain/dpr/data/qa_validation.py\n11https://github.com/UKPLab/beir\n12https://github.com/naver/splade\n13https://github.com/PaddlePaddle/RocketQA\n3733",
+        "sha256": "b3f69f6db972f14adb796dd61cf7155309ad26aa8ff8ea0520fc15600f402db0"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "DPR's encoder paragraph refutes the no-BERT claim. A ColBERTv2 evaluation-tools paragraph and DPR URL do not provide a second refutation.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate",
+          "relationship_supported": false
+        }
+      ]
+    },
+    {
+      "review_id": "C-ef753dd3df",
+      "kind": "connection",
+      "question_id": "sqlite-1",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "corroboration",
+          "assessment": "model_supported_candidate"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "docs-sqlite-isolation:c0007",
+        "document_id": "docs-sqlite-isolation",
+        "title": "Isolation In SQLite",
+        "url": "https://sqlite.org/isolation.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 4497,
+        "end": 5294,
+        "text": "WAL mode permits simultaneous readers and writers. It can do this because changes do not overwrite the original database file, but rather go into the separate write-ahead log file. That means that readers can continue to read the old, original, unaltered content from the original database file at the same time that the writer is appending to the write-ahead log. In WAL mode , SQLite exhibits \"snapshot isolation\". When a read transaction starts, that reader continues to see an unchanging \"snapshot\" of the database file as it existed at the moment in time when the read transaction started. Any write transactions that commit while the read transaction is active are still invisible to the read transaction, because the reader is seeing a snapshot of database file from a prior moment in time.",
+        "sha256": "5057100438447d7a55134efd40c083fb99dbad1d35447d76b4b5f43041e276bd"
+      },
+      "right": {
+        "passage_id": "docs-sqlite-wal:c0000",
+        "document_id": "docs-sqlite-wal",
+        "title": "SQLite Write-Ahead Logging",
+        "url": "https://sqlite.org/wal.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 755,
+        "text": "1. Overview\n\nThe default method by which SQLite implements atomic commit and rollback is a rollback journal . Beginning with version 3.7.0 (2010-07-21), a new \"Write-Ahead Log\" option (hereafter referred to as \"WAL\") is available.\n\nThere are advantages and disadvantages to using WAL instead of a rollback journal. Advantages include:\n\nWAL is significantly faster in most scenarios.\n\nWAL provides more concurrency as readers do not block writers and a writer does not block readers. Reading and writing can proceed concurrently.\n\nDisk I/O operations tends to be more sequential using WAL.\n\nWAL uses many fewer fsync() operations and is thus less vulnerable to problems on systems where the fsync() system call is broken.\n\nBut there are also disadvantages:",
+        "sha256": "d8f291745b5b8987f983db7ca31394394a828ba49123a25af78ebfb4fe882508"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "corroboration",
+        "reason": "Both SQLite passages explicitly permit concurrent readers and writers in WAL mode. This supports the supplied claim.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": [
+        {
+          "method": "legacy",
+          "relation": "corroboration",
+          "assessment": "model_supported_candidate",
+          "relationship_supported": true
+        }
+      ]
+    },
+    {
+      "review_id": "C-f158607af6",
+      "kind": "connection",
+      "question_id": "starliner-1",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "news-starliner-return:c0002",
+        "document_id": "news-starliner-return",
+        "title": "NASA, Boeing Welcome Starliner Spacecraft to Earth, Close Mission",
+        "url": "https://www.nasa.gov/news-release/nasa-boeing-welcome-starliner-spacecraft-to-earth-close-mission/",
+        "published": "2024-09-07",
+        "source_type": "full_public_document",
+        "start": 1735,
+        "end": 2430,
+        "text": "NASA astronauts Butch Wilmore and Suni Williams launched on June 5 aboard Starliner for the agency’s Boeing Crewed Flight Test from Cape Canaveral Space Force Station in Florida. On June 6, as Starliner approached the space station, NASA and Boeing identified helium leaks and experienced issues with the spacecraft’s reaction control thrusters. Following weeks of in-space and ground testing, technical interchange meetings, and agency reviews, NASA made the decision to prioritize safety and return Starliner without its crew. Wilmore and Williams will continue their work aboard station as part of the Expedition 71/72 crew, returning in February 2025 with the agency’s SpaceX Crew-9 mission.",
+        "sha256": "351496e5c824e55ac97de77916d2b1951062c05e2c943bd84dfea0aaf65de5cb"
+      },
+      "right": {
+        "passage_id": "news-starliner-launch:c0000",
+        "document_id": "news-starliner-launch",
+        "title": "LIFTOFF! NASA Astronauts Pilot First Starliner Crewed Test to Station",
+        "url": "https://www.nasa.gov/news-release/liftoff-nasa-astronauts-pilot-first-starliner-crewed-test-to-station/",
+        "published": "2024-06-05",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 887,
+        "text": "Editor’s note: This release was updated June 6, 2024, to reflect new times for Thursday’s activities including docking, hatch opening, welcome remarks, and a post-docking news conference. A previously planned Earth to space call that evening with crew and NASA leadership also was postponed.\n\nEditor’s note: This release was updated June 5, 2024, to include instructions on how to attend the post-docking briefing on Thursday, June 6.\n\nNASA astronauts Butch Wilmore and Suni Williams are safely in orbit on the first crewed flight test aboard Boeing’s Starliner spacecraft bound for the International Space Station.\n\nAs part of NASA’s Boeing Crew Flight Test, the astronauts lifted off at 10:52 a.m. EDT Wednesday on a ULA (United Launch Alliance) Atlas V rocket from Space Launch Complex-41 at Cape Canaveral Space Force Station in Florida on an end-to-end test of the Starliner system.",
+        "sha256": "2cd527e9350b005772873aaaf6f7a51ffe6860f6e30290f7ad66d941bb2aa032"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "corroboration",
+        "reason": "The return article names both astronauts launching aboard Starliner; the launch article describes the same astronauts' liftoff.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-a9e880e9b4",
+      "kind": "connection",
+      "question_id": "sentence-embeddings-1",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "conflicting_accounts",
+          "assessment": "model_supported_candidate"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "paper-sbert:c0001",
+        "document_id": "paper-sbert",
+        "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+        "url": "https://aclanthology.org/D19-1410.pdf",
+        "published": "2019-11",
+        "source_type": "full_public_document",
+        "start": 1172,
+        "end": 2345,
+        "text": "use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. This reduces the\neffort for ﬁnding the most similar pair from 65\nhours with BERT / RoBERTa to about 5 seconds with SBERT, while maintaining the accuracy from BERT.\nWe evaluate SBERT and SRoBERTa on common STS tasks and transfer learning tasks,\nwhere it outperforms other state-of-the-art\nsentence embeddings methods.1\n1 Introduction\nIn this publication, we present Sentence-BERT\n(SBERT), a modiﬁcation of the BERT network using siamese and triplet networks that is able to\nderive semantically meaningful sentence embeddings2. This enables BERT to be used for certain\nnew tasks, which up-to-now were not applicable\nfor BERT. These tasks include large-scale seman1Code available: https://github.com/UKPLab/\nsentence-transformers\n2With semantically meaningful we mean that semantically\nsimilar sentences are close in vector space.\ntic similarity comparison, clustering, and information retrieval via semantic search.\nBERT set new state-of-the-art performance on\nvarious sentence classiﬁcation and sentence-pair\nregression tasks. BERT",
+        "sha256": "e6508c8473ceb350be47f97dd1bd52f6b7d4575fef003b1f44a61e2671e5cdc1"
+      },
+      "right": {
+        "passage_id": "paper-fid:c0009",
+        "document_id": "paper-fid",
+        "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+        "url": "https://aclanthology.org/2021.eacl-main.74.pdf",
+        "published": "2021-04",
+        "source_type": "full_public_document",
+        "start": 8570,
+        "end": 9635,
+        "text": "results on the open domain test set (left), and on\nthe hidden test set (right), competitions.codalab.org/competitions/17208#results).\nRetrieval. For the retrieval of support passages,\nwe consider two methods: BM25 (Robertson et al.,\n1995) and DPR (Karpukhin et al., 2020). In BM25,\npassages are represented as bag of words, and the\nranking function is based on term and inverse document frequencies. We use the implementation\nfrom Apache Lucene1 with default parameters, and\ntokenize questions and passages with SpaCy.2 In\nDPR, passages and questions are represented as\ndense vector representations, computed using two\nBERT networks. The ranking function is the dot\nproduct between the query and passage representations. Retrieval is performed using approximate\nnearest neighbors with the FAISS library.3\nReading. Our generative model for open domain\nQA is based on a sequence-to-sequence network,\npretrained on unsupervised data, such as T5 or\nBART (Raffel et al., 2020; Lewis et al., 2020a).\nThe model takes as input the question, as well as\nthe support passages,",
+        "sha256": "612e0de68166458bfd9f568ce8acc23c0c113a23eb2daa8cdda4e962c1ba51ad"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "The SBERT passage supports siamese networks. DPR's two BERT encoders describe a different system and do not contradict SBERT.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": [
+        {
+          "method": "legacy",
+          "relation": "conflicting_accounts",
+          "assessment": "model_supported_candidate",
+          "relationship_supported": false
+        }
+      ]
+    },
+    {
+      "review_id": "C-cf1e4b1da7",
+      "kind": "connection",
+      "question_id": "sqlite-5",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "docs-sqlite-wal:c0035",
+        "document_id": "docs-sqlite-wal",
+        "title": "SQLite Write-Ahead Logging",
+        "url": "https://sqlite.org/wal.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 26103,
+        "end": 26914,
+        "text": "The database file format is unchanged for WAL mode. However, the WAL file and the wal-index are new concepts and so older versions of SQLite will not know how to recover a crashed SQLite database that was operating in WAL mode when the crash occurred. To prevent older versions of SQLite (prior to version 3.7.0, 2010-07-22) from trying to recover a WAL-mode database (and making matters worse) the database file format version numbers (bytes 18 and 19 in the database header ) are increased from 1 to 2 in WAL mode. Thus, if an older version of SQLite attempts to connect to an SQLite database that is operating in WAL mode, it will report an error along the lines of \"file is encrypted or is not a database\".\n\nOne can explicitly change out of WAL mode using a pragma such as this:\n\nPRAGMA journal_mode=DELETE;",
+        "sha256": "69795cc68ff7f817dcfa05182adf11b32f2c1152745894c5a84e7549614e1d88"
+      },
+      "right": {
+        "passage_id": "docs-sqlite-isolation:c0005",
+        "document_id": "docs-sqlite-isolation",
+        "title": "Isolation In SQLite",
+        "url": "https://sqlite.org/isolation.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 3211,
+        "end": 3629,
+        "text": "Since version 3.7.0 (2010-07-21), SQLite also supports \" WAL mode \". In WAL mode, changes are not written to the original database file. Instead, changes go into a separate \"write-ahead log\" or \"WAL\" file. Later, after the transaction commits, those changes will be moved from the WAL file back into the original database in an operation called \"checkpoint\". WAL mode is enabled by running \" PRAGMA journal_mode=WAL \".",
+        "sha256": "b5ee6f091c4ad93dc854d33f12e903f37ff84e37b50d0e1cad27355c9a5b0ee3"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "Both passages discuss WAL mechanics or compatibility, without evidence about patent sales.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-d2c85ddd0c",
+      "kind": "connection",
+      "question_id": "starliner-5",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "news-starliner-decision:c0000",
+        "document_id": "news-starliner-decision",
+        "title": "NASA Decides to Bring Starliner Spacecraft Back to Earth Without Crew",
+        "url": "https://www.nasa.gov/news-release/nasa-decides-to-bring-starliner-spacecraft-back-to-earth-without-crew/",
+        "published": "2024-08-24",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 1024,
+        "text": "NASA will return Boeing’s Starliner to Earth without astronauts Butch Wilmore and Suni Williams aboard the spacecraft, the agency announced Saturday. The uncrewed return allows NASA and Boeing to continue gathering testing data on Starliner during its upcoming flight home, while also not accepting more risk than necessary for its crew.\n\nWilmore and Williams, who flew to the International Space Station in June aboard NASA’s Boeing Crew Flight Test, have been busy supporting station research, maintenance, and Starliner system testing and data analysis, among other activities.\n\n“Spaceflight is risky, even at its safest and most routine. A test flight, by nature, is neither safe, nor routine. The decision to keep Butch and Suni aboard the International Space Station and bring Boeing’s Starliner home uncrewed is the result of our commitment to safety: our core value and our North Star,” said NASA Administrator Bill Nelson. “I’m grateful to both the NASA and Boeing teams for all their incredible and detailed work.”",
+        "sha256": "0b8a7e76bab9c67987b61d9b9015c41d52ee5b237da2cac72f57d216c4e3fbd7"
+      },
+      "right": {
+        "passage_id": "news-starliner-launch:c0000",
+        "document_id": "news-starliner-launch",
+        "title": "LIFTOFF! NASA Astronauts Pilot First Starliner Crewed Test to Station",
+        "url": "https://www.nasa.gov/news-release/liftoff-nasa-astronauts-pilot-first-starliner-crewed-test-to-station/",
+        "published": "2024-06-05",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 887,
+        "text": "Editor’s note: This release was updated June 6, 2024, to reflect new times for Thursday’s activities including docking, hatch opening, welcome remarks, and a post-docking news conference. A previously planned Earth to space call that evening with crew and NASA leadership also was postponed.\n\nEditor’s note: This release was updated June 5, 2024, to include instructions on how to attend the post-docking briefing on Thursday, June 6.\n\nNASA astronauts Butch Wilmore and Suni Williams are safely in orbit on the first crewed flight test aboard Boeing’s Starliner spacecraft bound for the International Space Station.\n\nAs part of NASA’s Boeing Crew Flight Test, the astronauts lifted off at 10:52 a.m. EDT Wednesday on a ULA (United Launch Alliance) Atlas V rocket from Space Launch Complex-41 at Cape Canaveral Space Force Station in Florida on an end-to-end test of the Starliner system.",
+        "sha256": "2cd527e9350b005772873aaaf6f7a51ffe6860f6e30290f7ad66d941bb2aa032"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "The return decision and crewed launch do not establish that a patent sale did or did not happen.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate",
+          "relationship_supported": false
+        }
+      ]
+    },
+    {
+      "review_id": "C-cda75d0621",
+      "kind": "connection",
+      "question_id": "sentence-embeddings-1",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "paper-dpr:c0010",
+        "document_id": "paper-dpr",
+        "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "url": "https://aclanthology.org/2020.emnlp-main.550.pdf",
+        "published": "2020-11",
+        "source_type": "full_public_document",
+        "start": 10020,
+        "end": 11041,
+        "text": "Gray, 2012). As our ablation study\nﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose\nthe simpler inner product function and improve the\ndense passage retriever by learning better encoders.\nEncoders Although in principle the question and\npassage encoders can be implemented by any neural networks, in this work we use two independent\nBERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS]\ntoken as the output, sod = 768.\nInference During inference time, we apply the\npassage encoderEP to all the passages and index\nthem using FAISS (Johnson et al., 2017) ofﬂine.\nFAISS is an extremely efﬁcient, open-source library for similarity search and clustering of dense\nvectors, which can easily be applied to billions of\nvectors. Given a questionq at run-time, we derive\nits embeddingvq =EQ(q) and retrieve the topk\npassages with embeddings closest tovq.\n3.2 Training\nTraining the encoders so that the dot-product similarity (Eq. (1)) becomes a good",
+        "sha256": "94fe619e6c9ecfc6263c46a1e2164a9c5cc5cef18d51c622ad9f8f8c8d9fef6f"
+      },
+      "right": {
+        "passage_id": "paper-bert:c0011",
+        "document_id": "paper-bert",
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "url": "https://aclanthology.org/N19-1423.pdf",
+        "published": "2019-06",
+        "source_type": "full_public_document",
+        "start": 11623,
+        "end": 12152,
+        "text": "to have the same model\nsize as OpenAI GPT for comparison purposes.\nCritically, however, the BERT Transformer uses\nbidirectional self-attention, while the GPT Transformer uses constrained self-attention where every\ntoken can only attend to context to its left.4\n1https://github.com/tensorﬂow/tensor2tensor\n2http://nlp.seas.harvard.edu/2018/04/03/attention.html\n3In all cases we set the feed-forward/ﬁlter size to be 4H,\ni.e., 3072 for the H = 768 and 4096 for the H = 1024.\n4We note that in the literature the bidirectional Trans-",
+        "sha256": "f8fb26435f3f17d6f7d0a292febe63e4c2d3a77595cefdf72ad9605019a75821"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "DPR encoder design and BERT attention describe different systems from SBERT; neither establishes the SBERT siamese-network claim.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-630d1fb4bd",
+      "kind": "connection",
+      "question_id": "python-2",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "docs-python-freethread:c0002",
+        "document_id": "docs-python-freethread",
+        "title": "Python experimental support for free threading",
+        "url": "https://docs.python.org/3.13/howto/free-threading-python.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 2120,
+        "end": 3252,
+        "text": "Free-threaded builds of CPython support optionally running with the GIL enabled at runtime using the environment variable PYTHON_GIL or the command-line option -X gil .\n\nThe GIL may also automatically be enabled when importing a C-API extension module that is not explicitly marked as supporting free threading. A warning will be printed in this case.\n\nIn addition to individual package documentation, the following websites track the status of popular packages support for free threading:\n\nhttps://py-free-threading.github.io/tracking/\n\nhttps://hugovk.github.io/free-threaded-wheels/\n\nThread safety ¶\n\nThe free-threaded build of CPython aims to provide similar thread-safety behavior at the Python level to the default GIL-enabled build. Built-in types like dict , list , and set use internal locks to protect against concurrent modifications in ways that behave similarly to the GIL. However, Python has not historically guaranteed specific behavior for concurrent modifications to these built-in types, so this should be treated as a description of the current implementation, not a guarantee of current or future behavior.\n\nNote",
+        "sha256": "ac7ce98f8408100065ad59b36c69496fc64ef044c3ebc2e5df97814bf7fbc07a"
+      },
+      "right": {
+        "passage_id": "docs-python-threading:c0003",
+        "document_id": "docs-python-threading",
+        "title": "threading: Thread-based parallelism",
+        "url": "https://docs.python.org/3.13/library/threading.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 2374,
+        "end": 3378,
+        "text": "CPython implementation detail: In CPython, due to the Global Interpreter Lock , only one thread can execute Python code at once (even though certain performance-oriented libraries might overcome this limitation). If you want your application to make better use of the computational resources of multi-core machines, you are advised to use multiprocessing or concurrent.futures.ProcessPoolExecutor . However, threading is still an appropriate model if you want to run multiple I/O-bound tasks simultaneously.\n\nGIL and performance considerations ¶\n\nUnlike the multiprocessing module, which uses separate processes to bypass the global interpreter lock (GIL), the threading module operates within a single process, meaning that all threads share the same memory space. However, the GIL limits the performance gains of threading when it comes to CPU-bound tasks, as only one thread can execute Python bytecode at a time. Despite this, threads remain a useful tool for achieving concurrency in many scenarios.",
+        "sha256": "9b3db1fa24f4eba3099f283c87c42e3a46c50fe03bdc83996d924d58e18e4fdb"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "The free-threading passage directly supports optional GIL operation. The generic threading passage discusses the ordinary GIL and does not establish the same free-threaded-build claim.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-6ae330c0a9",
+      "kind": "connection",
+      "question_id": "artemis-2",
+      "origins": [
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "news-artemis-launch:c0000",
+        "document_id": "news-artemis-launch",
+        "title": "Liftoff! NASA's Artemis I Mega Rocket Launches Orion to Moon",
+        "url": "https://www.nasa.gov/news-release/liftoff-nasas-artemis-i-mega-rocket-launches-orion-to-moon/",
+        "published": "2022-11-16",
+        "source_type": "full_public_document",
+        "start": 194,
+        "end": 354,
+        "text": "Carrying an uncrewed Orion, SLS lifted off for its flight test debut at 1:47 a.m. EST Wednesday from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.\n\n",
+        "sha256": "919af1762a48e08ce833119176bf1798247150c88fec823c391af8f9d085529d",
+        "context_start": 0,
+        "context_end": 768
+      },
+      "right": {
+        "passage_id": "news-artemis-review:c0000",
+        "document_id": "news-artemis-review",
+        "title": "NASA to Discuss Findings from Successful Artemis I Moon Mission",
+        "url": "https://www.nasa.gov/news-release/nasa-to-discuss-findings-from-successful-artemis-i-moon-mission/",
+        "published": "2023-03-03",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 1029,
+        "text": "NASA will hold a media teleconference at 12 p.m. EST Tuesday, March 7, to provide an update on data analyzed thus far on the agency’s Artemis I Moon mission, the first integrated flight test of the agency’s Space Launch System (SLS) rocket, uncrewed Orion spacecraft, and associated ground systems.\n\nAudio of the call will livestream on the agency’s website at:\n\nNASA’s Orion spacecraft splashed down in the Pacific Ocean, Dec. 11, completing the Artemis I flight test after traveling nearly 270,000 miles from our home planet at its farthest distance – more than 1,000 times farther than where the International Space Station orbits Earth – to intentionally stress systems before flying crew. The mission began with a successful liftoff of NASA’s SLS rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.\n\nTeleconference participants include:\n\nJim Free, associate administrator, Exploration Systems Development Mission Directorate\n\nHoward Hu, manager, Orion Program\n\nJohn Honeycutt, manager, SLS Program",
+        "sha256": "d93fa0bd1d3cedef48807db0152c49f151aabdc0788b010e08a28ef146f469fa"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "corroboration",
+        "reason": "The launch sentence and later mission review identify the same Pad 39B departure; the launch sentence's Artemis I identity relies on article context.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-2ae242f096",
+      "kind": "connection",
+      "question_id": "retrieval-1",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "paper-sbert:c0032",
+        "document_id": "paper-sbert",
+        "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+        "url": "https://aclanthology.org/D19-1410.pdf",
+        "published": "2019-11",
+        "source_type": "full_public_document",
+        "start": 30914,
+        "end": 31927,
+        "text": "depicted in Table 7.\nModel CPU GPU\nAvg. GloVe embeddings 6469 -\nInferSent 137 1876\nUniversal Sentence Encoder 67 1318\nSBERT-base 44 1378\nSBERT-base - smart batching 83 2042\nTable 7: Computation speed (sentences per second) of\nsentence embedding methods. Higher is better.\nOn CPU, InferSent is about 65% faster than\nSBERT. This is due to the much simpler network architecture. InferSent uses a single BiLSTM layer, while BERT uses 12 stacked transformer layers. However, an advantage of transformer networks is the computational efﬁciency\non GPUs. There, SBERT with smart batching\nis about 9% faster than InferSent and about 55%\nfaster than Universal Sentence Encoder. Smart\nbatching achieves a speed-up of 89% on CPU and\n48% on GPU. Average GloVe embeddings is obviously by a large margin the fastest method to compute sentence embeddings.\n8 Conclusion\nWe showed that BERT out-of-the-box maps sentences to a vector space that is rather unsuitable to be used with common similarity measures\nlike cosine-similarity.",
+        "sha256": "0896be1b2b0c588b4e54e04cdf203cf4863d521c1d3a7257b184cd5fe50f6c17"
+      },
+      "right": {
+        "passage_id": "paper-bert:c0058",
+        "document_id": "paper-bert",
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "url": "https://aclanthology.org/N19-1423.pdf",
+        "published": "2019-06",
+        "source_type": "full_public_document",
+        "start": 55144,
+        "end": 56079,
+        "text": "to make it as close to\nGPT as possible so that the two methods could be\nminimally compared. The core argument of this\nwork is that the bi-directionality and the two pretraining tasks presented in Section 3.1 account for\nthe majority of the empirical improvements, but\nwe do note that there are several other differences\nbetween how BERT and GPT were trained:\n• GPT is trained on the BooksCorpus (800M\nwords); BERT is trained on the BooksCorpus (800M words) and Wikipedia (2,500M\nwords).\n• GPT uses a sentence separator ( [SEP]) and\nclassiﬁer token ( [CLS]) which are only introduced at ﬁne-tuning time; BERT learns\n[SEP], [CLS] and sentence A/B embeddings during pre-training.\n• GPT was trained for 1M steps with a batch\nsize of 32,000 words; BERT was trained for\n1M steps with a batch size of 128,000 words.\n• GPT used the same learning rate of 5e-5 for\nall ﬁne-tuning experiments; BERT chooses a\ntask-speciﬁc ﬁne-tuning learning rate",
+        "sha256": "037bfcacc34aa00f331251d75eda293bba5f538fec6a4b9fa5aef8f40ad2fed7"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "SBERT throughput and BERT/GPT pretraining do not specify DPR's encoders. Neither is a refutation of DPR using two BERT encoders.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate",
+          "relationship_supported": false
+        }
+      ]
+    },
+    {
+      "review_id": "C-589e825ffe",
+      "kind": "connection",
+      "question_id": "sqlite-4",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "shared_mention",
+          "assessment": "unverified"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "docs-sqlite-wal:c0035",
+        "document_id": "docs-sqlite-wal",
+        "title": "SQLite Write-Ahead Logging",
+        "url": "https://sqlite.org/wal.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 26103,
+        "end": 26914,
+        "text": "The database file format is unchanged for WAL mode. However, the WAL file and the wal-index are new concepts and so older versions of SQLite will not know how to recover a crashed SQLite database that was operating in WAL mode when the crash occurred. To prevent older versions of SQLite (prior to version 3.7.0, 2010-07-22) from trying to recover a WAL-mode database (and making matters worse) the database file format version numbers (bytes 18 and 19 in the database header ) are increased from 1 to 2 in WAL mode. Thus, if an older version of SQLite attempts to connect to an SQLite database that is operating in WAL mode, it will report an error along the lines of \"file is encrypted or is not a database\".\n\nOne can explicitly change out of WAL mode using a pragma such as this:\n\nPRAGMA journal_mode=DELETE;",
+        "sha256": "69795cc68ff7f817dcfa05182adf11b32f2c1152745894c5a84e7549614e1d88"
+      },
+      "right": {
+        "passage_id": "docs-sqlite-returning:c0004",
+        "document_id": "docs-sqlite-returning",
+        "title": "SQLite RETURNING",
+        "url": "https://sqlite.org/lang_returning.html",
+        "published": "",
+        "source_type": "full_public_document",
+        "start": 3308,
+        "end": 4283,
+        "text": "While SQLite does guarantee that all database changes will occur before any RETURNING output is emitted, it does not guarantee that the order of individual RETURNING rows will match the order in which those rows were changed in the database. The output order for the RETURNING rows is arbitrary and is not necessarily related to the order in which the rows were processed internally.\n\n2.2. Self-Referential Subqueries Are Indeterminate\n\nSQLite guarantees that all database changes will occur before any RETURNING output is emitted , but SQLite makes no guarantees about the order in which database changes occur nor when the RETURNING output is computed in relation to those database changes. RETURNING clause outputs are all computed and placed in temporary storage during the first call to sqlite3_step() but the specific order of when those outputs are computed and the order in which database changes occur is unspecified. The order can change from one query to the next.",
+        "sha256": "525f62b0f24330f5d51855f25e31e007fb3a0f8a61b3232f81c187745af6dcc1"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "WAL file compatibility and RETURNING output ordering do not address whether multiple writers can run simultaneously.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": []
+    },
+    {
+      "review_id": "C-46143b0aeb",
+      "kind": "connection",
+      "question_id": "starliner-5",
+      "origins": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate"
+        },
+        {
+          "method": "events",
+          "relation": "uncertain",
+          "assessment": "unverified"
+        }
+      ],
+      "left": {
+        "passage_id": "news-starliner-return:c0002",
+        "document_id": "news-starliner-return",
+        "title": "NASA, Boeing Welcome Starliner Spacecraft to Earth, Close Mission",
+        "url": "https://www.nasa.gov/news-release/nasa-boeing-welcome-starliner-spacecraft-to-earth-close-mission/",
+        "published": "2024-09-07",
+        "source_type": "full_public_document",
+        "start": 1735,
+        "end": 2430,
+        "text": "NASA astronauts Butch Wilmore and Suni Williams launched on June 5 aboard Starliner for the agency’s Boeing Crewed Flight Test from Cape Canaveral Space Force Station in Florida. On June 6, as Starliner approached the space station, NASA and Boeing identified helium leaks and experienced issues with the spacecraft’s reaction control thrusters. Following weeks of in-space and ground testing, technical interchange meetings, and agency reviews, NASA made the decision to prioritize safety and return Starliner without its crew. Wilmore and Williams will continue their work aboard station as part of the Expedition 71/72 crew, returning in February 2025 with the agency’s SpaceX Crew-9 mission.",
+        "sha256": "351496e5c824e55ac97de77916d2b1951062c05e2c943bd84dfea0aaf65de5cb"
+      },
+      "right": {
+        "passage_id": "news-starliner-launch:c0000",
+        "document_id": "news-starliner-launch",
+        "title": "LIFTOFF! NASA Astronauts Pilot First Starliner Crewed Test to Station",
+        "url": "https://www.nasa.gov/news-release/liftoff-nasa-astronauts-pilot-first-starliner-crewed-test-to-station/",
+        "published": "2024-06-05",
+        "source_type": "full_public_document",
+        "start": 0,
+        "end": 887,
+        "text": "Editor’s note: This release was updated June 6, 2024, to reflect new times for Thursday’s activities including docking, hatch opening, welcome remarks, and a post-docking news conference. A previously planned Earth to space call that evening with crew and NASA leadership also was postponed.\n\nEditor’s note: This release was updated June 5, 2024, to include instructions on how to attend the post-docking briefing on Thursday, June 6.\n\nNASA astronauts Butch Wilmore and Suni Williams are safely in orbit on the first crewed flight test aboard Boeing’s Starliner spacecraft bound for the International Space Station.\n\nAs part of NASA’s Boeing Crew Flight Test, the astronauts lifted off at 10:52 a.m. EDT Wednesday on a ULA (United Launch Alliance) Atlas V rocket from Space Launch Complex-41 at Cape Canaveral Space Force Station in Florida on an end-to-end test of the Starliner system.",
+        "sha256": "2cd527e9350b005772873aaaf6f7a51ffe6860f6e30290f7ad66d941bb2aa032"
+      },
+      "assistant_review": {
+        "reviewer": "assistant",
+        "independent_human_review": false,
+        "decision": "uncertain",
+        "reason": "The launch and return summaries give no evidence about a Boeing patent sale by Wilmore. Missing evidence is not refutation.",
+        "review_basis": "Cited passages and claim, with linked source context where explicitly noted"
+      },
+      "model_claims": [
+        {
+          "method": "legacy",
+          "relation": "joint_refutation",
+          "assessment": "model_supported_candidate",
+          "relationship_supported": false
+        }
+      ]
+    }
+  ]
+}
