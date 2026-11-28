@@ -1,0 +1,494 @@
+{
+  "config": {
+    "version": 1,
+    "created_date": "2026-11-28",
+    "base_commit": "9fb73d9ca066a996b1cf8897a475462b87074121",
+    "encoder": "BAAI/bge-small-en-v1.5",
+    "encoder_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "nli_model": "cross-encoder/nli-deberta-v3-small",
+    "nli_revision": "70de96bd327ef95839a8bd9f6299875cae396433",
+    "nli_threshold": 0.9,
+    "max_words": 160,
+    "max_encoder_tokens": 400,
+    "candidate_depth": 100,
+    "top_k": 10,
+    "document_caps": [
+      null,
+      2,
+      1
+    ],
+    "default_document_cap": 2,
+    "rrf_k": 60,
+    "max_connection_pairs": 12,
+    "bootstrap_seed": 42,
+    "bootstrap_samples": 2000,
+    "datasets": [
+      "multihop",
+      "scifact",
+      "nfcorpus"
+    ],
+    "fresh_set": "20 authored fictional story groups (10 development, 10 held-out) plus six NASA source-derived notes. Query and explicit claim are user inputs; gold decisions and supporting document IDs are evaluation-only.",
+    "claim_scope": "Atomic user-supplied statements only. No automatic question-to-claim generation, no general question answerability claim. Model entailment is fallible and not calibrated probability of truth.",
+    "split_policy": "Story-level development/test separation committed before model evaluation; all source documents remain searchable. Report test and public checks once after code/settings freeze; do not tune on their outcomes.",
+    "diversity_scope": "Re-rank a fixed top-100 candidate pool by a hard cap per document, preserving remaining order. Compare same corpus/method/passage construction/result limit; report fewer results if the cap cannot fill 10.",
+    "relation_scope": "Model-backed agreement or conflict about an explicit statement; without one, bidirectional passage NLI yields provisional relations. Publication-date sequence is always exploratory, never evidence of event order.",
+    "claim_relevance_guard": "Require an in-body named anchor matching the query/claim when available; otherwise require 35% claim token overlap. This is a conservative heuristic evaluated with NLI, not semantic entity resolution."
+  },
+  "config_sha256": "e8d4e2c354fd84d209ed30a18bf3e4a6c3eeb9ab24833c4f4c2ea6c567293a36",
+  "source_commit": "695b5d06e0f35737acc2c21c318e8adbd09b0317",
+  "python": "3.11.18",
+  "packages": [
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "cloudpickle==3.1.3",
+    "filelock==4.2.4",
+    "fsspec==2026.9.0",
+    "hf-xet==1.8.0",
+    "huggingface_hub==0.36.2",
+    "idna==3.20",
+    "-e git+https://github.com/avahsueh1/indexing-workflow@695b5d06e0f35737acc2c21c318e8adbd09b0317#egg=indexing_workflow",
+    "Jinja2==3.1.6",
+    "joblib==1.6.0",
+    "MarkupSafe==3.0.3",
+    "mpmath==1.3.0",
+    "narwhals==2.29.0",
+    "networkx==3.6.1",
+    "numpy==2.4.6",
+    "packaging==26.4",
+    "protobuf==6.33.6",
+    "PyYAML==6.0.4",
+    "regex==2026.11.25",
+    "requests==2.34.2",
+    "safetensors==0.8.0",
+    "scikit-learn==1.9.1",
+    "scipy==1.17.1",
+    "sentence-transformers==5.7.0",
+    "sentencepiece==0.2.3",
+    "sympy==1.14.0",
+    "threadpoolctl==3.8.0",
+    "tokenizers==0.22.2",
+    "torch==2.15.0+cpu",
+    "tqdm==4.70.1",
+    "transformers==4.57.6",
+    "typing_extensions==4.16.0",
+    "urllib3==2.8.0"
+  ],
+  "api_calls": 0,
+  "api_usd": 0,
+  "cost_excludes": "CPU/CI billing, electricity, downloads and labor",
+  "dataset": "nfcorpus",
+  "source": {
+    "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip",
+    "published_md5": "a89dba18a62ef92f7d323ec890a0d38d",
+    "expected_documents": 3633,
+    "expected_queries": 323,
+    "archive_sha256": "efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b",
+    "files": [
+      {
+        "path": "corpus.jsonl",
+        "sha256": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f"
+      },
+      {
+        "path": "queries.jsonl",
+        "sha256": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a"
+      },
+      {
+        "path": "qrels/test.tsv",
+        "sha256": "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a"
+      }
+    ]
+  },
+  "index": {
+    "schema": 1,
+    "config": {
+      "version": 1,
+      "created_date": "2026-11-28",
+      "base_commit": "9fb73d9ca066a996b1cf8897a475462b87074121",
+      "encoder": "BAAI/bge-small-en-v1.5",
+      "encoder_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "nli_model": "cross-encoder/nli-deberta-v3-small",
+      "nli_revision": "70de96bd327ef95839a8bd9f6299875cae396433",
+      "nli_threshold": 0.9,
+      "max_words": 160,
+      "max_encoder_tokens": 400,
+      "candidate_depth": 100,
+      "top_k": 10,
+      "document_caps": [
+        null,
+        2,
+        1
+      ],
+      "default_document_cap": 2,
+      "rrf_k": 60,
+      "max_connection_pairs": 12,
+      "bootstrap_seed": 42,
+      "bootstrap_samples": 2000,
+      "datasets": [
+        "multihop",
+        "scifact",
+        "nfcorpus"
+      ],
+      "fresh_set": "20 authored fictional story groups (10 development, 10 held-out) plus six NASA source-derived notes. Query and explicit claim are user inputs; gold decisions and supporting document IDs are evaluation-only.",
+      "claim_scope": "Atomic user-supplied statements only. No automatic question-to-claim generation, no general question answerability claim. Model entailment is fallible and not calibrated probability of truth.",
+      "split_policy": "Story-level development/test separation committed before model evaluation; all source documents remain searchable. Report test and public checks once after code/settings freeze; do not tune on their outcomes.",
+      "diversity_scope": "Re-rank a fixed top-100 candidate pool by a hard cap per document, preserving remaining order. Compare same corpus/method/passage construction/result limit; report fewer results if the cap cannot fill 10.",
+      "relation_scope": "Model-backed agreement or conflict about an explicit statement; without one, bidirectional passage NLI yields provisional relations. Publication-date sequence is always exploratory, never evidence of event order.",
+      "claim_relevance_guard": "Require an in-body named anchor matching the query/claim when available; otherwise require 35% claim token overlap. This is a conservative heuristic evaluated with NLI, not semantic entity resolution."
+    },
+    "corpus_sha256": "e9fb7aa2a42334951e056a6da15b4393d3b753dce3d895b23969d4b3d0cebef9",
+    "hybrid": true,
+    "document_count": 3633,
+    "passage_count": 7044,
+    "index_seconds": 656.62043615,
+    "bm25_index_seconds": 16.367091844,
+    "files": {
+      "documents.json": "5539dd8d81f62078004e8d4190fe56a717dc8ad641488c1bdc9c68ce46fa1668",
+      "passages.json": "09e9eefe766175b35827f84ffc57ab4fe93be3ebfb25ae1a07578f632f105e23",
+      "vectors.npy": "36de2d9076369e4c27b3a6c385d9711314aec4c93e56dff12e9f758e6ba2a095"
+    }
+  },
+  "questions": 323,
+  "metrics": {
+    "bm25": {
+      "none": {
+        "5": {
+          "document_recall": 0.11111649770317653,
+          "all_gold_documents": 0.034055727554179564,
+          "unique_gold_precision": 0.2631578947368421,
+          "novel_document_ndcg": 0.3171046021256328,
+          "returned": 4.303405572755418,
+          "distinct_documents": 3.873065015479876
+        },
+        "10": {
+          "document_recall": 0.1314312028738844,
+          "all_gold_documents": 0.03715170278637771,
+          "unique_gold_precision": 0.19040247678018576,
+          "novel_document_ndcg": 0.27370622382990206,
+          "returned": 8.145510835913313,
+          "distinct_documents": 7.1114551083591335
+        }
+      },
+      "2": {
+        "5": {
+          "document_recall": 0.11118099718718065,
+          "all_gold_documents": 0.034055727554179564,
+          "unique_gold_precision": 0.26377708978328174,
+          "novel_document_ndcg": 0.31755682611895386,
+          "returned": 4.30030959752322,
+          "distinct_documents": 3.876160990712074
+        },
+        "10": {
+          "document_recall": 0.1315655120345735,
+          "all_gold_documents": 0.03715170278637771,
+          "unique_gold_precision": 0.1913312693498452,
+          "novel_document_ndcg": 0.2744214478948794,
+          "returned": 8.142414860681114,
+          "distinct_documents": 7.145510835913313
+        }
+      },
+      "1": {
+        "5": {
+          "document_recall": 0.1153345158511085,
+          "all_gold_documents": 0.034055727554179564,
+          "unique_gold_precision": 0.2823529411764706,
+          "novel_document_ndcg": 0.3358614551934651,
+          "returned": 4.256965944272446,
+          "distinct_documents": 4.256965944272446
+        },
+        "10": {
+          "document_recall": 0.13865241662075992,
+          "all_gold_documents": 0.04024767801857585,
+          "unique_gold_precision": 0.20928792569659443,
+          "novel_document_ndcg": 0.29360058285522855,
+          "returned": 8.052631578947368,
+          "distinct_documents": 8.052631578947368
+        }
+      }
+    },
+    "hybrid": {
+      "none": {
+        "5": {
+          "document_recall": 0.1280319471708805,
+          "all_gold_documents": 0.04024767801857585,
+          "unique_gold_precision": 0.2947368421052632,
+          "novel_document_ndcg": 0.3566032044000569,
+          "returned": 5,
+          "distinct_documents": 4.461300309597523
+        },
+        "10": {
+          "document_recall": 0.1578943252824067,
+          "all_gold_documents": 0.043343653250773995,
+          "unique_gold_precision": 0.22941176470588234,
+          "novel_document_ndcg": 0.32028846014875173,
+          "returned": 10,
+          "distinct_documents": 8.78328173374613
+        }
+      },
+      "2": {
+        "5": {
+          "document_recall": 0.12837531896936066,
+          "all_gold_documents": 0.04024767801857585,
+          "unique_gold_precision": 0.2959752321981424,
+          "novel_document_ndcg": 0.357507652386699,
+          "returned": 5,
+          "distinct_documents": 4.473684210526316
+        },
+        "10": {
+          "document_recall": 0.15824910199689474,
+          "all_gold_documents": 0.043343653250773995,
+          "unique_gold_precision": 0.2306501547987616,
+          "novel_document_ndcg": 0.32122016038912493,
+          "returned": 10,
+          "distinct_documents": 8.820433436532507
+        }
+      },
+      "1": {
+        "5": {
+          "document_recall": 0.13389920137968622,
+          "all_gold_documents": 0.04024767801857585,
+          "unique_gold_precision": 0.32136222910216716,
+          "novel_document_ndcg": 0.38101778783621304,
+          "returned": 5,
+          "distinct_documents": 5
+        },
+        "10": {
+          "document_recall": 0.16797502330291883,
+          "all_gold_documents": 0.04643962848297214,
+          "unique_gold_precision": 0.25386996904024767,
+          "novel_document_ndcg": 0.3452657623806202,
+          "returned": 10,
+          "distinct_documents": 10
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "bm25": {
+      "2": {
+        "5": {
+          "document_recall": {
+            "mean_delta": 6.449948400412795e-05,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.00019349845201238386
+            ],
+            "wins": 1,
+            "ties": 322,
+            "losses": 0
+          },
+          "all_gold_documents": {
+            "mean_delta": 0.0,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 323,
+            "losses": 0
+          }
+        },
+        "10": {
+          "document_recall": {
+            "mean_delta": 0.00013430916068908852,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.0003370903379917416
+            ],
+            "wins": 3,
+            "ties": 320,
+            "losses": 0
+          },
+          "all_gold_documents": {
+            "mean_delta": 0.0,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 323,
+            "losses": 0
+          }
+        }
+      },
+      "1": {
+        "5": {
+          "document_recall": {
+            "mean_delta": 0.004218018147931978,
+            "query_bootstrap_95_interval": [
+              0.0021119980897557266,
+              0.006860599599317283
+            ],
+            "wins": 26,
+            "ties": 297,
+            "losses": 0
+          },
+          "all_gold_documents": {
+            "mean_delta": 0.0,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 323,
+            "losses": 0
+          }
+        },
+        "10": {
+          "document_recall": {
+            "mean_delta": 0.007221213746875493,
+            "query_bootstrap_95_interval": [
+              0.004002912891627694,
+              0.0113174815232928
+            ],
+            "wins": 46,
+            "ties": 277,
+            "losses": 0
+          },
+          "all_gold_documents": {
+            "mean_delta": 0.0030959752321981426,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.009287925696594427
+            ],
+            "wins": 1,
+            "ties": 322,
+            "losses": 0
+          }
+        }
+      }
+    },
+    "hybrid": {
+      "2": {
+        "5": {
+          "document_recall": {
+            "mean_delta": 0.00034337179848015773,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.0010301153954404732
+            ],
+            "wins": 2,
+            "ties": 321,
+            "losses": 0
+          },
+          "all_gold_documents": {
+            "mean_delta": 0.0,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 323,
+            "losses": 0
+          }
+        },
+        "10": {
+          "document_recall": {
+            "mean_delta": 0.00035477671448803087,
+            "query_bootstrap_95_interval": [
+              4.48692062637412e-05,
+              0.000805883515384943
+            ],
+            "wins": 4,
+            "ties": 319,
+            "losses": 0
+          },
+          "all_gold_documents": {
+            "mean_delta": 0.0,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 323,
+            "losses": 0
+          }
+        }
+      },
+      "1": {
+        "5": {
+          "document_recall": {
+            "mean_delta": 0.005867254208805716,
+            "query_bootstrap_95_interval": [
+              0.0034865853775087924,
+              0.008826129528062793
+            ],
+            "wins": 39,
+            "ties": 284,
+            "losses": 0
+          },
+          "all_gold_documents": {
+            "mean_delta": 0.0,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "ties": 323,
+            "losses": 0
+          }
+        },
+        "10": {
+          "document_recall": {
+            "mean_delta": 0.010080698020512119,
+            "query_bootstrap_95_interval": [
+              0.006614963801520056,
+              0.01383546267010067
+            ],
+            "wins": 59,
+            "ties": 264,
+            "losses": 0
+          },
+          "all_gold_documents": {
+            "mean_delta": 0.0030959752321981426,
+            "query_bootstrap_95_interval": [
+              0.0,
+              0.009287925696594427
+            ],
+            "wins": 1,
+            "ties": 322,
+            "losses": 0
+          }
+        }
+      }
+    }
+  },
+  "model_load_seconds": 6.342456859999999,
+  "evaluation_seconds": 2.5191549799999393,
+  "standalone_timing": {
+    "bm25/None": {
+      "n": 10,
+      "median_ms": 0.6296079999970061,
+      "p95_ms": 1.1505624000051282
+    },
+    "bm25/2": {
+      "n": 10,
+      "median_ms": 0.6369540000150664,
+      "p95_ms": 1.076270799944723
+    },
+    "bm25/1": {
+      "n": 10,
+      "median_ms": 0.6315059999906225,
+      "p95_ms": 1.0411450999811223
+    },
+    "hybrid/None": {
+      "n": 10,
+      "median_ms": 24.834797499977412,
+      "p95_ms": 26.40928594996126
+    },
+    "hybrid/2": {
+      "n": 10,
+      "median_ms": 24.77899299992714,
+      "p95_ms": 26.603106849972846
+    },
+    "hybrid/1": {
+      "n": 10,
+      "median_ms": 18.575122500010366,
+      "p95_ms": 19.548397949972696
+    }
+  },
+  "rankings": 1938,
+  "metric_rows": 3876,
+  "scope": "Gold-document coverage in top-k passages, not passage entailment. Same top-100 candidate pool and passage policy for each cap. Relative to this experiment's baseline, not the old depth-30 benchmark."
+}
