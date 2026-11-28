@@ -1,0 +1,876 @@
+{
+  "note": "Prior assistant judgments, observed development cases; match document pair and relation, not exact passage. No new independent review.",
+  "summary": {
+    "legacy": {
+      "previously_supported": 17,
+      "supported_same_relation_retained": 17,
+      "previously_misleading": 8,
+      "misleading_same_relation_retained": 8,
+      "misleading_pair_any_relation_accepted": 8
+    },
+    "sentence": {
+      "previously_supported": 17,
+      "supported_same_relation_retained": 8,
+      "previously_misleading": 8,
+      "misleading_same_relation_retained": 4,
+      "misleading_pair_any_relation_accepted": 4
+    },
+    "events": {
+      "previously_supported": 17,
+      "supported_same_relation_retained": 4,
+      "previously_misleading": 8,
+      "misleading_same_relation_retained": 0,
+      "misleading_pair_any_relation_accepted": 0
+    }
+  },
+  "cases": [
+    {
+      "number": 1,
+      "id": "fiction-elara-main",
+      "document_pair": [
+        "fiction-elara-b",
+        "fiction-elara-c"
+      ],
+      "old_relation": "conflicting_accounts",
+      "prior_assistant_verdict": "misleading",
+      "prior_reason": "The executive resigned; the other passage describes employees threatening a future resignation. These can both be true. The shared employer does not make the participants identical.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 2,
+      "id": "fiction-cobalt-main",
+      "document_pair": [
+        "fiction-cobalt-a",
+        "fiction-cobalt-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both passages describe reduced glucose uptake in yeast after protein C7 at the same laboratory.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 3,
+      "id": "fiction-pine-main",
+      "document_pair": [
+        "fiction-pine-a",
+        "fiction-pine-b"
+      ],
+      "old_relation": "joint_refutation",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both explicitly state that telemetry is disabled by default and requires user opt-in for PineOS 1.2.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 4,
+      "id": "fiction-kestrel-main",
+      "document_pair": [
+        "fiction-kestrel-a",
+        "fiction-kestrel-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Bought and became part through a purchase refer to the same buyer, target and acquisition date.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 5,
+      "id": "fiction-birch-main",
+      "document_pair": [
+        "fiction-birch-a",
+        "fiction-birch-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both explicitly identify Birch Logistics as the buyer and Cedar Freight as the purchased company.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        }
+      }
+    },
+    {
+      "number": 6,
+      "id": "public-q05",
+      "document_pair": [
+        "public-osiris-a",
+        "public-osiris-b"
+      ],
+      "old_relation": "joint_refutation",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both notes date the return to 2023, contradicting the supplied 2022 date. Both derive from NASA and are not independent corroboration.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 7,
+      "id": "fiction-mira-main",
+      "document_pair": [
+        "fiction-mira-b",
+        "fiction-mira-c"
+      ],
+      "old_relation": "conflicting_accounts",
+      "prior_assistant_verdict": "misleading",
+      "prior_reason": "The president stepped down; employees merely threatened to resign. The staff account does not contradict the president's departure.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 8,
+      "id": "fiction-lumen-main",
+      "document_pair": [
+        "fiction-lumen-a",
+        "fiction-lumen-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both give the same telescope, first-image event and date.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 9,
+      "id": "fiction-tern-main",
+      "document_pair": [
+        "fiction-tern-b",
+        "fiction-tern-c"
+      ],
+      "old_relation": "joint_refutation",
+      "prior_assistant_verdict": "misleading",
+      "prior_reason": "The opt-in statement refutes default encryption. Adding a calendar view says nothing about backup encryption and cannot supply the second refutation.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 10,
+      "id": "public-q08",
+      "document_pair": [
+        "public-ingenuity-a",
+        "public-ingenuity-b"
+      ],
+      "old_relation": "joint_refutation",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both notes report 72 completed flights, contradicting only five. The planned five flights in one note are clearly a different quantity. Same publisher.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": []
+        }
+      }
+    },
+    {
+      "number": 11,
+      "id": "public-q04",
+      "document_pair": [
+        "public-osiris-a",
+        "public-osiris-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both NASA-derived notes identify the Bennu sample and the Earth return on September 24, 2023. Same publisher.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 12,
+      "id": "fiction-elara-main",
+      "document_pair": [
+        "fiction-elara-a",
+        "fiction-elara-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Stepped down and resigned refer to the same executive, organization and date.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        }
+      }
+    },
+    {
+      "number": 13,
+      "id": "fiction-elara-main",
+      "document_pair": [
+        "fiction-elara-a",
+        "fiction-elara-c"
+      ],
+      "old_relation": "conflicting_accounts",
+      "prior_assistant_verdict": "misleading",
+      "prior_reason": "Noor Patel's actual resignation and employees' future threat concern different actors. The staff account is neutral about the executive's resignation.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 14,
+      "id": "fiction-juniper-main",
+      "document_pair": [
+        "fiction-juniper-a",
+        "fiction-juniper-b"
+      ],
+      "old_relation": "conflicting_accounts",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both explicitly refer to the Juniper Sensor field test, with incompatible 93% and 83% accuracy statements. This is a deliberately authored conflict.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 15,
+      "id": "public-q02",
+      "document_pair": [
+        "public-dart-a",
+        "public-dart-b"
+      ],
+      "old_relation": "joint_refutation",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both NASA-derived notes report an orbit change, contradicting did not change. The historical 32-minute figure is contextual, not an assertion about later revised measurements.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 16,
+      "id": "fiction-mira-main",
+      "document_pair": [
+        "fiction-mira-a",
+        "fiction-mira-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both passages identify Elena Voss leaving the Mira Foundation presidency on the same date.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        }
+      }
+    },
+    {
+      "number": 17,
+      "id": "fiction-river-main",
+      "document_pair": [
+        "fiction-river-a",
+        "fiction-river-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both report traffic returning to River Bridge on the same date after repairs.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 18,
+      "id": "fiction-delta-main",
+      "document_pair": [
+        "fiction-delta-a",
+        "fiction-delta-c"
+      ],
+      "old_relation": "conflicting_accounts",
+      "prior_assistant_verdict": "misleading",
+      "prior_reason": "A cargo delivery and an unrelated server release are different events. A statement that Delta Freight was not involved in the release cannot refute its delivery.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 19,
+      "id": "fiction-mira-main",
+      "document_pair": [
+        "fiction-mira-a",
+        "fiction-mira-c"
+      ],
+      "old_relation": "conflicting_accounts",
+      "prior_assistant_verdict": "misleading",
+      "prior_reason": "An executive's resignation and employees not yet resigning are compatible. Organization overlap is insufficient to establish a conflict.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 20,
+      "id": "public-q01",
+      "document_pair": [
+        "public-dart-a",
+        "public-dart-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both NASA-derived notes explicitly state DART changed Dimorphos's orbit. Same publisher; agreement does not establish source independence.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 21,
+      "id": "fiction-delta-main",
+      "document_pair": [
+        "fiction-delta-a",
+        "fiction-delta-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both identify Delta Freight delivering the Atlas shipment on the same date.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 22,
+      "id": "fiction-northbank-main",
+      "document_pair": [
+        "fiction-northbank-a",
+        "fiction-northbank-b"
+      ],
+      "old_relation": "conflicting_accounts",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both discuss the same council, restriction and date; one says lifted and the other explicitly says not lifted. This is a deliberately authored conflict.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        }
+      }
+    },
+    {
+      "number": 23,
+      "id": "fiction-ashport-main",
+      "document_pair": [
+        "fiction-ashport-a",
+        "fiction-ashport-b"
+      ],
+      "old_relation": "corroboration",
+      "prior_assistant_verdict": "supported",
+      "prior_reason": "Both describe completion of the station's accessibility upgrades on the same date.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "corroboration"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 24,
+      "id": "fiction-kestrel-unknown",
+      "document_pair": [
+        "fiction-kestrel-a",
+        "fiction-kestrel-b"
+      ],
+      "old_relation": "joint_refutation",
+      "prior_assistant_verdict": "misleading",
+      "prior_reason": "Buying a company does not rule out selling its patents later. Neither passage mentions patents or a government, so this statement lacks evidence rather than being refuted.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "joint_refutation"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    },
+    {
+      "number": 25,
+      "id": "fiction-delta-main",
+      "document_pair": [
+        "fiction-delta-b",
+        "fiction-delta-c"
+      ],
+      "old_relation": "conflicting_accounts",
+      "prior_assistant_verdict": "misleading",
+      "prior_reason": "The delivery and the server release concern different events; the shared names do not make the claims contradictory.",
+      "methods": {
+        "legacy": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "sentence": {
+          "same_relation_accepted": true,
+          "any_relation_accepted": true,
+          "returned_relations": [
+            "conflicting_accounts"
+          ]
+        },
+        "events": {
+          "same_relation_accepted": false,
+          "any_relation_accepted": false,
+          "returned_relations": [
+            "uncertain"
+          ]
+        }
+      }
+    }
+  ]
+}
