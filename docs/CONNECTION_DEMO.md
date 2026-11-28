@@ -22,7 +22,7 @@ python -m indexing_workflow.connection_demo index data/connections/documents.jso
 python -m indexing_workflow.connection_demo serve artifacts/connection-demo
 ```
 
-Open **http://127.0.0.1:8765**. Try `What do the reports say about Ingenuity?`. Search-only mode returns unverified shared-mention candidates. Entering a statement without enabling a verifier returns `not_assessed`; it does not verify the statement.
+Open **http://127.0.0.1:8765**. Try `What do the reports say about Mira Foundation?`. Search-only mode returns unverified shared-mention candidates. Entering a statement without enabling a verifier returns `not_assessed`; it does not verify the statement.
 
 The bundled collection contains 60 clearly fictional documents and six short NASA source-derived notes. It is a small demonstration, not a new full-article benchmark.
 
@@ -42,7 +42,7 @@ The first run downloads the pinned DeBERTa natural language inference (NLI) mode
 |---|---|---|
 | Ingenuity mission flights | Ingenuity completed 72 flights on Mars. | Two citations may agree while the model assesses only one confidently. |
 | OSIRIS-REx sample | OSIRIS-REx returned its Bennu sample to Earth on September 24, 2022. | The passages report 2023 and should refute the statement. |
-| OSIRIS-REx sample cost | The OSIRIS-REx sample recovery cost exactly one million dollars. | Missing evidence should remain insufficient. |
+| OSIRIS-REx Bennu sample | OSIRIS-REx found living bacteria in its Bennu sample. | Missing evidence should remain insufficient. |
 | Mira Foundation resignation | Elena Voss resigned as president of Mira Foundation. | Known failure: unrelated staff threats produce false conflicts. |
 
 Use a single, concrete statement. Search terms and the supplied statement both affect retrieval; gold answers and evidence labels are never indexed. The model checks passage/statement entailment and contradiction, not real-world truth. Its softmax score is not a calibrated probability.
@@ -96,7 +96,7 @@ Install `.[connections]` first. This downloads the pinned BGE model as well. Hyb
 | not_assessed | No model/statement assessment was performed. |
 | publication_sequence | Order of report publication only; it does not establish event chronology. |
 
-Agreement does not establish independent corroboration: the NASA notes, for example, come from the same publisher. Shared names can refer to different participants or events. The named-anchor guard cannot reliably distinguish a company executive from its staff. Do not use the labels as automated fact judgments.
+Agreement does not establish independent corroboration: the NASA notes, for example, come from the same publisher. The rules-based mention extractor can also miss names: searching Ingenuity retrieves its notes but produces no shared-name pair in the model-free mode. Shared names can refer to different participants or events. The named-anchor guard cannot reliably distinguish a company executive from its staff. Do not use the labels as automated fact judgments.
 
 The fresh benchmark tests explicit statements only. The optional no-statement, passage-to-passage classifier has unit coverage but no measured accuracy benchmark in this release.
 

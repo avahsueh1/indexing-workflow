@@ -1,6 +1,5 @@
 """Exercise the documented model-free CLI and local HTTP flow without downloads."""
 import json
-import os
 from pathlib import Path
 import socket
 import subprocess
@@ -20,8 +19,8 @@ def main():
         prefix = [sys.executable, "-m", "indexing_workflow.connection_demo"]
         subprocess.run(prefix + ["index", "data/connections/documents.jsonl", "--output", str(index)],
                        check=True, stdout=subprocess.DEVNULL, timeout=60)
-        subprocess.run(prefix + ["query", str(index), "Ingenuity", "--claim",
-                                 "Ingenuity completed 72 flights on Mars.", "--json", str(output), "--html", str(html)],
+        subprocess.run(prefix + ["query", str(index), "Mira Foundation", "--claim",
+                                 "Elena Voss resigned as president of Mira Foundation.", "--json", str(output), "--html", str(html)],
                        check=True, stdout=subprocess.DEVNULL, timeout=60)
         result = json.loads(output.read_text(encoding="utf-8"))
         assert result["claim_status"] == "not_assessed"
@@ -47,11 +46,11 @@ def main():
                     if time.monotonic() >= deadline:
                         raise RuntimeError("Server did not start")
                     time.sleep(.1)
-            body = urllib.parse.urlencode({"query": "Ingenuity", "claim": "Ingenuity completed 72 flights on Mars."}).encode()
+            body = urllib.parse.urlencode({"query": "Mira Foundation", "claim": "Elena Voss resigned as president of Mira Foundation."}).encode()
             request = urllib.request.Request(base + "/query", data=body, headers={"Origin": base})
             with urllib.request.urlopen(request, timeout=10) as response:
                 page = response.read().decode()
-                assert "not assessed" in page and "Ingenuity" in page
+                assert "not assessed" in page and "Mira Foundation" in page
             for path, data, headers, expected in [
                 ("/missing", None, {}, 404),
                 ("/query", body, {"Origin": "https://unrelated.example"}, 403),
