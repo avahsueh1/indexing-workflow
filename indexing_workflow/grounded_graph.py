@@ -13,6 +13,7 @@ from .graph import ALIAS, NAMES, norm
 from .retrieval import STOP, tokens
 
 GENERIC = set("ceo cfo cto coo vp president conclusions conclusion results result background methods method objective objectives discussion importance purpose design setting participants abstract significance funding copyright introduction summary et est edt pst pdt gmt utc am pm ci or aor hr rr sd se p dna rna ipo gdp usd isbn doi http https www oh date kickoff author source category published".split())
+GENERIC.add('date kickoff')
 LEADING = re.compile(r"^(?:On|In|At|From|With|By|During|After|Before|Meanwhile|However)\s+")
 BIO = re.compile(r"(?<![\w])(?:\d+\([A-Za-z]+\)[A-Za-z]+|[A-Za-z]{1,8}[-/]\d+[A-Za-z\u03b1-\u03c9]*|[A-Za-z]{1,6}\d+[A-Za-z]*)(?![\w])")
 TRIGGERS = {
@@ -101,6 +102,7 @@ class GroundedGraph:
         self.document_count = len({p.document_id for p in passages})
         published = {d.id: d.published for d in documents}
         mentions_by_passage = defaultdict(list)
+        event_ids = set()
         for mention in self.mentions:
             mentions_by_passage[mention["passage_id"]].append(mention)
         for i, p in enumerate(passages):
@@ -125,6 +127,9 @@ class GroundedGraph:
                              "event_date_mentions": DATE_RE.findall(sentence), "publication_date": published.get(p.document_id, ""),
                              "start": a, "end": b, "quote": sentence,
                              "status": "event_mention_candidate", "source_url": p.source_url}
+                    if event['id'] in event_ids:
+                        continue
+                    event_ids.add(event['id'])
                     self.events.append(event)
                     self.events_by_passage[i].append(event)
 

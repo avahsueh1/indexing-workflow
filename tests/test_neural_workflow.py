@@ -54,12 +54,17 @@ class NeuralTests(unittest.TestCase):
         graph = GroundedGraph(make_passages([doc]), [doc])
         canonical = {e['canonical'] for e in graph.entities.values()}
         self.assertNotIn('et', canonical)
-        for generic in ('conclusions', 'ceo', 'aor', 'oh', 'on wall street'):
+        for generic in ('conclusions', 'ceo', 'aor', 'oh', 'on wall street', 'date kickoff'):
             self.assertNotIn(generic, canonical)
         self.assertIn('25(oh)d', canonical)
         self.assertIn('wall street', canonical)
         self.assertIn('hipgnosis songs fund', canonical)
         self.assertEqual(len(graph.rejected_aliases), 1)
+
+    def test_same_sentence_action_has_one_event_record(self):
+        docs = [Document('a', 'x', '', 'Acme Corp reported growth and reported profits.')]
+        graph = GroundedGraph(make_passages(docs), docs)
+        self.assertEqual(len(graph.events), 1)
 
     def test_events_keep_polarity_dates_and_citations(self):
         passages = make_passages(self.docs)

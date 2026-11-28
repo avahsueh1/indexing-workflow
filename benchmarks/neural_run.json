@@ -1,5 +1,6 @@
 {
-  "version": 1,
+  "version": 2,
+  "pre_score_correction": "Reject the full Date Kickoff table-heading phrase and deduplicate same-sentence same-action event records. Fixed after full-document audit, before viewing any neural evaluation scores.",
   "encoder": "BAAI/bge-small-en-v1.5",
   "encoder_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
   "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
