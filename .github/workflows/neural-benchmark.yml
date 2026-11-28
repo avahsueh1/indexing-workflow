@@ -1,0 +1,47 @@
+name: neural benchmark
+on:
+  push:
+    branches: ['experiment/neural-workflow']
+    paths: ['.github/workflows/neural-benchmark.yml', 'benchmarks/neural_run.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: neural-models-v1
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[neural]' 'transformers<5'
+      - run: python -m unittest discover -s tests -v
+      - name: Verify pretrained model access
+        run: |
+          python - <<'PY'
+          import json, torch
+          from huggingface_hub import model_info
+          from sentence_transformers import SentenceTransformer, CrossEncoder
+          torch.set_num_threads(2)
+          encoder_id='BAAI/bge-small-en-v1.5'
+          reranker_id='cross-encoder/ms-marco-MiniLM-L-6-v2'
+          revisions={m:model_info(m).sha for m in (encoder_id,reranker_id)}
+          print('MODEL_REVISIONS='+json.dumps(revisions),flush=True)
+          encoder=SentenceTransformer(encoder_id,revision=revisions[encoder_id],device='cpu',trust_remote_code=False)
+          vector=encoder.encode(['A company announced a product recall.'],normalize_embeddings=True)
+          reranker=CrossEncoder(reranker_id,revision=revisions[reranker_id],device='cpu',trust_remote_code=False,max_length=512)
+          score=reranker.predict([['What was recalled?','A company recalled its product.']])
+          print('PREFLIGHT_OK='+json.dumps({'embedding_shape':list(vector.shape),'score':float(score[0])}),flush=True)
+          PY
