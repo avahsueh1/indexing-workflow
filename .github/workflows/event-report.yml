@@ -1,0 +1,32 @@
+name: event report validation
+on:
+  push:
+    branches: ['experiment/event-checker']
+    paths: ['benchmarks/events/report_run.json', '.github/workflows/event-report.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e .
+      - run: python -m compileall -q indexing_workflow benchmarks
+      - run: python -m unittest discover -s tests -v
+      - run: python -m benchmarks.validate_events
+      - run: python -m benchmarks.summarize_events
+      - name: Preserve report
+        env:
+          RESULT_BRANCH: results/event-report-${{ github.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$RESULT_BRANCH"
+          git add reports/events/evaluation/
+          git commit -m 'Validate event evaluation and compare prior reviewed relationships'
+          git push origin "HEAD:refs/heads/$RESULT_BRANCH"

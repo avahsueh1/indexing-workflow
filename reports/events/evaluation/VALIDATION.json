@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "prediction_rows": 258,
+  "checked_citations": 3467,
+  "identical_retrieval_checks": 86,
+  "public_documents": 18,
+  "review_status": "pending",
+  "human_judgments": 0,
+  "checks": [
+    "all 36 label spans",
+    "all citation slices and hashes",
+    "all question/method combinations",
+    "saved case metrics and summaries",
+    "identical retrieval order",
+    "corpus hash and document schema",
+    "review sheet validation"
+  ],
+  "note": "Recomputation verifies arithmetic and provenance, not semantic label correctness."
+}
