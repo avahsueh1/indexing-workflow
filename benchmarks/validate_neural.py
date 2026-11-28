@@ -28,6 +28,7 @@ def validate(root='reports/neural'):
             predictions = [json.loads(line) for line in f]
         keys = {(p['question_id'], p['method']) for p in predictions}
         assert len(keys) == len(predictions) == n * len(methods)
+        assert len({p['question_id'] for p in predictions}) == n
         assert {p['method'] for p in predictions} == set(methods)
         for p in predictions:
             assert len(p['results']) == 10
@@ -41,6 +42,9 @@ def validate(root='reports/neural'):
         with gzip.open(file.parent/'per_question.csv.gz', 'rt', encoding='utf-8', newline='') as f:
             rows = list(csv.DictReader(f))
         assert len(rows) == len(predictions) * 2
+        assert len({(r['question_id'], r['method'], r['k']) for r in rows}) == len(rows)
+        assert {(r['question_id'], r['method']) for r in rows} == keys
+        assert {r['k'] for r in rows} == {'5', '10'}
         pmap = {(p['question_id'], p['method']): p for p in predictions}
         for row in rows:
             row['k'] = int(row['k'])
@@ -51,6 +55,13 @@ def validate(root='reports/neural'):
             for key in ('document_recall', 'all_gold_documents', 'unique_gold_precision', 'novel_document_ndcg'):
                 row[key] = float(row[key]) if row[key] else None
                 assert row[key] is None or 0 <= row[key] <= 1
+        lookup = {(r['question_id'], r['method'], r['k']): r for r in rows}
+        for qid, method in keys:
+            a, b = lookup[(qid, method, 5)], lookup[(qid, method, 10)]
+            assert a['answerable'] == b['answerable']
+            if a['answerable']:
+                assert a['document_recall'] <= b['document_recall']
+                assert a['all_gold_documents'] <= b['all_gold_documents']
         for method in methods:
             for k in (5, 10):
                 calculated = summarize([r for r in rows if r['method'] == method and r['k'] == k])
