@@ -19,6 +19,14 @@ Start with the [pretrained experiment findings](reports/neural/RESULTS.md), [neu
 
 **This is a prototype inspired by Graphify, not a benchmark of Graphify itself.** The original CLI defaults to corpus-trained TF-IDF + SVD. A separate experiment adds pinned BGE embeddings, a MiniLM cross-encoder, packed passages, conservative entity matching and evidence-backed event candidates. Both workflows run locally after setup without paid model APIs. The neural setup downloads public model weights.
 
+## Connection demo and diversity experiment
+
+The [new experiment](reports/connections/RESULTS.md) compares document caps on all three corpora and adds 50 explicit-statement cases over 66 example documents. For news BM25, a cap of two increases evidence-document recall@10 from **79.2% to 82.4%**, and all-required-document coverage from **54.1% to 59.6%**. SciFact gets no coverage gain at that cap; NFCorpus gets very little.
+
+The optional statement model gets **17/20** held-out decisions correct, but an assistant review finds **8 misleading links among 25 proposed connections**. Keep its assessments under review. The fresh cases were authored by the assistant and are not an independent real-world benchmark. The demo defaults to search-only mode; it does not generate answers.
+
+Follow [CONNECTION_DEMO.md](docs/CONNECTION_DEMO.md) to index a folder or JSONL file, start the local browser view, enable optional model checks, and save cited HTML/JSON results. [Validation](reports/connections/VALIDATION.json) recalculates the recorded metrics without loading the neural models.
+
 ## Pretrained experiment
 
 Measured results favor **packed BM25 for news** and **pretrained hybrid retrieval for scientific collections** as practical starting points. Graph expansion did not deliver consistent gains; keep it as an optional exploration tool. The neural query CLI defaults to hybrid, and all methods remain selectable. The unsupported-question heuristic is still unreliable.
