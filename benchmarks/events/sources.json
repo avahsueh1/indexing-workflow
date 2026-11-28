@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "created": "2026-11-28",
+  "sources": [
+    {
+      "id": "news-artemis-launch",
+      "domain": "news",
+      "group": "artemis",
+      "split": "development",
+      "title": "Liftoff! NASA's Artemis I Mega Rocket Launches Orion to Moon",
+      "url": "https://www.nasa.gov/news-release/liftoff-nasas-artemis-i-mega-rocket-launches-orion-to-moon/",
+      "published": "2022-11-16",
+      "format": "nasa"
+    },
+    {
+      "id": "news-artemis-return",
+      "domain": "news",
+      "group": "artemis",
+      "split": "development",
+      "title": "Splashdown! NASA's Orion Returns to Earth After Historic Moon Mission",
+      "url": "https://www.nasa.gov/centers-and-facilities/hq/splashdown-nasas-orion-returns-to-earth-after-historic-moon-mission/",
+      "published": "2022-12-11",
+      "format": "nasa"
+    },
+    {
+      "id": "news-artemis-review",
+      "domain": "news",
+      "group": "artemis",
+      "split": "development",
+      "title": "NASA to Discuss Findings from Successful Artemis I Moon Mission",
+      "url": "https://www.nasa.gov/news-release/nasa-to-discuss-findings-from-successful-artemis-i-moon-mission/",
+      "published": "2023-03-03",
+      "format": "nasa"
+    },
+    {
+      "id": "news-starliner-launch",
+      "domain": "news",
+      "group": "starliner",
+      "split": "heldout",
+      "title": "LIFTOFF! NASA Astronauts Pilot First Starliner Crewed Test to Station",
+      "url": "https://www.nasa.gov/news-release/liftoff-nasa-astronauts-pilot-first-starliner-crewed-test-to-station/",
+      "published": "2024-06-05",
+      "format": "nasa"
+    },
+    {
+      "id": "news-starliner-decision",
+      "domain": "news",
+      "group": "starliner",
+      "split": "heldout",
+      "title": "NASA Decides to Bring Starliner Spacecraft Back to Earth Without Crew",
+      "url": "https://www.nasa.gov/news-release/nasa-decides-to-bring-starliner-spacecraft-back-to-earth-without-crew/",
+      "published": "2024-08-24",
+      "format": "nasa"
+    },
+    {
+      "id": "news-starliner-return",
+      "domain": "news",
+      "group": "starliner",
+      "split": "heldout",
+      "title": "NASA, Boeing Welcome Starliner Spacecraft to Earth, Close Mission",
+      "url": "https://www.nasa.gov/news-release/nasa-boeing-welcome-starliner-spacecraft-to-earth-close-mission/",
+      "published": "2024-09-07",
+      "format": "nasa"
+    },
+    {
+      "id": "paper-dpr",
+      "domain": "research",
+      "group": "retrieval",
+      "split": "development",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "url": "https://aclanthology.org/2020.emnlp-main.550.pdf",
+      "published": "2020-11",
+      "format": "acl"
+    },
+    {
+      "id": "paper-fid",
+      "domain": "research",
+      "group": "retrieval",
+      "split": "development",
+      "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+      "url": "https://aclanthology.org/2021.eacl-main.74.pdf",
+      "published": "2021-04",
+      "format": "acl"
+    },
+    {
+      "id": "paper-colbert2",
+      "domain": "research",
+      "group": "retrieval",
+      "split": "development",
+      "title": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction",
+      "url": "https://aclanthology.org/2022.naacl-main.272.pdf",
+      "published": "2022-07",
+      "format": "acl"
+    },
+    {
+      "id": "paper-bert",
+      "domain": "research",
+      "group": "sentence-embeddings",
+      "split": "heldout",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "url": "https://aclanthology.org/N19-1423.pdf",
+      "published": "2019-06",
+      "format": "acl"
+    },
+    {
+      "id": "paper-sbert",
+      "domain": "research",
+      "group": "sentence-embeddings",
+      "split": "heldout",
+      "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+      "url": "https://aclanthology.org/D19-1410.pdf",
+      "published": "2019-11",
+      "format": "acl"
+    },
+    {
+      "id": "paper-simcse",
+      "domain": "research",
+      "group": "sentence-embeddings",
+      "split": "heldout",
+      "title": "SimCSE: Simple Contrastive Learning of Sentence Embeddings",
+      "url": "https://aclanthology.org/2021.emnlp-main.552.pdf",
+      "published": "2021-11",
+      "format": "acl"
+    },
+    {
+      "id": "docs-python-whatsnew",
+      "domain": "technical",
+      "group": "python",
+      "split": "development",
+      "title": "What's New in Python 3.13",
+      "url": "https://docs.python.org/3.13/whatsnew/3.13.html",
+      "published": "",
+      "format": "python"
+    },
+    {
+      "id": "docs-python-freethread",
+      "domain": "technical",
+      "group": "python",
+      "split": "development",
+      "title": "Python experimental support for free threading",
+      "url": "https://docs.python.org/3.13/howto/free-threading-python.html",
+      "published": "",
+      "format": "python"
+    },
+    {
+      "id": "docs-python-threading",
+      "domain": "technical",
+      "group": "python",
+      "split": "development",
+      "title": "threading: Thread-based parallelism",
+      "url": "https://docs.python.org/3.13/library/threading.html",
+      "published": "",
+      "format": "python"
+    },
+    {
+      "id": "docs-sqlite-wal",
+      "domain": "technical",
+      "group": "sqlite",
+      "split": "heldout",
+      "title": "SQLite Write-Ahead Logging",
+      "url": "https://sqlite.org/wal.html",
+      "published": "",
+      "format": "sqlite"
+    },
+    {
+      "id": "docs-sqlite-isolation",
+      "domain": "technical",
+      "group": "sqlite",
+      "split": "heldout",
+      "title": "Isolation In SQLite",
+      "url": "https://sqlite.org/isolation.html",
+      "published": "",
+      "format": "sqlite"
+    },
+    {
+      "id": "docs-sqlite-returning",
+      "domain": "technical",
+      "group": "sqlite",
+      "split": "heldout",
+      "title": "SQLite RETURNING",
+      "url": "https://sqlite.org/lang_returning.html",
+      "published": "",
+      "format": "sqlite"
+    }
+  ]
+}

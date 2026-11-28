@@ -1,0 +1,33 @@
+name: acquire public event corpus
+on:
+  push:
+    branches: ['experiment/event-checker']
+    paths: ['benchmarks/events/sources.json', 'benchmarks/acquire_event_corpus.py', '.github/workflows/event-corpus.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'beautifulsoup4>=4.12,<5' 'pypdf>=5,<7'
+      - run: python -m benchmarks.acquire_event_corpus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-public-event-corpus
+          path: data/events/
+      - name: Preserve source snapshots
+        env:
+          RESULT_BRANCH: results/event-corpus-${{ github.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$RESULT_BRANCH"
+          git add data/events/
+          git commit -m 'Snapshot full public documents and source/license provenance'
+          git push origin "HEAD:refs/heads/$RESULT_BRANCH"
