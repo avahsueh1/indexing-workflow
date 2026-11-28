@@ -93,7 +93,7 @@ def main():
                     'gold_document_count_median': float(np.median(counts)),
                     'gold_document_count_max': max(counts),
                     'best_possible_document_recall': {str(k): float(np.mean([min(k, n)/n for n in counts])) for k in config['cutoffs']},
-                    'all_gold_possible_fraction': {str(k): float(np.mean([n <= k for n in counts])) for k in config['cutoffs']}
+                    'all_gold_possible_fraction': {str(k): float(np.mean([n <= k for n in counts])) for k in config['cutoffs']}}
             with gzip.open(out / 'per_question.csv.gz', 'rt', encoding='utf-8', newline='') as f:
                 rows = {(r['question_id'], r['method'], int(r['k'])): r for r in csv.DictReader(f)}
             chunk_rows[(dataset, mode)] = rows
