@@ -2,7 +2,7 @@
 
 A runnable experiment for finding and explaining connections across document collections. It compares keyword search, a vector baseline, hybrid search, and graph expansion using identical passages and result limits. It includes full **MultiHop-RAG (609 articles, 2,556 queries)** and **SciFact (5,183 abstracts, 300 test queries)** experiments, plus a small 25-question development example.
 
-Start with the [full benchmark findings](reports/benchmarks/RESULTS.md), [reproduction commands](benchmarks/README.md), [Graphify source review](docs/GRAPHIFY_REVIEW.md), and [architecture](docs/ARCHITECTURE.md).
+Start with the [pretrained experiment findings](reports/neural/RESULTS.md), [neural workflow and commands](docs/NEURAL_WORKFLOW.md), [original benchmark findings](reports/benchmarks/RESULTS.md), [Graphify source review](docs/GRAPHIFY_REVIEW.md), and [architecture](docs/ARCHITECTURE.md).
 
 ## What is included
 
@@ -15,7 +15,21 @@ Start with the [full benchmark findings](reports/benchmarks/RESULTS.md), [reprod
 - Tests and GitHub Actions checks.
 - Pinned public benchmark downloads, all-query rankings, top-5/top-10 evidence-document coverage, timing/cost reports, and a review of 25 returned graph paths.
 
-**This is an offline prototype inspired by Graphify, not a benchmark of Graphify itself.** Default semantic retrieval uses corpus-trained TF-IDF + SVD, not pretrained neural embeddings. The optional neural backend is available but was not run in the recorded experiment. There are no API calls or model API credentials required for the default workflow.
+**This is a prototype inspired by Graphify, not a benchmark of Graphify itself.** The original CLI defaults to corpus-trained TF-IDF + SVD. A separate experiment adds pinned BGE embeddings, a MiniLM cross-encoder, packed passages, conservative entity matching and evidence-backed event candidates. Both workflows run locally after setup without paid model APIs. The neural setup downloads public model weights.
+
+## Pretrained experiment
+
+The new experiment compares seven methods under two passage policies on all MultiHop-RAG and SciFact documents/queries, plus **NFCorpus (3,633 documents, 323 test queries)**. It separates the effects of passage construction, neural retrieval, relevance reranking and graph expansion. Read [the measured comparison](reports/neural/RESULTS.md) before choosing a method.
+
+```sh
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e '.[neural]' 'transformers<5'
+python -m indexing_workflow.neural_benchmark index path/to/documents --output artifacts/my-neural-index --mode packed
+python -m indexing_workflow.neural_benchmark query artifacts/my-neural-index "Your question" --method hybrid_rerank
+python -m indexing_workflow.neural_benchmark stories artifacts/my-neural-index --limit 10
+```
+
+See [NEURAL_WORKFLOW.md](docs/NEURAL_WORKFLOW.md) for all six benchmark commands, the frozen protocol, model revisions, graph semantics and timing limits. Event links retain source evidence but do not assert that two passages describe the same event. No generated-answer or factual-support classifier is implemented.
 
 ## Run it
 
@@ -67,7 +81,7 @@ At top ten **passages**, the fraction of labeled documents retrieved was:
 | Hybrid | 63.9% | 65.5% |
 | Graph-assisted | 58.5% | 55.9% |
 
-BM25 was strongest in these runs. Graph expansion regressed against hybrid on both corpora. Document coverage does not prove passage support, and the abstention heuristic is unreliable. LSI is corpus-trained word-pattern retrieval; **pretrained neural embeddings were not evaluated**. Read the [full report](reports/benchmarks/RESULTS.md) before interpreting the scores as general search quality.
+BM25 was strongest in these original LSI runs. Graph expansion regressed against hybrid on both corpora. Document coverage does not prove passage support, and the abstention heuristic is unreliable. LSI is corpus-trained word-pattern retrieval. These older scores remain unchanged; pretrained models are evaluated separately in the new report.
 
 ## Ask a question
 
@@ -119,8 +133,8 @@ This requires downloading model weights or supplying a local model directory. Pa
 
 1. Read the measured failures and inspect ranking IDs in the benchmark `predictions.jsonl.gz` files against the saved passage index.
 2. Define separate development and final evaluation partitions, grouped by related stories/documents, before further tuning. The two full-corpus runs are now the recorded baseline.
-3. Compare pretrained embeddings and a model-based extractor against this frozen baseline.
-4. Improve entity resolution and graph reranking only on a separate development split.
-5. Add independent citation-entailment judgments and robust answerability evaluation.
+3. Use the pretrained ablations to select a retrieval baseline; retain graph expansion only where its measured gains justify it.
+4. Evaluate a semantic extractor and further entity resolution changes on a separate development split, then a fresh corpus.
+5. Add independent citation-entailment judgments and a calibrated answerability model. The current lexical gate remains a diagnostic heuristic.
 
 The [Graphify review](docs/GRAPHIFY_REVIEW.md) identifies the upstream code studied and the integration points. The [architecture](docs/ARCHITECTURE.md) distinguishes implemented behavior from the scaling and extraction work still needed.

@@ -1,5 +1,7 @@
 # External benchmark reproduction
 
+This page documents the original LSI baseline. The later BGE/MiniLM, passage-packing and event-graph comparisons are documented in [NEURAL_WORKFLOW.md](../docs/NEURAL_WORKFLOW.md), with their frozen settings in [neural_run.json](neural_run.json).
+
 This experiment indexes **all 609 MultiHop-RAG articles** and **all 5,183 SciFact abstracts**. It evaluates **all 2,556 MultiHop-RAG queries** and **300 SciFact queries selected by BEIR test qrels**. The configuration in [protocol.json](protocol.json) was fixed before scoring either dataset; no hyperparameters or abstention thresholds were selected from the results. The questions were authored externally, but this is one experiment, not proof of generalization to every corpus.
 
 ## Run

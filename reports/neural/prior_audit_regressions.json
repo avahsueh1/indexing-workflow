@@ -1,0 +1,441 @@
+{
+  "scope": "Revisit the original 25 paths with the corrected document-only mention graph.\n\nThis is a development regression audit, not a fresh precision estimate or neural\nretrieval comparison. It uses the original paragraph boundaries and single seeds.\n",
+  "cases": [
+    {
+      "id": "multihop-01",
+      "old_entity": "buffalo bills",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "mhr-0529:p025",
+      "target": "mhr-0040:p015",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "buffalo bills"
+      ],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "multihop-02",
+      "old_entity": "date kickoff",
+      "old_entity_judgment": "incorrect_alias",
+      "old_target_judgment": "useful",
+      "origin": "mhr-0169:p028",
+      "target": "mhr-0524:p017",
+      "old_canonical_still_shared": false,
+      "corrected_shared_candidates": [
+        "lcd",
+        "oled",
+        "the steam deck"
+      ],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "multihop-03",
+      "old_entity": "all blacks",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "mhr-0023:p018",
+      "target": "mhr-0022:p006",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "all blacks"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "mhr-0023:p018",
+        "to_passage": "mhr-0022:p006",
+        "entity_id": "b2e6e4bb2021fa686a8b",
+        "entity": "all blacks",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "multihop-04",
+      "old_entity": "adamschefter",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "mhr-0144:p106",
+      "target": "mhr-0037:p072",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "adam schefter",
+        "adamschefter"
+      ],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "multihop-05",
+      "old_entity": "new jersey",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "mhr-0076:p048",
+      "target": "mhr-0059:p073",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "new jersey"
+      ],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "multihop-06",
+      "old_entity": "techcrunch",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "partial",
+      "origin": "mhr-0196:p001",
+      "target": "mhr-0415:p000",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "techcrunch"
+      ],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "multihop-07",
+      "old_entity": "eras tour",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "useful",
+      "origin": "mhr-0295:p017",
+      "target": "mhr-0046:p006",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "eras tour"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "mhr-0295:p017",
+        "to_passage": "mhr-0046:p006",
+        "entity_id": "4e611ebf32c78428d734",
+        "entity": "eras tour",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "multihop-08",
+      "old_entity": "google search",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "mhr-0032:p006",
+      "target": "mhr-0126:p012",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "google search"
+      ],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "multihop-09",
+      "old_entity": "hipgnosis songs fund",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "useful",
+      "origin": "mhr-0263:p029",
+      "target": "mhr-0464:p000",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "hipgnosis songs fund"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "mhr-0263:p029",
+        "to_passage": "mhr-0464:p000",
+        "entity_id": "be3434021b036b00eb52",
+        "entity": "hipgnosis songs fund",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "multihop-10",
+      "old_entity": "bayern munich",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "mhr-0093:p000",
+      "target": "mhr-0013:p002",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "bayern munich"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "mhr-0093:p000",
+        "to_passage": "mhr-0013:p002",
+        "entity_id": "c4909e86023b48cf000a",
+        "entity": "bayern munich",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "multihop-11",
+      "old_entity": "ceo",
+      "old_entity_judgment": "generic_role",
+      "old_target_judgment": "partial",
+      "origin": "mhr-0015:p047",
+      "target": "mhr-0237:p000",
+      "old_canonical_still_shared": false,
+      "corrected_shared_candidates": [],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "multihop-12",
+      "old_entity": "ipo",
+      "old_entity_judgment": "generic_concept",
+      "old_target_judgment": "unsupported",
+      "origin": "mhr-0252:p011",
+      "target": "mhr-0116:p019",
+      "old_canonical_still_shared": false,
+      "corrected_shared_candidates": [],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "multihop-13",
+      "old_entity": "on wall street",
+      "old_entity_judgment": "malformed_entity_label",
+      "old_target_judgment": "useful",
+      "origin": "mhr-0029:p008",
+      "target": "mhr-0087:p006",
+      "old_canonical_still_shared": false,
+      "corrected_shared_candidates": [
+        "wall street"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "mhr-0029:p008",
+        "to_passage": "mhr-0087:p006",
+        "entity_id": "fc9e88951856b9648d89",
+        "entity": "wall street",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "multihop-14",
+      "old_entity": "president donald trump",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "mhr-0076:p001",
+      "target": "mhr-0138:p004",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "president donald trump"
+      ],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "multihop-15",
+      "old_entity": "sam bankman-fried",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "partial",
+      "origin": "mhr-0226:p002",
+      "target": "mhr-0053:p004",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "sam bankman-fried"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "mhr-0226:p002",
+        "to_passage": "mhr-0053:p004",
+        "entity_id": "7ec41958f86df87619c5",
+        "entity": "sam bankman-fried",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "scifact-01",
+      "old_entity": "conclusions",
+      "old_entity_judgment": "non_entity_heading",
+      "old_target_judgment": "unsupported",
+      "origin": "sci-7552215:p001",
+      "target": "sci-52874170:p002",
+      "old_canonical_still_shared": false,
+      "corrected_shared_candidates": [],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "scifact-02",
+      "old_entity": "oh",
+      "old_entity_judgment": "fragment_identifier",
+      "old_target_judgment": "unsupported",
+      "origin": "sci-4462079:p000",
+      "target": "sci-25599283:p001",
+      "old_canonical_still_shared": false,
+      "corrected_shared_candidates": [
+        "25(oh)d"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "sci-4462079:p000",
+        "to_passage": "sci-25599283:p001",
+        "entity_id": "ce872a73c60e5d3c6604",
+        "entity": "25(oh)d",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "scifact-03",
+      "old_entity": "aor",
+      "old_entity_judgment": "generic_statistic",
+      "old_target_judgment": "unsupported",
+      "origin": "sci-3898784:p001",
+      "target": "sci-8842332:p001",
+      "old_canonical_still_shared": false,
+      "corrected_shared_candidates": [],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "scifact-04",
+      "old_entity": "her-2",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "sci-21307488:p000",
+      "target": "sci-3285322:p001",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "her-2"
+      ],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "scifact-05",
+      "old_entity": "mapk",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "sci-4662264:p000",
+      "target": "sci-39291138:p002",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "egf",
+        "igf",
+        "mapk"
+      ],
+      "eligible_from_single_original_seed": false,
+      "new_candidate_proof": null
+    },
+    {
+      "id": "scifact-06",
+      "old_entity": "dna",
+      "old_entity_judgment": "generic_concept",
+      "old_target_judgment": "partial",
+      "origin": "sci-9764256:p000",
+      "target": "sci-28617573:p001",
+      "old_canonical_still_shared": false,
+      "corrected_shared_candidates": [
+        "cin",
+        "hpv"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "sci-9764256:p000",
+        "to_passage": "sci-28617573:p001",
+        "entity_id": "a771c4b4d9b397c2764d",
+        "entity": "cin",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "scifact-07",
+      "old_entity": "tcr",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "sci-18758057:p001",
+      "target": "sci-39539647:p000",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "cd28",
+        "cd3",
+        "cd4",
+        "tcr"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "sci-18758057:p001",
+        "to_passage": "sci-39539647:p000",
+        "entity_id": "222f22abb2d510fe39a7",
+        "entity": "cd28",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "scifact-08",
+      "old_entity": "il-6",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "sci-44935041:p001",
+      "target": "sci-24998637:p000",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "il-6"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "sci-44935041:p001",
+        "to_passage": "sci-24998637:p000",
+        "entity_id": "2e0dcf3a779c36e083c0",
+        "entity": "il-6",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "scifact-09",
+      "old_entity": "oh",
+      "old_entity_judgment": "fragment_identifier",
+      "old_target_judgment": "unsupported",
+      "origin": "sci-25599283:p001",
+      "target": "sci-4462079:p000",
+      "old_canonical_still_shared": false,
+      "corrected_shared_candidates": [
+        "25(oh)d"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "sci-25599283:p001",
+        "to_passage": "sci-4462079:p000",
+        "entity_id": "ce872a73c60e5d3c6604",
+        "entity": "25(oh)d",
+        "relation": "shared_entity_candidate"
+      }
+    },
+    {
+      "id": "scifact-10",
+      "old_entity": "hsc",
+      "old_entity_judgment": "correct_shared_entity",
+      "old_target_judgment": "unsupported",
+      "origin": "sci-13116880:p000",
+      "target": "sci-11289247:p000",
+      "old_canonical_still_shared": true,
+      "corrected_shared_candidates": [
+        "hsc",
+        "hscs"
+      ],
+      "eligible_from_single_original_seed": true,
+      "new_candidate_proof": {
+        "from_passage": "sci-13116880:p000",
+        "to_passage": "sci-11289247:p000",
+        "entity_id": "9309f202f2ac03752352",
+        "entity": "hscs",
+        "relation": "shared_entity_candidate"
+      }
+    }
+  ],
+  "old_entity_proof_retained": 16,
+  "pair_still_has_any_shared_candidate": 21,
+  "pair_eligible_from_original_single_seed": 12,
+  "known_error_proofs_removed": {
+    "incorrect_alias": 1,
+    "generic_role": 1,
+    "generic_concept": 2,
+    "malformed_entity_label": 1,
+    "non_entity_heading": 1,
+    "fragment_identifier": 2,
+    "generic_statistic": 1
+  }
+}
