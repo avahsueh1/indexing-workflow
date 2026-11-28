@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "encoder": "BAAI/bge-small-en-v1.5",
+  "encoder_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "max_words": 160,
+  "packed_max_tokens": 400,
+  "candidate_depth": 30,
+  "rerank_depth": 20,
+  "rrf_k": 60,
+  "cutoffs": [5, 10],
+  "methods": ["bm25", "dense", "hybrid", "legacy_graph", "hybrid_rerank", "filtered_graph_rerank", "event_graph_rerank"],
+  "chunk_modes": ["paragraph", "packed"],
+  "datasets": ["multihop", "scifact", "nfcorpus"],
+  "nfcorpus": {
+    "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip",
+    "published_md5": "a89dba18a62ef92f7d323ec890a0d38d",
+    "expected_documents": 3633,
+    "expected_queries": 323
+  },
+  "evaluation_status": "MultiHop-RAG and SciFact are development benchmarks already inspected. NFCorpus is fresh to this project; no claim that pretrained models have never seen it.",
+  "metric_scope": "Unique labeled documents in top-k passages; not passage entailment or official document-ranked BEIR metrics. NFCorpus relevant documents are not jointly required evidence.",
+  "abstention": "Unchanged lexical-presence and 25% query-token-coverage heuristic, not a factual verifier. Report both null recall and false rejection; no tuned threshold.",
+  "review": "25 assistant-inspected packed graph paths from MultiHop and SciFact, stratified to include event candidates when available. Not independent human annotation.",
+  "timing": "Shared batched computation for exhaustive evaluation; separately replay first 10 questions per method with no query or reranker score cache. CPU model loading excluded from query timings and reported separately.",
+  "selection_rule": "Report all frozen variants; recommend graph only if it improves over the same chunked hybrid reranker on multiple datasets without material precision failures. NFCorpus cannot be retuned after seeing scores."
+}
