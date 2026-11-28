@@ -1,0 +1,100 @@
+{
+  "public": {
+    "schema": 1,
+    "config": {
+      "version": 1,
+      "created_date": "2026-11-28",
+      "base_commit": "9fb73d9ca066a996b1cf8897a475462b87074121",
+      "encoder": "BAAI/bge-small-en-v1.5",
+      "encoder_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "nli_model": "cross-encoder/nli-deberta-v3-small",
+      "nli_revision": "70de96bd327ef95839a8bd9f6299875cae396433",
+      "nli_threshold": 0.9,
+      "max_words": 160,
+      "max_encoder_tokens": 400,
+      "candidate_depth": 100,
+      "top_k": 10,
+      "document_caps": [
+        null,
+        2,
+        1
+      ],
+      "default_document_cap": 2,
+      "rrf_k": 60,
+      "max_connection_pairs": 12,
+      "bootstrap_seed": 42,
+      "bootstrap_samples": 2000,
+      "datasets": [
+        "multihop",
+        "scifact",
+        "nfcorpus"
+      ],
+      "fresh_set": "20 authored fictional story groups (10 development, 10 held-out) plus six NASA source-derived notes. Query and explicit claim are user inputs; gold decisions and supporting document IDs are evaluation-only.",
+      "claim_scope": "Atomic user-supplied statements only. No automatic question-to-claim generation, no general question answerability claim. Model entailment is fallible and not calibrated probability of truth.",
+      "split_policy": "Story-level development/test separation committed before model evaluation; all source documents remain searchable. Report test and public checks once after code/settings freeze; do not tune on their outcomes.",
+      "diversity_scope": "Re-rank a fixed top-100 candidate pool by a hard cap per document, preserving remaining order. Compare same corpus/method/passage construction/result limit; report fewer results if the cap cannot fill 10.",
+      "relation_scope": "Model-backed agreement or conflict about an explicit statement; without one, bidirectional passage NLI yields provisional relations. Publication-date sequence is always exploratory, never evidence of event order.",
+      "claim_relevance_guard": "Require an in-body named anchor matching the query/claim when available; otherwise require 35% claim token overlap. This is a conservative heuristic evaluated with NLI, not semantic entity resolution."
+    },
+    "corpus_sha256": "d5993f2c4fe559b051add516b8ca4cd53089616e42e268f7dca6a5e09618fb31",
+    "hybrid": false,
+    "document_count": 18,
+    "passage_count": 636,
+    "index_seconds": 0.13501139500000647,
+    "bm25_index_seconds": 0.13500967200000957,
+    "files": {
+      "documents.json": "1cf6cc121126f34b925343f766975acb1c23f1c9c3274421d0b35083d5f3d9d5",
+      "passages.json": "c0e7219c638453448d20733bd1324229e95d13f5d71f0846b8ff20f5b3a34a10"
+    }
+  },
+  "regression": {
+    "schema": 1,
+    "config": {
+      "version": 1,
+      "created_date": "2026-11-28",
+      "base_commit": "9fb73d9ca066a996b1cf8897a475462b87074121",
+      "encoder": "BAAI/bge-small-en-v1.5",
+      "encoder_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "nli_model": "cross-encoder/nli-deberta-v3-small",
+      "nli_revision": "70de96bd327ef95839a8bd9f6299875cae396433",
+      "nli_threshold": 0.9,
+      "max_words": 160,
+      "max_encoder_tokens": 400,
+      "candidate_depth": 100,
+      "top_k": 10,
+      "document_caps": [
+        null,
+        2,
+        1
+      ],
+      "default_document_cap": 2,
+      "rrf_k": 60,
+      "max_connection_pairs": 12,
+      "bootstrap_seed": 42,
+      "bootstrap_samples": 2000,
+      "datasets": [
+        "multihop",
+        "scifact",
+        "nfcorpus"
+      ],
+      "fresh_set": "20 authored fictional story groups (10 development, 10 held-out) plus six NASA source-derived notes. Query and explicit claim are user inputs; gold decisions and supporting document IDs are evaluation-only.",
+      "claim_scope": "Atomic user-supplied statements only. No automatic question-to-claim generation, no general question answerability claim. Model entailment is fallible and not calibrated probability of truth.",
+      "split_policy": "Story-level development/test separation committed before model evaluation; all source documents remain searchable. Report test and public checks once after code/settings freeze; do not tune on their outcomes.",
+      "diversity_scope": "Re-rank a fixed top-100 candidate pool by a hard cap per document, preserving remaining order. Compare same corpus/method/passage construction/result limit; report fewer results if the cap cannot fill 10.",
+      "relation_scope": "Model-backed agreement or conflict about an explicit statement; without one, bidirectional passage NLI yields provisional relations. Publication-date sequence is always exploratory, never evidence of event order.",
+      "claim_relevance_guard": "Require an in-body named anchor matching the query/claim when available; otherwise require 35% claim token overlap. This is a conservative heuristic evaluated with NLI, not semantic entity resolution."
+    },
+    "corpus_sha256": "411678a41a037e3ab1e44fc18403c4f4f57bf12127d22f96436fd5b6d4dd304a",
+    "hybrid": false,
+    "document_count": 66,
+    "passage_count": 87,
+    "index_seconds": 0.007539045000001465,
+    "bm25_index_seconds": 0.007538404000001719,
+    "files": {
+      "documents.json": "f72edc9da276355913266927e1f374d6c906bb262699bd24ab6dc129fd2bb93a",
+      "passages.json": "ce3e300a7a3c272011fcdc7f60f97b14c8cb9d92151b6583b3dbd4df8e03e31b"
+    }
+  }
+}

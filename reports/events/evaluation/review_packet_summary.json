@@ -1,0 +1,8 @@
+{
+  "status": "pending",
+  "independent_reviewers": 0,
+  "questions": 36,
+  "returned_connection_candidates": 25,
+  "missed_reference_pairs": 5,
+  "selection": "Seed 42, domain round-robin random candidates from legacy/events; then up to 5 missed reference pairs. Not a population precision estimate."
+}

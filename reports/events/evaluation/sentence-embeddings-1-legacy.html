@@ -1,0 +1,317 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document connections</title><style>
+    *{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;background:#f4f6f8;color:#182630;margin:0}main{max-width:1080px;margin:auto;padding:36px 24px}h1{font-size:34px;margin-bottom:6px}h2{font-size:22px}h3{font-size:17px}label{display:block;margin:14px 0}input{width:100%;padding:12px;border:1px solid #9aaaba;border-radius:6px;font:inherit}button{background:#164b67;color:white;border:0;padding:12px 20px;border-radius:6px;font:inherit;cursor:pointer}article,form{background:white;padding:24px;margin:20px 0;border:1px solid #d4dfe5;border-radius:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.source{min-width:0;overflow-wrap:anywhere}blockquote{margin:12px 0;padding-left:14px;border-left:3px solid #7697a8;white-space:pre-wrap}.muted,small{color:#526472}.notice{padding:14px;background:#fff4d8;border-left:4px solid #c58b1f}a{color:#155b80}summary{cursor:pointer;font-weight:600}@media(max-width:700px){.pair{grid-template-columns:1fr}main{padding:20px 14px}}
+    </style><main><h1>Document connections</h1><p>Cited evidence, proposed relationships, and what still needs review.</p><h2>Sentence-BERT siamese networks</h2><p><strong>Statement:</strong> Sentence-BERT uses siamese networks.</p><p><strong>Retrieved-evidence assessment:</strong> conflicting</p><p class="notice">Model assessments can be wrong. Insufficient evidence describes the retrieved passages, not proof that the entire corpus lacks an answer. Publication order is not event order.</p><article><h2>Conflicting Accounts</h2><p><strong>model supported candidate</strong> · The passages receive opposing assessments of the same supplied statement. Check dates and scope.</p><div class="pair"><section class="source"><h3><a href="https://aclanthology.org/D19-1410.pdf" rel="noreferrer">Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</a></h3><p class="muted">paper-sbert · 2019-11</p><blockquote>use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. This reduces the
+effort for ﬁnding the most similar pair from 65
+hours with BERT / RoBERTa to about 5 seconds with SBERT, while maintaining the accuracy from BERT.
+We evaluate SBERT and SRoBERTa on common STS tasks and transfer learning tasks,
+where it outperforms other state-of-the-art
+sentence embeddings methods.1
+1 Introduction
+In this publication, we present Sentence-BERT
+(SBERT), a modiﬁcation of the BERT network using siamese and triplet networks that is able to
+derive semantically meaningful sentence embeddings2. This enables BERT to be used for certain
+new tasks, which up-to-now were not applicable
+for BERT. These tasks include large-scale seman1Code available: https://github.com/UKPLab/
+sentence-transformers
+2With semantically meaningful we mean that semantically
+similar sentences are close in vector space.
+tic similarity comparison, clustering, and information retrieval via semantic search.
+BERT set new state-of-the-art performance on
+various sentence classiﬁcation and sentence-pair
+regression tasks. BERT</blockquote><small>Source characters 1172–2345 · e6508c8473ce</small></section><section class="source"><h3><a href="https://aclanthology.org/2021.eacl-main.74.pdf" rel="noreferrer">Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering</a></h3><p class="muted">paper-fid · 2021-04</p><blockquote>results on the open domain test set (left), and on
+the hidden test set (right), competitions.codalab.org/competitions/17208#results).
+Retrieval. For the retrieval of support passages,
+we consider two methods: BM25 (Robertson et al.,
+1995) and DPR (Karpukhin et al., 2020). In BM25,
+passages are represented as bag of words, and the
+ranking function is based on term and inverse document frequencies. We use the implementation
+from Apache Lucene1 with default parameters, and
+tokenize questions and passages with SpaCy.2 In
+DPR, passages and questions are represented as
+dense vector representations, computed using two
+BERT networks. The ranking function is the dot
+product between the query and passage representations. Retrieval is performed using approximate
+nearest neighbors with the FAISS library.3
+Reading. Our generative model for open domain
+QA is based on a sequence-to-sequence network,
+pretrained on unsupervised data, such as T5 or
+BART (Raffel et al., 2020; Lewis et al., 2020a).
+The model takes as input the question, as well as
+the support passages,</blockquote><small>Source characters 8570–9635 · 612e0de68166</small></section></div></article><article><h2>Shared Mention</h2><p><strong>unverified</strong> · A shared mention proposes a connection; it does not establish one.</p><div class="pair"><section class="source"><h3><a href="https://aclanthology.org/D19-1410.pdf" rel="noreferrer">Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</a></h3><p class="muted">paper-sbert · 2019-11</p><blockquote>use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. This reduces the
+effort for ﬁnding the most similar pair from 65
+hours with BERT / RoBERTa to about 5 seconds with SBERT, while maintaining the accuracy from BERT.
+We evaluate SBERT and SRoBERTa on common STS tasks and transfer learning tasks,
+where it outperforms other state-of-the-art
+sentence embeddings methods.1
+1 Introduction
+In this publication, we present Sentence-BERT
+(SBERT), a modiﬁcation of the BERT network using siamese and triplet networks that is able to
+derive semantically meaningful sentence embeddings2. This enables BERT to be used for certain
+new tasks, which up-to-now were not applicable
+for BERT. These tasks include large-scale seman1Code available: https://github.com/UKPLab/
+sentence-transformers
+2With semantically meaningful we mean that semantically
+similar sentences are close in vector space.
+tic similarity comparison, clustering, and information retrieval via semantic search.
+BERT set new state-of-the-art performance on
+various sentence classiﬁcation and sentence-pair
+regression tasks. BERT</blockquote><small>Source characters 1172–2345 · e6508c8473ce</small></section><section class="source"><h3><a href="https://aclanthology.org/2020.emnlp-main.550.pdf" rel="noreferrer">Dense Passage Retrieval for Open-Domain Question Answering</a></h3><p class="muted">paper-dpr · 2020-11</p><blockquote>Gray, 2012). As our ablation study
+ﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose
+the simpler inner product function and improve the
+dense passage retriever by learning better encoders.
+Encoders Although in principle the question and
+passage encoders can be implemented by any neural networks, in this work we use two independent
+BERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS]
+token as the output, sod = 768.
+Inference During inference time, we apply the
+passage encoderEP to all the passages and index
+them using FAISS (Johnson et al., 2017) ofﬂine.
+FAISS is an extremely efﬁcient, open-source library for similarity search and clustering of dense
+vectors, which can easily be applied to billions of
+vectors. Given a questionq at run-time, we derive
+its embeddingvq =EQ(q) and retrieve the topk
+passages with embeddings closest tovq.
+3.2 Training
+Training the encoders so that the dot-product similarity (Eq. (1)) becomes a good</blockquote><small>Source characters 10020–11041 · 94fe619e6c9e</small></section></div></article><article><h2>Shared Mention</h2><p><strong>unverified</strong> · A shared mention proposes a connection; it does not establish one.</p><div class="pair"><section class="source"><h3><a href="https://aclanthology.org/D19-1410.pdf" rel="noreferrer">Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</a></h3><p class="muted">paper-sbert · 2019-11</p><blockquote>use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. This reduces the
+effort for ﬁnding the most similar pair from 65
+hours with BERT / RoBERTa to about 5 seconds with SBERT, while maintaining the accuracy from BERT.
+We evaluate SBERT and SRoBERTa on common STS tasks and transfer learning tasks,
+where it outperforms other state-of-the-art
+sentence embeddings methods.1
+1 Introduction
+In this publication, we present Sentence-BERT
+(SBERT), a modiﬁcation of the BERT network using siamese and triplet networks that is able to
+derive semantically meaningful sentence embeddings2. This enables BERT to be used for certain
+new tasks, which up-to-now were not applicable
+for BERT. These tasks include large-scale seman1Code available: https://github.com/UKPLab/
+sentence-transformers
+2With semantically meaningful we mean that semantically
+similar sentences are close in vector space.
+tic similarity comparison, clustering, and information retrieval via semantic search.
+BERT set new state-of-the-art performance on
+various sentence classiﬁcation and sentence-pair
+regression tasks. BERT</blockquote><small>Source characters 1172–2345 · e6508c8473ce</small></section><section class="source"><h3><a href="https://aclanthology.org/N19-1423.pdf" rel="noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a></h3><p class="muted">paper-bert · 2019-06</p><blockquote>to have the same model
+size as OpenAI GPT for comparison purposes.
+Critically, however, the BERT Transformer uses
+bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every
+token can only attend to context to its left.4
+1https://github.com/tensorﬂow/tensor2tensor
+2http://nlp.seas.harvard.edu/2018/04/03/attention.html
+3In all cases we set the feed-forward/ﬁlter size to be 4H,
+i.e., 3072 for the H = 768 and 4096 for the H = 1024.
+4We note that in the literature the bidirectional Trans-</blockquote><small>Source characters 11623–12152 · f8fb26435f3f</small></section></div></article><article><h2>Shared Mention</h2><p><strong>unverified</strong> · A shared mention proposes a connection; it does not establish one.</p><div class="pair"><section class="source"><h3><a href="https://aclanthology.org/2020.emnlp-main.550.pdf" rel="noreferrer">Dense Passage Retrieval for Open-Domain Question Answering</a></h3><p class="muted">paper-dpr · 2020-11</p><blockquote>Gray, 2012). As our ablation study
+ﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose
+the simpler inner product function and improve the
+dense passage retriever by learning better encoders.
+Encoders Although in principle the question and
+passage encoders can be implemented by any neural networks, in this work we use two independent
+BERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS]
+token as the output, sod = 768.
+Inference During inference time, we apply the
+passage encoderEP to all the passages and index
+them using FAISS (Johnson et al., 2017) ofﬂine.
+FAISS is an extremely efﬁcient, open-source library for similarity search and clustering of dense
+vectors, which can easily be applied to billions of
+vectors. Given a questionq at run-time, we derive
+its embeddingvq =EQ(q) and retrieve the topk
+passages with embeddings closest tovq.
+3.2 Training
+Training the encoders so that the dot-product similarity (Eq. (1)) becomes a good</blockquote><small>Source characters 10020–11041 · 94fe619e6c9e</small></section><section class="source"><h3><a href="https://aclanthology.org/N19-1423.pdf" rel="noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a></h3><p class="muted">paper-bert · 2019-06</p><blockquote>to have the same model
+size as OpenAI GPT for comparison purposes.
+Critically, however, the BERT Transformer uses
+bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every
+token can only attend to context to its left.4
+1https://github.com/tensorﬂow/tensor2tensor
+2http://nlp.seas.harvard.edu/2018/04/03/attention.html
+3In all cases we set the feed-forward/ﬁlter size to be 4H,
+i.e., 3072 for the H = 768 and 4096 for the H = 1024.
+4We note that in the literature the bidirectional Trans-</blockquote><small>Source characters 11623–12152 · f8fb26435f3f</small></section></div></article><article><h2>Shared Mention</h2><p><strong>unverified</strong> · A shared mention proposes a connection; it does not establish one.</p><div class="pair"><section class="source"><h3><a href="https://aclanthology.org/2020.emnlp-main.550.pdf" rel="noreferrer">Dense Passage Retrieval for Open-Domain Question Answering</a></h3><p class="muted">paper-dpr · 2020-11</p><blockquote>Gray, 2012). As our ablation study
+ﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose
+the simpler inner product function and improve the
+dense passage retriever by learning better encoders.
+Encoders Although in principle the question and
+passage encoders can be implemented by any neural networks, in this work we use two independent
+BERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS]
+token as the output, sod = 768.
+Inference During inference time, we apply the
+passage encoderEP to all the passages and index
+them using FAISS (Johnson et al., 2017) ofﬂine.
+FAISS is an extremely efﬁcient, open-source library for similarity search and clustering of dense
+vectors, which can easily be applied to billions of
+vectors. Given a questionq at run-time, we derive
+its embeddingvq =EQ(q) and retrieve the topk
+passages with embeddings closest tovq.
+3.2 Training
+Training the encoders so that the dot-product similarity (Eq. (1)) becomes a good</blockquote><small>Source characters 10020–11041 · 94fe619e6c9e</small></section><section class="source"><h3><a href="https://aclanthology.org/2021.eacl-main.74.pdf" rel="noreferrer">Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering</a></h3><p class="muted">paper-fid · 2021-04</p><blockquote>results on the open domain test set (left), and on
+the hidden test set (right), competitions.codalab.org/competitions/17208#results).
+Retrieval. For the retrieval of support passages,
+we consider two methods: BM25 (Robertson et al.,
+1995) and DPR (Karpukhin et al., 2020). In BM25,
+passages are represented as bag of words, and the
+ranking function is based on term and inverse document frequencies. We use the implementation
+from Apache Lucene1 with default parameters, and
+tokenize questions and passages with SpaCy.2 In
+DPR, passages and questions are represented as
+dense vector representations, computed using two
+BERT networks. The ranking function is the dot
+product between the query and passage representations. Retrieval is performed using approximate
+nearest neighbors with the FAISS library.3
+Reading. Our generative model for open domain
+QA is based on a sequence-to-sequence network,
+pretrained on unsupervised data, such as T5 or
+BART (Raffel et al., 2020; Lewis et al., 2020a).
+The model takes as input the question, as well as
+the support passages,</blockquote><small>Source characters 8570–9635 · 612e0de68166</small></section></div></article><article><h2>Shared Mention</h2><p><strong>unverified</strong> · A shared mention proposes a connection; it does not establish one.</p><div class="pair"><section class="source"><h3><a href="https://aclanthology.org/N19-1423.pdf" rel="noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a></h3><p class="muted">paper-bert · 2019-06</p><blockquote>to have the same model
+size as OpenAI GPT for comparison purposes.
+Critically, however, the BERT Transformer uses
+bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every
+token can only attend to context to its left.4
+1https://github.com/tensorﬂow/tensor2tensor
+2http://nlp.seas.harvard.edu/2018/04/03/attention.html
+3In all cases we set the feed-forward/ﬁlter size to be 4H,
+i.e., 3072 for the H = 768 and 4096 for the H = 1024.
+4We note that in the literature the bidirectional Trans-</blockquote><small>Source characters 11623–12152 · f8fb26435f3f</small></section><section class="source"><h3><a href="https://aclanthology.org/2021.eacl-main.74.pdf" rel="noreferrer">Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering</a></h3><p class="muted">paper-fid · 2021-04</p><blockquote>results on the open domain test set (left), and on
+the hidden test set (right), competitions.codalab.org/competitions/17208#results).
+Retrieval. For the retrieval of support passages,
+we consider two methods: BM25 (Robertson et al.,
+1995) and DPR (Karpukhin et al., 2020). In BM25,
+passages are represented as bag of words, and the
+ranking function is based on term and inverse document frequencies. We use the implementation
+from Apache Lucene1 with default parameters, and
+tokenize questions and passages with SpaCy.2 In
+DPR, passages and questions are represented as
+dense vector representations, computed using two
+BERT networks. The ranking function is the dot
+product between the query and passage representations. Retrieval is performed using approximate
+nearest neighbors with the FAISS library.3
+Reading. Our generative model for open domain
+QA is based on a sequence-to-sequence network,
+pretrained on unsupervised data, such as T5 or
+BART (Raffel et al., 2020; Lewis et al., 2020a).
+The model takes as input the question, as well as
+the support passages,</blockquote><small>Source characters 8570–9635 · 612e0de68166</small></section></div></article><details><summary>Inspect all retrieved evidence (10)</summary><p>Result 1: supported</p><section class="source"><h3><a href="https://aclanthology.org/D19-1410.pdf" rel="noreferrer">Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</a></h3><p class="muted">paper-sbert · 2019-11</p><blockquote>use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity. This reduces the
+effort for ﬁnding the most similar pair from 65
+hours with BERT / RoBERTa to about 5 seconds with SBERT, while maintaining the accuracy from BERT.
+We evaluate SBERT and SRoBERTa on common STS tasks and transfer learning tasks,
+where it outperforms other state-of-the-art
+sentence embeddings methods.1
+1 Introduction
+In this publication, we present Sentence-BERT
+(SBERT), a modiﬁcation of the BERT network using siamese and triplet networks that is able to
+derive semantically meaningful sentence embeddings2. This enables BERT to be used for certain
+new tasks, which up-to-now were not applicable
+for BERT. These tasks include large-scale seman1Code available: https://github.com/UKPLab/
+sentence-transformers
+2With semantically meaningful we mean that semantically
+similar sentences are close in vector space.
+tic similarity comparison, clustering, and information retrieval via semantic search.
+BERT set new state-of-the-art performance on
+various sentence classiﬁcation and sentence-pair
+regression tasks. BERT</blockquote><small>Source characters 1172–2345 · e6508c8473ce</small></section><p>Result 2: insufficient_evidence</p><section class="source"><h3><a href="https://aclanthology.org/D19-1410.pdf" rel="noreferrer">Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</a></h3><p class="muted">paper-sbert · 2019-11</p><blockquote>sentence embeddings. Yang et al. (2018) presented
+a method to train on conversations from Reddit
+using siamese DAN and siamese transformer networks, which yielded good results on the STS
+benchmark dataset.
+Humeau et al. (2019) addresses the run-time
+overhead of the cross-encoder from BERT and
+present a method (poly-encoders) to compute
+a score between m context vectors and pre3https://github.com/hanxiao/
+bert-as-service/</blockquote><small>Source characters 8226–8650 · 42720ead63e7</small></section><p>Result 3: insufficient_evidence</p><section class="source"><h3><a href="https://aclanthology.org/N19-1423.pdf" rel="noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a></h3><p class="muted">paper-bert · 2019-06</p><blockquote>4182
+for natural language understanding. In Proceedings
+of the 2018 EMNLP Workshop BlackboxNLP: Analyzing and Interpreting Neural Networks for NLP ,
+pages 353–355.
+Wei Wang, Ming Yan, and Chen Wu. 2018b. Multigranularity hierarchical attention fusion networks
+for reading comprehension and question answering.
+In Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1:
+Long Papers). Association for Computational Linguistics.
+Alex Warstadt, Amanpreet Singh, and Samuel R Bowman. 2018. Neural network acceptability judgments. arXiv preprint arXiv:1805.12471.
+Adina Williams, Nikita Nangia, and Samuel R Bowman. 2018. A broad-coverage challenge corpus
+for sentence understanding through inference. In
+NAACL.
+Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V
+Le, Mohammad Norouzi, Wolfgang Macherey,
+Maxim Krikun, Yuan Cao, Qin Gao, Klaus
+Macherey, et al. 2016. Google’s neural machine translation system: Bridging the gap between
+human and machine translation. arXiv preprint
+arXiv:1609.08144.
+Jason Yosinski, Jeff Clune, Yoshua Bengio, and Hod
+Lipson. 2014. How transferable are features in deep
+neural networks? In Advances in</blockquote><small>Source characters 46594–47761 · 5eeeec9ea12f</small></section><p>Result 4: insufficient_evidence</p><section class="source"><h3><a href="https://aclanthology.org/2020.emnlp-main.550.pdf" rel="noreferrer">Dense Passage Retrieval for Open-Domain Question Answering</a></h3><p class="muted">paper-dpr · 2020-11</p><blockquote>Gray, 2012). As our ablation study
+ﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose
+the simpler inner product function and improve the
+dense passage retriever by learning better encoders.
+Encoders Although in principle the question and
+passage encoders can be implemented by any neural networks, in this work we use two independent
+BERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS]
+token as the output, sod = 768.
+Inference During inference time, we apply the
+passage encoderEP to all the passages and index
+them using FAISS (Johnson et al., 2017) ofﬂine.
+FAISS is an extremely efﬁcient, open-source library for similarity search and clustering of dense
+vectors, which can easily be applied to billions of
+vectors. Given a questionq at run-time, we derive
+its embeddingvq =EQ(q) and retrieve the topk
+passages with embeddings closest tovq.
+3.2 Training
+Training the encoders so that the dot-product similarity (Eq. (1)) becomes a good</blockquote><small>Source characters 10020–11041 · 94fe619e6c9e</small></section><p>Result 5: insufficient_evidence</p><section class="source"><h3><a href="https://aclanthology.org/2022.naacl-main.272.pdf" rel="noreferrer">ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction</a></h3><p class="muted">paper-colbert2 · 2022-07</p><blockquote>at scale. In Proceedings of the 59th Annual
+Meeting of the Association for Computational Linguistics and the 11th International Joint Conference
+on Natural Language Processing (Volume 1: Long
+Papers), pages 6634–6647, Online. Association for
+Computational Linguistics.
+Jinhyuk Lee, Alexander Wettig, and Danqi Chen.
+2021b. Phrase retrieval learns passage retrieval, too.
+arXiv preprint arXiv:2109.08133.
+Kenton Lee, Ming-Wei Chang, and Kristina Toutanova.
+2019. Latent retrieval for weakly supervised open
+domain question answering. In Proceedings of the
+57th Annual Meeting of the Association for Computational Linguistics, pages 6086–6096, Florence,
+Italy. Association for Computational Linguistics.
+Yue Li, Wenrui Ding, Chunlei Liu, Baochang Zhang,
+and Guodong Guo. 2021a. TRQ: Ternary Neural
+Networks With Residual Quantization. In Proceedings of the AAAI Conference on Artiﬁcial Intelligence, volume 35, pages 8538–8546.
+Zefan Li, Bingbing Ni, Teng Li, Xiaokang Yang, Wenjun Zhang, and Wen Gao. 2021b. Residual Quantization for Low Bit-width Neural Networks. IEEE
+Transactions on Multimedia.
+Jimmy Lin and Xueguang Ma. 2021. A Few Brief
+Notes on DeepImpact,</blockquote><small>Source characters 53845–55007 · 3bb114feb389</small></section><p>Result 6: insufficient_evidence</p><section class="source"><h3><a href="https://aclanthology.org/2020.emnlp-main.550.pdf" rel="noreferrer">Dense Passage Retrieval for Open-Domain Question Answering</a></h3><p class="muted">paper-dpr · 2020-11</p><blockquote>retriever loss. The reader still
+uses 24 passages per question, which are selected</blockquote><small>Source characters 52873–52955 · e78287c0dd03</small></section><p>Result 7: insufficient_evidence</p><section class="source"><h3><a href="https://aclanthology.org/N19-1423.pdf" rel="noreferrer">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a></h3><p class="muted">paper-bert · 2019-06</p><blockquote>to have the same model
+size as OpenAI GPT for comparison purposes.
+Critically, however, the BERT Transformer uses
+bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every
+token can only attend to context to its left.4
+1https://github.com/tensorﬂow/tensor2tensor
+2http://nlp.seas.harvard.edu/2018/04/03/attention.html
+3In all cases we set the feed-forward/ﬁlter size to be 4H,
+i.e., 3072 for the H = 768 and 4096 for the H = 1024.
+4We note that in the literature the bidirectional Trans-</blockquote><small>Source characters 11623–12152 · f8fb26435f3f</small></section><p>Result 8: insufficient_evidence</p><section class="source"><h3><a href="https://docs.python.org/3.13/whatsnew/3.13.html" rel="noreferrer">What&#x27;s New in Python 3.13</a></h3><p class="muted">docs-python-whatsnew · Publication date unavailable</p><blockquote>On Windows, the default mode 0o700 used by tempfile.mkdtemp() now limits access to the new directory due to changes to os.mkdir() . This is a mitigation for CVE 2024-4030 . (Contributed by Steve Dower in gh-118486 .)
+
+time ¶
+
+On Windows, monotonic() now uses the QueryPerformanceCounter() clock for a resolution of 1 microsecond, instead of the GetTickCount64() clock which has a resolution of 15.6 milliseconds. (Contributed by Victor Stinner in gh-88494 .)
+
+On Windows, time() now uses the GetSystemTimePreciseAsFileTime() clock for a resolution of 1 microsecond, instead of the GetSystemTimeAsFileTime() clock which has a resolution of 15.6 milliseconds. (Contributed by Victor Stinner in gh-63207 .)
+
+tkinter ¶
+
+Add tkinter widget methods: tk_busy_hold() , tk_busy_configure() , tk_busy_cget() , tk_busy_forget() , tk_busy_current() , and tk_busy_status() . (Contributed by Miguel, klappnase and Serhiy Storchaka in gh-72684 .)</blockquote><small>Source characters 40594–41525 · d218296e8189</small></section><p>Result 9: insufficient_evidence</p><section class="source"><h3><a href="https://docs.python.org/3.13/whatsnew/3.13.html" rel="noreferrer">What&#x27;s New in Python 3.13</a></h3><p class="muted">docs-python-whatsnew · Publication date unavailable</p><blockquote>(Contributed by Pablo Galindo Salgado, Łukasz Langa, and Lysandros Nikolaou in gh-111201 based on code from the PyPy project. Windows support contributed by Dino Viehland and Anthony Shaw.)
+
+Improved error messages ¶
+
+The interpreter now uses color by default when displaying tracebacks in the terminal. This feature can be controlled via the new PYTHON_COLORS environment variable as well as the canonical NO_COLOR and FORCE_COLOR environment variables. (Contributed by Pablo Galindo Salgado in gh-112730 .)</blockquote><small>Source characters 6550–7058 · a8f9087b0252</small></section><p>Result 10: refuted</p><section class="source"><h3><a href="https://aclanthology.org/2021.eacl-main.74.pdf" rel="noreferrer">Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering</a></h3><p class="muted">paper-fid · 2021-04</p><blockquote>results on the open domain test set (left), and on
+the hidden test set (right), competitions.codalab.org/competitions/17208#results).
+Retrieval. For the retrieval of support passages,
+we consider two methods: BM25 (Robertson et al.,
+1995) and DPR (Karpukhin et al., 2020). In BM25,
+passages are represented as bag of words, and the
+ranking function is based on term and inverse document frequencies. We use the implementation
+from Apache Lucene1 with default parameters, and
+tokenize questions and passages with SpaCy.2 In
+DPR, passages and questions are represented as
+dense vector representations, computed using two
+BERT networks. The ranking function is the dot
+product between the query and passage representations. Retrieval is performed using approximate
+nearest neighbors with the FAISS library.3
+Reading. Our generative model for open domain
+QA is based on a sequence-to-sequence network,
+pretrained on unsupervised data, such as T5 or
+BART (Raffel et al., 2020; Lewis et al., 2020a).
+The model takes as input the question, as well as
+the support passages,</blockquote><small>Source characters 8570–9635 · 612e0de68166</small></section></details></main></html>
