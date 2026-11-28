@@ -1,5 +1,6 @@
 {
   "run_id": 46105390291,
   "source_commit": "4a26afdd3c80a46e437e552c83d2dc8676bf3808",
-  "wait_for_source": true
+  "wait_for_source": true,
+  "validation_revision": 2
 }

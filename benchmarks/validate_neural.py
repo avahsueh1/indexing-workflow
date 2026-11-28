@@ -31,8 +31,10 @@ def validate(root='reports/neural'):
         assert len({p['question_id'] for p in predictions}) == n
         assert {p['method'] for p in predictions} == set(methods)
         for p in predictions:
-            assert len(p['results']) == 10
-            assert len({h['passage_id'] for h in p['results']}) == 10
+            count = len(p['results'])
+            assert 0 <= count <= 10
+            assert p['method'] == 'bm25' or count == 10
+            assert len({h['passage_id'] for h in p['results']}) == count
             assert isinstance(p['abstained'], bool)
             for h in p['results']:
                 assert h['passage_id'].split(':')[0] == h['document_id']

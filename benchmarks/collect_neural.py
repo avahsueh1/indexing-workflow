@@ -20,6 +20,7 @@ from indexing_workflow.data import make_passages
 from indexing_workflow.graph import EvidenceGraph
 from indexing_workflow.grounded_graph import GroundedGraph
 from indexing_workflow.neural_benchmark import corpus, prepare, questions
+from indexing_workflow.retrieval import BM25, ranked
 from benchmarks.validate_neural import validate
 
 
@@ -59,6 +60,7 @@ def main():
     token_count = lambda text: len(tokenizer.encode(text, add_special_tokens=True, truncation=False))
     total_predictions = total_hits = total_paths = 0
     review_spans = []
+    short_rankings = []
     chunk_rows = {}
     source_hashes = {}
     evaluation_scope = {}
@@ -80,6 +82,7 @@ def main():
             for p in passages:
                 assert p.text == docmap[p.document_id].text[p.start:p.end]
             legacy, grounded = EvidenceGraph(passages), GroundedGraph(passages, docs)
+            lexical = BM25([p.text for p in passages])
             assert len({e['id'] for e in grounded.events}) == len(grounded.events)
             events = {e['id']: e for e in grounded.events}
             # Reconstructed features use only documents. Labels enter evaluation here.
@@ -105,6 +108,12 @@ def main():
                     assert qid in qs and (qid, method) not in seen
                     seen.add((qid, method))
                     q = qs[qid]
+                    if method == 'bm25':
+                        expected_hits = ranked(lexical.scores(q['query']))[:10]
+                        assert [h['passage_id'] for h in pred['results']] == [passages[i].id for i, _ in expected_hits]
+                        assert all(math.isclose(h['score'], score, abs_tol=1e-12) for h, (_, score) in zip(pred['results'], expected_hits))
+                    if len(pred['results']) < 10:
+                        short_rankings.append({'dataset': dataset, 'mode': mode, 'question_id': qid, 'method': method, 'returned': len(pred['results'])})
                     ids = []
                     for hit in pred['results']:
                         p = passages[by_id[hit['passage_id']]]
@@ -172,7 +181,7 @@ def main():
     write_json('reports/neural/evaluation_scope.json', evaluation_scope)
     write_json('reports/neural/validation.json', {'source_run_id': run_id, 'source_commit': run['head_sha'],
                'rankings': total_predictions, 'metric_rows': total_predictions * 2, 'returned_passages': total_hits,
-               'graph_proofs_checked': total_paths, 'sampled_passage_pairs_checked': len(review_spans),
+               'graph_proofs_checked': total_paths, 'short_rankings': short_rankings, 'bm25_rankings_recomputed': True, 'sampled_passage_pairs_checked': len(review_spans),
                'gold_labels_recomputed': True, 'passages_reconstructed_from_sources': True, 'source_manifests': source_hashes,
                'scope': 'Mechanical source/offset, identity-of-extracted-mention, and gold-score checks. Not semantic event identity, passage entailment, or answer correctness.'})
     print(f'COLLECTION_VALIDATED {total_predictions} rankings / {total_hits} returned passages', flush=True)
