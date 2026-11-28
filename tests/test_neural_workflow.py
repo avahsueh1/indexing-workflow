@@ -104,5 +104,20 @@ class NeuralTests(unittest.TestCase):
                 NeuralWorkflow.load(tmp, FakeEncoder(), FakeReranker())
 
 
+    def test_graph_response_cites_both_ends_when_only_one_hit_is_returned(self):
+        from indexing_workflow.neural_benchmark import attach_citations
+        engine = NeuralWorkflow(self.docs, self.config, 'packed', FakeEncoder(), FakeReranker())
+        response = attach_citations(engine, engine.search('Acme Corp recall', ['event_graph_rerank'], top_k=1))
+        hits = response['methods']['event_graph_rerank']['results']
+        self.assertEqual(len(hits), 1)
+        evidence = hits[0]['connection_evidence']
+        self.assertNotEqual(evidence['origin']['document_id'], evidence['target']['document_id'])
+        self.assertEqual(evidence['target']['id'], hits[0]['passage_id'])
+        for citation in evidence.values():
+            doc = next(d for d in self.docs if d.id == citation['document_id'])
+            self.assertEqual(citation['text'], doc.text[citation['start']:citation['end']])
+        self.assertIn('not automatically verified', response['interpretation'])
+
+
 if __name__ == '__main__':
     unittest.main()

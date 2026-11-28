@@ -214,6 +214,25 @@ def run(args, config):
     print('COMPLETE ' + str(out), flush=True)
 
 
+
+def attach_citations(engine, response):
+    """Make every returned connection inspectable without resolving opaque IDs."""
+    lookup = {p.id: p for p in engine.passages}
+    events = {event['id']: event for event in engine.graph.events}
+    for prediction in response['methods'].values():
+        for hit in prediction['results']:
+            hit['citation'] = asdict(lookup[hit['passage_id']])
+            path = hit['graph_path']
+            if path:
+                hit['connection_evidence'] = {
+                    'origin': asdict(lookup[path['from_passage']]),
+                    'target': asdict(lookup[path['to_passage']])}
+                if path['relation'] == 'related_event_candidate':
+                    hit['event_candidates'] = [events[path['source_event']], events[path['target_event']]]
+    response['interpretation'] = 'Source passages and candidate connections; factual answer support is not automatically verified. The abstention flag is a lexical-coverage heuristic.'
+    return response
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', default='benchmarks/neural_run.json')
@@ -250,10 +269,7 @@ def main():
             print(json.dumps(engine.graph.story_bundles(args.limit), indent=2))
         else:
             response = engine.search(args.query, [args.method], top_k=args.top_k)
-            lookup = {p.id: p for p in engine.passages}
-            for hit in response['methods'][args.method]['results']:
-                hit['citation'] = asdict(lookup[hit['passage_id']])
-            print(json.dumps(response, indent=2))
+            print(json.dumps(attach_citations(engine, response), indent=2))
 
 
 if __name__ == '__main__':

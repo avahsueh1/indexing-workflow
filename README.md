@@ -120,11 +120,11 @@ Folders support `.txt`, `.md`, `.html`, and `.htm`. Subfolder names become corpu
 
 For larger collections, add `--semantic sparse_lsi` to `index`; the original `lsi` option keeps a small dense-matrix limit. Large saved indexes omit explicit passage-pair enumeration while retaining mentions and entity adjacency for traversal.
 
-For optional pretrained embeddings:
+For the original small development example with its optional neural backend:
 
 ```sh
 python -m pip install -e ".[neural]"
-python -m indexing_workflow evaluate --semantic neural --model sentence-transformers/all-MiniLM-L6-v2 --out reports/neural
+python -m indexing_workflow evaluate --semantic neural --model sentence-transformers/all-MiniLM-L6-v2 --out reports/neural-demo
 ```
 
 This requires downloading model weights or supplying a local model directory. Pass `--revision` with a model commit for reproducibility. The command fails explicitly if the backend is unavailable; it does not silently substitute LSI.

@@ -2,6 +2,22 @@
 
 This extends the original Graphify-inspired prototype with pretrained retrieval, a relevance reranker, longer passages, and source-backed event candidates. It does not run Graphify itself, use an LLM extractor, or generate verified answers.
 
+```mermaid
+flowchart TD
+  D["Source documents"] --> P["Passages with source offsets"]
+  P --> K["Keyword index"]
+  P --> V["Embedding index"]
+  P --> G["Entity and event candidates"]
+  K --> C["Retrieved candidates"]
+  V --> C
+  G -. "Optional expansion" .-> C
+  C --> R["Optional relevance reranking"]
+  R --> E["Cited passages and candidate links"]
+  E --> A["Review support for the connection"]
+```
+
+The graph supplies candidate connections with source references. Relevance scores help order passages; support for a proposed story still needs a separate review.
+
 ## Reproduce
 
 Run from the repository root with Python 3.11. Initial setup requires internet access for public model weights and benchmark files. Model revisions are pinned in [neural_run.json](../benchmarks/neural_run.json); each result records the installed package versions.
@@ -43,7 +59,7 @@ The conservative graph removes generic roles, scientific headings, time-zone abb
 
 Event records contain a source sentence, character offsets, co-mentioned entity candidates, a lexical action category, negation/uncertainty flags, publication date, and literal date mentions. Participants do not have inferred subject/object roles. Negation and uncertainty use local word patterns; they can miss scope, paraphrases and complex syntax. Sentence splitting and date parsing are also simple rules. No causal or contradiction relationship is inferred.
 
-Story bundles group these event mentions by candidate entity and order them by **publication date**. Publication order is not necessarily event order. Event links explicitly do not assert identity between events. An analyst must inspect the cited evidence before presenting a story as established fact.
+Story bundles group these event mentions by candidate entity and order them by **publication date**. Publication order is not necessarily event order. Records without publication dates have no established chronological position; adapters should normalize supplied dates to ISO 8601. Event links explicitly do not assert identity between events. An analyst must inspect the cited evidence before presenting a story as established fact.
 
 ## Use your own corpus
 
