@@ -62,7 +62,7 @@ Each subfolder becomes a separate corpus namespace. Connection candidates never 
 {"id":"report-001","corpus":"my-project","title":"Report title","text":"Full source text goes here.","source_url":"https://example.org/report","source_type":"user_input","published":"2025-01-03"}
 ```
 
-Use one object per line and unique IDs. Required fields are `id`, `corpus`, `title`, and `text`; the remaining fields are optional. Use ISO publication dates. Preserve a source URL where possible. Convert PDF, Word, slides or audio using an appropriate parser first. Offsets refer to the extracted text, not PDF page coordinates or original HTML bytes.
+The evaluation uses English text; other languages and extraction formats have not been validated. Use one object per line and unique IDs. Required fields are `id`, `corpus`, `title`, and `text`; the remaining fields are optional. Use ISO publication dates. Preserve a source URL where possible. Convert PDF, Word, slides or audio using an appropriate parser first. Offsets refer to the extracted text, not PDF page coordinates or original HTML bytes.
 
 Save model-backed results as JSON and standalone HTML:
 
