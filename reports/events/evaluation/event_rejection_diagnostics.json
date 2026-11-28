@@ -1,0 +1,2757 @@
+[
+  {
+    "id": "artemis-1",
+    "claim": "Orion splashed down in the Pacific Ocean during Artemis I.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 3,
+      "actor_not_matched": 28,
+      "different_action": 25,
+      "planned_or_conditional_not_actual": 1,
+      "subject_or_lexical_focus_not_established": 7
+    },
+    "examples": [
+      {
+        "document_id": "news-artemis-return",
+        "sentence": "NASA’s Orion spacecraft for the Artemis I mission splashed down in the Pacific Ocean at 9:40 a.m. PST on Sunday, Dec. 11, after a 25.5 day mission to the Moon.",
+        "actor": {
+          "text": "NASA’s Orion spacecraft",
+          "start": 0,
+          "end": 23,
+          "head": "spacecraft",
+          "head_is_proper": false,
+          "names": [
+            "nasa"
+          ],
+          "persons": [],
+          "modifiers": [
+            "orion"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "land",
+        "reasons": [
+          "actor_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-artemis-return",
+        "sentence": "NASA Splashdown is the final milestone of the Artemis I mission that began with a successful liftoff of NASA’s Space Launch System (SLS) rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.",
+        "actor": {
+          "text": "NASA Splashdown",
+          "start": 160,
+          "end": 175,
+          "head": "splashdown",
+          "head_is_proper": true,
+          "names": [
+            "nasa splashdown"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "final milestone",
+          "start": 183,
+          "end": 198,
+          "head": "milestone",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "final"
+          ],
+          "unresolved": false
+        },
+        "action": "be",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "news-artemis-return",
+        "sentence": "NASA Splashdown is the final milestone of the Artemis I mission that began with a successful liftoff of NASA’s Space Launch System (SLS) rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.",
+        "actor": {
+          "text": "that",
+          "start": 224,
+          "end": 228,
+          "head": "that",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": null,
+        "action": "begin",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "artemis-2",
+    "claim": "SLS lifted off from Launch Pad 39B for Artemis I.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "actor_not_matched": 47,
+      "different_action": 47,
+      "planned_or_conditional_not_actual": 4,
+      "no_aligned_decisive_sentence": 3,
+      "subject_or_lexical_focus_not_established": 6
+    },
+    "examples": [
+      {
+        "document_id": "news-artemis-launch",
+        "sentence": "Following a successful launch of NASA’s Space Launch System (SLS), the most powerful rocket in the world, the agency’s Orion spacecraft is on its way to the Moon as part of the Artemis program.",
+        "actor": null,
+        "target": null,
+        "action": "follow",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "news-artemis-launch",
+        "sentence": "Following a successful launch of NASA’s Space Launch System (SLS), the most powerful rocket in the world, the agency’s Orion spacecraft is on its way to the Moon as part of the Artemis program.",
+        "actor": {
+          "text": "agency’s Orion spacecraft",
+          "start": 110,
+          "end": 135,
+          "head": "spacecraft",
+          "head_is_proper": false,
+          "names": [
+            "orion"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "be",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "news-artemis-launch",
+        "sentence": "Carrying an uncrewed Orion, SLS lifted off for its flight test debut at 1:47 a.m. EST Wednesday from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.\n\n",
+        "actor": null,
+        "target": {
+          "text": "uncrewed Orion",
+          "start": 206,
+          "end": 220,
+          "head": "orion",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "uncrewed"
+          ],
+          "unresolved": false
+        },
+        "action": "carry",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "artemis-3",
+    "claim": "Artemis I used an uncrewed Orion spacecraft.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 10
+    },
+    "examples": []
+  },
+  {
+    "id": "artemis-4",
+    "claim": "Orion did not splash down in the Pacific Ocean during Artemis I.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 3,
+      "actor_not_matched": 28,
+      "different_action": 25,
+      "planned_or_conditional_not_actual": 1,
+      "subject_or_lexical_focus_not_established": 7
+    },
+    "examples": [
+      {
+        "document_id": "news-artemis-return",
+        "sentence": "NASA’s Orion spacecraft for the Artemis I mission splashed down in the Pacific Ocean at 9:40 a.m. PST on Sunday, Dec. 11, after a 25.5 day mission to the Moon.",
+        "actor": {
+          "text": "NASA’s Orion spacecraft",
+          "start": 0,
+          "end": 23,
+          "head": "spacecraft",
+          "head_is_proper": false,
+          "names": [
+            "nasa"
+          ],
+          "persons": [],
+          "modifiers": [
+            "orion"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "land",
+        "reasons": [
+          "actor_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-artemis-return",
+        "sentence": "NASA Splashdown is the final milestone of the Artemis I mission that began with a successful liftoff of NASA’s Space Launch System (SLS) rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.",
+        "actor": {
+          "text": "NASA Splashdown",
+          "start": 160,
+          "end": 175,
+          "head": "splashdown",
+          "head_is_proper": true,
+          "names": [
+            "nasa splashdown"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "final milestone",
+          "start": 183,
+          "end": 198,
+          "head": "milestone",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "final"
+          ],
+          "unresolved": false
+        },
+        "action": "be",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "news-artemis-return",
+        "sentence": "NASA Splashdown is the final milestone of the Artemis I mission that began with a successful liftoff of NASA’s Space Launch System (SLS) rocket Nov. 16, from Launch Pad 39B at NASA’s Kennedy Space Center in Florida.",
+        "actor": {
+          "text": "that",
+          "start": 224,
+          "end": 228,
+          "head": "that",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": null,
+        "action": "begin",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "artemis-5",
+    "claim": "Artemis I cost NASA exactly 999 million dollars.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 1,
+      "actor_not_matched": 5,
+      "different_action": 5,
+      "target_not_matched": 5,
+      "subject_or_lexical_focus_not_established": 9
+    },
+    "examples": [
+      {
+        "document_id": "news-artemis-return",
+        "sentence": "NASA’s Orion spacecraft splashed down in the Pacific Ocean, west of Baja California, at 9:40 a.m.",
+        "actor": {
+          "text": "NASA’s Orion spacecraft",
+          "start": 0,
+          "end": 23,
+          "head": "spacecraft",
+          "head_is_proper": false,
+          "names": [
+            "nasa"
+          ],
+          "persons": [],
+          "modifiers": [
+            "orion"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "land",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-artemis-return",
+        "sentence": "PST Sunday after a record-breaking mission, traveling more than 1.4 million miles on a path around the Moon and returning safely to Earth, completing the Artemis I flight test.",
+        "actor": null,
+        "target": null,
+        "action": "break",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-artemis-return",
+        "sentence": "PST Sunday after a record-breaking mission, traveling more than 1.4 million miles on a path around the Moon and returning safely to Earth, completing the Artemis I flight test.",
+        "actor": null,
+        "target": {
+          "text": "more than 1.4 million miles",
+          "start": 152,
+          "end": 179,
+          "head": "mile",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "1.4",
+            "more"
+          ],
+          "unresolved": false
+        },
+        "action": "travel",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "artemis-6",
+    "claim": "Orion's Artemis I computer used exactly 37 processors.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 10
+    },
+    "examples": []
+  },
+  {
+    "id": "starliner-1",
+    "claim": "Butch Wilmore and Suni Williams launched aboard Starliner.",
+    "predicted": "supported",
+    "reason_occurrences": {
+      "actor_not_matched": 32,
+      "different_action": 33,
+      "no_aligned_decisive_sentence": 2,
+      "planned_or_conditional_not_actual": 1,
+      "subject_or_lexical_focus_not_established": 7
+    },
+    "examples": [
+      {
+        "document_id": "news-starliner-return",
+        "sentence": "NASA astronauts Butch Wilmore and Suni Williams launched on June 5 aboard Starliner for the agency’s Boeing Crewed Flight Test from Cape Canaveral Space Force Station in Florida.",
+        "actor": {
+          "text": "NASA",
+          "start": 0,
+          "end": 4,
+          "head": "nasa",
+          "head_is_proper": true,
+          "names": [
+            "nasa"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "astronaut",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "news-starliner-return",
+        "sentence": "On June 6, as Starliner approached the space station, NASA and Boeing identified helium leaks and experienced issues with the spacecraft’s reaction control thrusters.",
+        "actor": {
+          "text": "Starliner",
+          "start": 193,
+          "end": 202,
+          "head": "starliner",
+          "head_is_proper": true,
+          "names": [
+            "starliner"
+          ],
+          "persons": [
+            "starliner"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "space station",
+          "start": 218,
+          "end": 231,
+          "head": "station",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "space"
+          ],
+          "unresolved": false
+        },
+        "action": "approach",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "news-starliner-return",
+        "sentence": "On June 6, as Starliner approached the space station, NASA and Boeing identified helium leaks and experienced issues with the spacecraft’s reaction control thrusters.",
+        "actor": {
+          "text": "NASA and Boeing",
+          "start": 233,
+          "end": 248,
+          "head": "nasa",
+          "head_is_proper": true,
+          "names": [
+            "nasa",
+            "boeing"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "helium leaks",
+          "start": 260,
+          "end": 272,
+          "head": "leak",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "helium"
+          ],
+          "unresolved": false
+        },
+        "action": "identify",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "starliner-2",
+    "claim": "NASA returned Starliner to Earth without its crew.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 10
+    },
+    "examples": []
+  },
+  {
+    "id": "starliner-3",
+    "claim": "NASA and Boeing identified helium leaks as Starliner approached the space station.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 10
+    },
+    "examples": []
+  },
+  {
+    "id": "starliner-4",
+    "claim": "NASA and Boeing did not identify helium leaks during Starliner's approach to the space station.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 9,
+      "no_aligned_decisive_sentence": 1,
+      "different_action": 8,
+      "target_not_matched": 8,
+      "actor_not_matched": 6
+    },
+    "examples": [
+      {
+        "document_id": "news-starliner-launch",
+        "sentence": "“With Starliner’s launch, separation from the rocket, and arrival on orbit, Boeing’s Crew Flight Test is right on track,” said Mark Nappi, vice president and program manager of Boeing’s Commercial Crew Program.",
+        "actor": {
+          "text": "Boeing’s Crew Flight Test",
+          "start": 76,
+          "end": 101,
+          "head": "test",
+          "head_is_proper": true,
+          "names": [
+            "boeing",
+            "crew flight test"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "be",
+        "reasons": [
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-starliner-launch",
+        "sentence": "“With Starliner’s launch, separation from the rocket, and arrival on orbit, Boeing’s Crew Flight Test is right on track,” said Mark Nappi, vice president and program manager of Boeing’s Commercial Crew Program.",
+        "actor": {
+          "text": "Mark Nappi, vice president and program manager",
+          "start": 127,
+          "end": 173,
+          "head": "nappi",
+          "head_is_proper": true,
+          "names": [
+            "mark nappi"
+          ],
+          "persons": [
+            "mark nappi"
+          ],
+          "modifiers": [
+            "program",
+            "vice"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "say",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-starliner-launch",
+        "sentence": "“Everyone is focused on giving Suni and Butch a safe, comfortable, ride and performing a successful test mission from start to finish.”\n\n",
+        "actor": null,
+        "target": {
+          "text": "Everyone",
+          "start": 212,
+          "end": 220,
+          "head": "everyone",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "action": "focus",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "starliner-5",
+    "claim": "Butch Wilmore sold a Boeing patent for 17 million dollars.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 3,
+      "actor_not_matched": 32,
+      "different_action": 34,
+      "target_not_matched": 34,
+      "planned_or_conditional_not_actual": 1,
+      "subject_or_lexical_focus_not_established": 7
+    },
+    "examples": [
+      {
+        "document_id": "news-starliner-decision",
+        "sentence": "NASA will return Boeing’s Starliner to Earth without astronauts Butch Wilmore and Suni Williams aboard the spacecraft, the agency announced Saturday.",
+        "actor": {
+          "text": "NASA",
+          "start": 0,
+          "end": 4,
+          "head": "nasa",
+          "head_is_proper": true,
+          "names": [
+            "nasa"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "Boeing’s Starliner",
+          "start": 17,
+          "end": 35,
+          "head": "starliner",
+          "head_is_proper": true,
+          "names": [
+            "boeing",
+            "starliner"
+          ],
+          "persons": [
+            "starliner"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "action": "return",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-starliner-decision",
+        "sentence": "NASA will return Boeing’s Starliner to Earth without astronauts Butch Wilmore and Suni Williams aboard the spacecraft, the agency announced Saturday.",
+        "actor": {
+          "text": "agency",
+          "start": 123,
+          "end": 129,
+          "head": "agency",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "announce",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-starliner-decision",
+        "sentence": "The uncrewed return allows NASA and Boeing to continue gathering testing data on Starliner during its upcoming flight home, while also not accepting more risk than necessary for its crew.\n\n",
+        "actor": {
+          "text": "uncrewed return",
+          "start": 154,
+          "end": 169,
+          "head": "return",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "uncrewed"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "allow",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "starliner-6",
+    "claim": "Starliner used exactly 37 processors during the flight test.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 1,
+      "actor_not_matched": 8,
+      "different_action": 8,
+      "target_not_matched": 8,
+      "subject_or_lexical_focus_not_established": 9
+    },
+    "examples": [
+      {
+        "document_id": "news-starliner-launch",
+        "sentence": "“With Starliner’s launch, separation from the rocket, and arrival on orbit, Boeing’s Crew Flight Test is right on track,” said Mark Nappi, vice president and program manager of Boeing’s Commercial Crew Program.",
+        "actor": {
+          "text": "Boeing’s Crew Flight Test",
+          "start": 76,
+          "end": 101,
+          "head": "test",
+          "head_is_proper": true,
+          "names": [
+            "boeing",
+            "crew flight test"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "be",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-starliner-launch",
+        "sentence": "“With Starliner’s launch, separation from the rocket, and arrival on orbit, Boeing’s Crew Flight Test is right on track,” said Mark Nappi, vice president and program manager of Boeing’s Commercial Crew Program.",
+        "actor": {
+          "text": "Mark Nappi, vice president and program manager",
+          "start": 127,
+          "end": 173,
+          "head": "nappi",
+          "head_is_proper": true,
+          "names": [
+            "mark nappi"
+          ],
+          "persons": [
+            "mark nappi"
+          ],
+          "modifiers": [
+            "program",
+            "vice"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "say",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "news-starliner-launch",
+        "sentence": "“Everyone is focused on giving Suni and Butch a safe, comfortable, ride and performing a successful test mission from start to finish.”\n\n",
+        "actor": null,
+        "target": {
+          "text": "Everyone",
+          "start": 212,
+          "end": 220,
+          "head": "everyone",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "action": "focus",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "retrieval-1",
+    "claim": "DPR uses two BERT encoders.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 4,
+      "no_aligned_decisive_sentence": 6,
+      "actor_not_matched": 72,
+      "different_action": 64,
+      "target_not_matched": 72,
+      "planned_or_conditional_not_actual": 7
+    },
+    "examples": [
+      {
+        "document_id": "paper-dpr",
+        "sentence": "As our ablation study\nﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose\nthe simpler inner product function and improve the\ndense passage retriever by learning better encoders.\n",
+        "actor": {
+          "text": "our ablation study",
+          "start": 16,
+          "end": 34,
+          "head": "study",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "ablation"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "find",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-dpr",
+        "sentence": "As our ablation study\nﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose\nthe simpler inner product function and improve the\ndense passage retriever by learning better encoders.\n",
+        "actor": {
+          "text": "other similarity functions",
+          "start": 40,
+          "end": 66,
+          "head": "function",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "other",
+            "similarity"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "perform",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-dpr",
+        "sentence": "As our ablation study\nﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose\nthe simpler inner product function and improve the\ndense passage retriever by learning better encoders.\n",
+        "actor": {
+          "text": "we",
+          "start": 113,
+          "end": 115,
+          "head": "we",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": {
+          "text": "simpler inner product function",
+          "start": 132,
+          "end": 162,
+          "head": "function",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "inner",
+            "product",
+            "simple"
+          ],
+          "unresolved": false
+        },
+        "action": "choose",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "retrieval-2",
+    "claim": "Fusion-in-Decoder processes retrieved passages independently in its encoder.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 4,
+      "actor_not_matched": 48,
+      "different_action": 43,
+      "target_not_matched": 44,
+      "subject_or_lexical_focus_not_established": 6
+    },
+    "examples": [
+      {
+        "document_id": "paper-fid",
+        "sentence": "and generates the answer.\n",
+        "actor": null,
+        "target": {
+          "text": "answer",
+          "start": 18,
+          "end": 24,
+          "head": "answer",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "action": "generate",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-fid",
+        "sentence": "More precisely, each retrieved passage and its title\nare concatenated with the question, and processed\nindependently from other passages by the encoder.\n",
+        "actor": {
+          "text": "each",
+          "start": 42,
+          "end": 46,
+          "head": "each",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": null,
+        "action": "retrieve",
+        "reasons": [
+          "actor_not_matched",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-fid",
+        "sentence": "More precisely, each retrieved passage and its title\nare concatenated with the question, and processed\nindependently from other passages by the encoder.\n",
+        "actor": null,
+        "target": {
+          "text": "passage and its title",
+          "start": 57,
+          "end": 78,
+          "head": "passage",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "action": "concatenate",
+        "reasons": [
+          "actor_not_matched",
+          "different_action"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "retrieval-3",
+    "claim": "ColBERTv2 uses residual compression.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 2,
+      "actor_not_matched": 22,
+      "different_action": 21,
+      "target_not_matched": 24,
+      "subject_or_lexical_focus_not_established": 8
+    },
+    "examples": [
+      {
+        "document_id": "paper-colbert2",
+        "sentence": "Product quantization (Gray,\n1984; Jegou et al., 2010) compresses a single vector\nby splitting it into small sub-vectors and encoding\neach of them using an ID within a codebook.",
+        "actor": {
+          "text": "Product quantization (Gray",
+          "start": 24,
+          "end": 50,
+          "head": "quantization",
+          "head_is_proper": false,
+          "names": [
+            "gray"
+          ],
+          "persons": [],
+          "modifiers": [
+            "product"
+          ],
+          "unresolved": false
+        },
+        "target": {
+          "text": "single vector",
+          "start": 91,
+          "end": 104,
+          "head": "vector",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "single"
+          ],
+          "unresolved": false
+        },
+        "action": "compress",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-colbert2",
+        "sentence": "Product quantization (Gray,\n1984; Jegou et al., 2010) compresses a single vector\nby splitting it into small sub-vectors and encoding\neach of them using an ID within a codebook.",
+        "actor": {
+          "text": "Jegou et al",
+          "start": 58,
+          "end": 69,
+          "head": "al",
+          "head_is_proper": true,
+          "names": [
+            "jegou"
+          ],
+          "persons": [
+            "jegou"
+          ],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "single vector",
+          "start": 91,
+          "end": 104,
+          "head": "vector",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "single"
+          ],
+          "unresolved": false
+        },
+        "action": "compress",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-colbert2",
+        "sentence": "Product quantization (Gray,\n1984; Jegou et al., 2010) compresses a single vector\nby splitting it into small sub-vectors and encoding\neach of them using an ID within a codebook.",
+        "actor": {
+          "text": "., 2010",
+          "start": 69,
+          "end": 76,
+          "head": ".",
+          "head_is_proper": true,
+          "names": [
+            "."
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "single vector",
+          "start": 91,
+          "end": 104,
+          "head": "vector",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "single"
+          ],
+          "unresolved": false
+        },
+        "action": "compress",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "retrieval-4",
+    "claim": "DPR does not use BERT encoders.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 4,
+      "no_aligned_decisive_sentence": 6,
+      "actor_not_matched": 66,
+      "different_action": 55,
+      "target_not_matched": 66,
+      "planned_or_conditional_not_actual": 4
+    },
+    "examples": [
+      {
+        "document_id": "paper-dpr",
+        "sentence": "As our ablation study\nﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose\nthe simpler inner product function and improve the\ndense passage retriever by learning better encoders.\n",
+        "actor": {
+          "text": "our ablation study",
+          "start": 16,
+          "end": 34,
+          "head": "study",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "ablation"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "find",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-dpr",
+        "sentence": "As our ablation study\nﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose\nthe simpler inner product function and improve the\ndense passage retriever by learning better encoders.\n",
+        "actor": {
+          "text": "other similarity functions",
+          "start": 40,
+          "end": 66,
+          "head": "function",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "other",
+            "similarity"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "perform",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-dpr",
+        "sentence": "As our ablation study\nﬁnds other similarity functions perform comparably (Section 5.2; Appendix B), we thus choose\nthe simpler inner product function and improve the\ndense passage retriever by learning better encoders.\n",
+        "actor": {
+          "text": "we",
+          "start": 113,
+          "end": 115,
+          "head": "we",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": {
+          "text": "simpler inner product function",
+          "start": 132,
+          "end": 162,
+          "head": "function",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "inner",
+            "product",
+            "simple"
+          ],
+          "unresolved": false
+        },
+        "action": "choose",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "retrieval-5",
+    "claim": "DPR costs exactly 999 dollars per query.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 9,
+      "no_claim_event": 1
+    },
+    "examples": []
+  },
+  {
+    "id": "retrieval-6",
+    "claim": "Fusion-in-Decoder was deployed on a lunar rover in 2024.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 9
+    },
+    "examples": []
+  },
+  {
+    "id": "sentence-embeddings-1",
+    "claim": "Sentence-BERT uses siamese networks.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 5,
+      "actor_not_matched": 53,
+      "target_not_matched": 53,
+      "different_action": 44,
+      "planned_or_conditional_not_actual": 5,
+      "subject_or_lexical_focus_not_established": 5
+    },
+    "examples": [
+      {
+        "document_id": "paper-sbert",
+        "sentence": "use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity.",
+        "actor": null,
+        "target": null,
+        "action": "use",
+        "reasons": [
+          "actor_not_matched",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-sbert",
+        "sentence": "use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity.",
+        "actor": null,
+        "target": {
+          "text": "network structures",
+          "start": 24,
+          "end": 42,
+          "head": "structure",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "network"
+          ],
+          "unresolved": false
+        },
+        "action": "triplet",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-sbert",
+        "sentence": "use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity.",
+        "actor": null,
+        "target": {
+          "text": "meaningful sentence embeddings",
+          "start": 66,
+          "end": 96,
+          "head": "embedding",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "meaningful",
+            "sentence"
+          ],
+          "unresolved": false
+        },
+        "action": "derive",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sentence-embeddings-2",
+    "claim": "Unsupervised SimCSE uses dropout as noise.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 2,
+      "actor_not_matched": 24,
+      "different_action": 23,
+      "target_not_matched": 24,
+      "planned_or_conditional_not_actual": 3,
+      "subject_or_lexical_focus_not_established": 8
+    },
+    "examples": [
+      {
+        "document_id": "paper-simcse",
+        "sentence": "6897\np 0.0 0.01 0.05 0.1\nSTS-B 71.1 72.6 81.1 82.5\np 0.15 0.2 0.5 Fixed 0.1\nSTS-B 81.4 80.5 71.0 43.6\nTable 3: Effects of different dropout probabilities p\non the STS-B development set (Spearman’s correlation,\nBERTbase).",
+        "actor": null,
+        "target": null,
+        "action": "fix",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-simcse",
+        "sentence": "6897\np 0.0 0.01 0.05 0.1\nSTS-B 71.1 72.6 81.1 82.5\np 0.15 0.2 0.5 Fixed 0.1\nSTS-B 81.4 80.5 71.0 43.6\nTable 3: Effects of different dropout probabilities p\non the STS-B development set (Spearman’s correlation,\nBERTbase).",
+        "actor": {
+          "text": "6897\np 0.0 0.01 0.05 0.1\nSTS-B 71.1 72.6 81.1 82.5\np 0.15 0.2 0.5 Fixed 0.1\nSTS-B 81.4 80.5 71.0 43.6\nTable 3: Effects",
+          "start": 0,
+          "end": 118,
+          "head": "p",
+          "head_is_proper": true,
+          "names": [
+            "sts",
+            "sts"
+          ],
+          "persons": [],
+          "modifiers": [
+            "81.1"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "p",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-simcse",
+        "sentence": "Fixed 0.1: default 0.1 dropout rate but apply the same dropout mask on bothxi andx+i .\n",
+        "actor": null,
+        "target": {
+          "text": "dropout rate",
+          "start": 244,
+          "end": 256,
+          "head": "rate",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "dropout"
+          ],
+          "unresolved": false
+        },
+        "action": "fix",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sentence-embeddings-3",
+    "claim": "Sentence-BERT is trained using natural language inference data.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 6,
+      "different_action": 72,
+      "target_not_matched": 72,
+      "planned_or_conditional_not_actual": 2,
+      "unmatched_condition": 3,
+      "subject_or_lexical_focus_not_established": 4
+    },
+    "examples": [
+      {
+        "document_id": "paper-simcse",
+        "sentence": "minimal “data augmentation” of hidden representations, while removing it\nleads to a representation collapse.\n",
+        "actor": null,
+        "target": {
+          "text": "it",
+          "start": 70,
+          "end": 72,
+          "head": "it",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "action": "remove",
+        "reasons": [
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-simcse",
+        "sentence": "minimal “data augmentation” of hidden representations, while removing it\nleads to a representation collapse.\n",
+        "actor": {
+          "text": "minimal “data augmentation",
+          "start": 0,
+          "end": 26,
+          "head": "augmentation",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "datum",
+            "minimal"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "lead",
+        "reasons": [
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-simcse",
+        "sentence": "Our supervised SimCSE builds upon the recent\nsuccess of using natural language inference (NLI)\ndatasets for sentence embeddings (Conneau et al.,\n2017; Reimers and Gurevych, 2019) and incorporates annotated sentence pairs in contrastive learning (Figure 1(b)).",
+        "actor": {
+          "text": "Our supervised SimCSE",
+          "start": 109,
+          "end": 130,
+          "head": "simcse",
+          "head_is_proper": true,
+          "names": [
+            "simcse"
+          ],
+          "persons": [],
+          "modifiers": [
+            "supervised"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "build",
+        "reasons": [
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sentence-embeddings-4",
+    "claim": "Sentence-BERT does not use siamese networks.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 5,
+      "actor_not_matched": 50,
+      "target_not_matched": 50,
+      "different_action": 43,
+      "planned_or_conditional_not_actual": 3,
+      "subject_or_lexical_focus_not_established": 5
+    },
+    "examples": [
+      {
+        "document_id": "paper-sbert",
+        "sentence": "use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity.",
+        "actor": null,
+        "target": null,
+        "action": "use",
+        "reasons": [
+          "actor_not_matched",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-sbert",
+        "sentence": "use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity.",
+        "actor": null,
+        "target": {
+          "text": "network structures",
+          "start": 24,
+          "end": 42,
+          "head": "structure",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "network"
+          ],
+          "unresolved": false
+        },
+        "action": "triplet",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-sbert",
+        "sentence": "use siamese and triplet network structures to derive semantically meaningful sentence embeddings that can be compared using cosine-similarity.",
+        "actor": null,
+        "target": {
+          "text": "meaningful sentence embeddings",
+          "start": 66,
+          "end": 96,
+          "head": "embedding",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "meaningful",
+            "sentence"
+          ],
+          "unresolved": false
+        },
+        "action": "derive",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sentence-embeddings-5",
+    "claim": "SimCSE costs exactly 999 dollars per query.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 8,
+      "no_aligned_decisive_sentence": 2,
+      "actor_not_matched": 22,
+      "different_action": 24,
+      "target_not_matched": 24,
+      "planned_or_conditional_not_actual": 2
+    },
+    "examples": [
+      {
+        "document_id": "paper-simcse",
+        "sentence": "whereas keeping a good\nalignment; (4) incorporating supervised data in\nSimCSE further amends alignment.",
+        "actor": null,
+        "target": {
+          "text": "good\nalignment",
+          "start": 18,
+          "end": 32,
+          "head": "alignment",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "good"
+          ],
+          "unresolved": false
+        },
+        "action": "keep",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-simcse",
+        "sentence": "whereas keeping a good\nalignment; (4) incorporating supervised data in\nSimCSE further amends alignment.",
+        "actor": null,
+        "target": {
+          "text": "supervised data",
+          "start": 52,
+          "end": 67,
+          "head": "datum",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "supervised"
+          ],
+          "unresolved": false
+        },
+        "action": "incorporate",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-simcse",
+        "sentence": "In Appendix F,\nwe further show that SimCSE can effectively ﬂatten singular value distribution of pre-trained embeddings.",
+        "actor": {
+          "text": "we",
+          "start": 119,
+          "end": 121,
+          "head": "we",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": null,
+        "action": "show",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sentence-embeddings-6",
+    "claim": "BERT's authors sold a patent to a foreign government.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 6,
+      "no_aligned_decisive_sentence": 4,
+      "actor_not_matched": 39,
+      "different_action": 39,
+      "target_not_matched": 39,
+      "planned_or_conditional_not_actual": 6
+    },
+    "examples": [
+      {
+        "document_id": "paper-bert",
+        "sentence": "AG) dataset contains 113k sentence-pair completion examples that evaluate grounded commonsense inference (Zellers et al., 2018).",
+        "actor": {
+          "text": "dataset",
+          "start": 4,
+          "end": 11,
+          "head": "dataset",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "113k sentence-pair completion examples",
+          "start": 21,
+          "end": 59,
+          "head": "example",
+          "head_is_proper": false,
+          "names": [
+            "113k"
+          ],
+          "persons": [],
+          "modifiers": [
+            "completion",
+            "pair",
+            "sentence"
+          ],
+          "unresolved": false
+        },
+        "action": "contain",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-bert",
+        "sentence": "AG) dataset contains 113k sentence-pair completion examples that evaluate grounded commonsense inference (Zellers et al., 2018).",
+        "actor": {
+          "text": "that",
+          "start": 60,
+          "end": 64,
+          "head": "that",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": {
+          "text": "commonsense inference (Zellers et al.",
+          "start": 83,
+          "end": 120,
+          "head": "inference",
+          "head_is_proper": false,
+          "names": [
+            "zellers",
+            "al."
+          ],
+          "persons": [
+            "al."
+          ],
+          "modifiers": [
+            "commonsense"
+          ],
+          "unresolved": false
+        },
+        "action": "evaluate",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-bert",
+        "sentence": "AG) dataset contains 113k sentence-pair completion examples that evaluate grounded commonsense inference (Zellers et al., 2018).",
+        "actor": null,
+        "target": null,
+        "action": "ground",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "python-1",
+    "claim": "Python 3.13 offers an experimental free-threaded build.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 1,
+      "actor_not_matched": 12,
+      "claim_has_no_resolved_participant": 12,
+      "different_action": 12,
+      "target_not_matched": 12,
+      "planned_or_conditional_not_actual": 2,
+      "subject_or_lexical_focus_not_established": 9
+    },
+    "examples": [
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Python experimental support for free threading ¶\n\nStarting with the 3.13 release, CPython has experimental support for a build of Python called free threading where the global interpreter lock (GIL) is disabled.",
+        "actor": null,
+        "target": null,
+        "action": "start",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Python experimental support for free threading ¶\n\nStarting with the 3.13 release, CPython has experimental support for a build of Python called free threading where the global interpreter lock (GIL) is disabled.",
+        "actor": {
+          "text": "CPython",
+          "start": 82,
+          "end": 89,
+          "head": "cpython",
+          "head_is_proper": true,
+          "names": [
+            "cpython"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "experimental support",
+          "start": 94,
+          "end": 114,
+          "head": "support",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "experimental"
+          ],
+          "unresolved": false
+        },
+        "action": "have",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Python experimental support for free threading ¶\n\nStarting with the 3.13 release, CPython has experimental support for a build of Python called free threading where the global interpreter lock (GIL) is disabled.",
+        "actor": null,
+        "target": {
+          "text": "free threading",
+          "start": 144,
+          "end": 158,
+          "head": "threading",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "free"
+          ],
+          "unresolved": false
+        },
+        "action": "call",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "python-2",
+    "claim": "Free-threaded CPython builds can run with the GIL enabled.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "actor_not_matched": 72,
+      "claim_has_no_resolved_participant": 72,
+      "different_action": 72,
+      "no_aligned_decisive_sentence": 5,
+      "different_scope": 9,
+      "unmatched_condition": 11,
+      "subject_or_lexical_focus_not_established": 4
+    },
+    "examples": [
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Free-threaded builds of CPython support optionally running with the GIL enabled at runtime using the environment variable PYTHON_GIL or the command-line option -X gil .\n\n",
+        "actor": null,
+        "target": null,
+        "action": "thread",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Free-threaded builds of CPython support optionally running with the GIL enabled at runtime using the environment variable PYTHON_GIL or the command-line option -X gil .\n\n",
+        "actor": null,
+        "target": null,
+        "action": "run",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Free-threaded builds of CPython support optionally running with the GIL enabled at runtime using the environment variable PYTHON_GIL or the command-line option -X gil .\n\n",
+        "actor": null,
+        "target": null,
+        "action": "enable",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "python-3",
+    "claim": "Importing a C extension without free-threading support can re-enable the GIL.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 3,
+      "actor_not_matched": 60,
+      "claim_has_no_resolved_participant": 60,
+      "different_action": 60,
+      "target_not_matched": 60,
+      "unmatched_condition": 11,
+      "subject_or_lexical_focus_not_established": 5
+    },
+    "examples": [
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Python experimental support for free threading ¶\n\nStarting with the 3.13 release, CPython has experimental support for a build of Python called free threading where the global interpreter lock (GIL) is disabled.",
+        "actor": null,
+        "target": null,
+        "action": "start",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Python experimental support for free threading ¶\n\nStarting with the 3.13 release, CPython has experimental support for a build of Python called free threading where the global interpreter lock (GIL) is disabled.",
+        "actor": {
+          "text": "CPython",
+          "start": 82,
+          "end": 89,
+          "head": "cpython",
+          "head_is_proper": true,
+          "names": [
+            "cpython"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "experimental support",
+          "start": 94,
+          "end": 114,
+          "head": "support",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "experimental"
+          ],
+          "unresolved": false
+        },
+        "action": "have",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Python experimental support for free threading ¶\n\nStarting with the 3.13 release, CPython has experimental support for a build of Python called free threading where the global interpreter lock (GIL) is disabled.",
+        "actor": null,
+        "target": {
+          "text": "free threading",
+          "start": 144,
+          "end": 158,
+          "head": "threading",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "free"
+          ],
+          "unresolved": false
+        },
+        "action": "call",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "python-4",
+    "claim": "Python 3.13 has no experimental free-threaded build.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 1,
+      "actor_not_matched": 12,
+      "claim_has_no_resolved_participant": 12,
+      "different_action": 12,
+      "target_not_matched": 12,
+      "planned_or_conditional_not_actual": 2,
+      "subject_or_lexical_focus_not_established": 9
+    },
+    "examples": [
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Python experimental support for free threading ¶\n\nStarting with the 3.13 release, CPython has experimental support for a build of Python called free threading where the global interpreter lock (GIL) is disabled.",
+        "actor": null,
+        "target": null,
+        "action": "start",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Python experimental support for free threading ¶\n\nStarting with the 3.13 release, CPython has experimental support for a build of Python called free threading where the global interpreter lock (GIL) is disabled.",
+        "actor": {
+          "text": "CPython",
+          "start": 82,
+          "end": 89,
+          "head": "cpython",
+          "head_is_proper": true,
+          "names": [
+            "cpython"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "experimental support",
+          "start": 94,
+          "end": 114,
+          "head": "support",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "experimental"
+          ],
+          "unresolved": false
+        },
+        "action": "have",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-python-freethread",
+        "sentence": "Python experimental support for free threading ¶\n\nStarting with the 3.13 release, CPython has experimental support for a build of Python called free threading where the global interpreter lock (GIL) is disabled.",
+        "actor": null,
+        "target": {
+          "text": "free threading",
+          "start": 144,
+          "end": 158,
+          "head": "threading",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "free"
+          ],
+          "unresolved": false
+        },
+        "action": "call",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "python-5",
+    "claim": "Python 3.13 requires exactly 37 GB of RAM for free-threaded execution.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 9,
+      "no_aligned_decisive_sentence": 1,
+      "actor_not_matched": 12,
+      "claim_has_no_resolved_participant": 12,
+      "different_action": 12,
+      "target_not_matched": 12,
+      "planned_or_conditional_not_actual": 1
+    },
+    "examples": [
+      {
+        "document_id": "paper-colbert2",
+        "sentence": "k-means clustering,9 though unlike ColBERT we\ndo not use it for nearest-neighbor search.",
+        "actor": null,
+        "target": {
+          "text": "clustering,9",
+          "start": 8,
+          "end": 20,
+          "head": "clustering,9",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "action": "mean",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-colbert2",
+        "sentence": "k-means clustering,9 though unlike ColBERT we\ndo not use it for nearest-neighbor search.",
+        "actor": {
+          "text": "we",
+          "start": 43,
+          "end": 45,
+          "head": "we",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": {
+          "text": "it",
+          "start": 57,
+          "end": 59,
+          "head": "it",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "action": "use",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "paper-colbert2",
+        "sentence": "Instead,\nwe implement our candidate generation mechanism\n(§3.5) using PyTorch primitives in Python.\n",
+        "actor": {
+          "text": "we",
+          "start": 98,
+          "end": 100,
+          "head": "we",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": {
+          "text": "our candidate generation mechanism\n(§3.5",
+          "start": 111,
+          "end": 151,
+          "head": "mechanism",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "candidate",
+            "generation"
+          ],
+          "unresolved": false
+        },
+        "action": "implement",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "python-6",
+    "claim": "The Python 3.13 free-threaded build costs 999 dollars per license.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "subject_or_lexical_focus_not_established": 10
+    },
+    "examples": []
+  },
+  {
+    "id": "sqlite-1",
+    "claim": "SQLite permits reading and writing concurrently in WAL mode.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 6,
+      "actor_not_matched": 64,
+      "claim_has_no_resolved_participant": 68,
+      "different_action": 68,
+      "planned_or_conditional_not_actual": 12,
+      "different_scope": 3,
+      "subject_or_lexical_focus_not_established": 4
+    },
+    "examples": [
+      {
+        "document_id": "docs-sqlite-isolation",
+        "sentence": "WAL mode permits simultaneous readers and writers.",
+        "actor": {
+          "text": "WAL mode",
+          "start": 0,
+          "end": 8,
+          "head": "mode",
+          "head_is_proper": false,
+          "names": [
+            "wal"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "simultaneous readers and writers",
+          "start": 17,
+          "end": 49,
+          "head": "reader",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "simultaneous"
+          ],
+          "unresolved": false
+        },
+        "action": "allow",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-isolation",
+        "sentence": "It can do this because changes do not overwrite the original database file, but rather go into the separate write-ahead log file.",
+        "actor": {
+          "text": "It",
+          "start": 51,
+          "end": 53,
+          "head": "it",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": {
+          "text": "this",
+          "start": 61,
+          "end": 65,
+          "head": "this",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "action": "do",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "planned_or_conditional_not_actual"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-isolation",
+        "sentence": "It can do this because changes do not overwrite the original database file, but rather go into the separate write-ahead log file.",
+        "actor": {
+          "text": "changes",
+          "start": 74,
+          "end": 81,
+          "head": "change",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "original database file",
+          "start": 103,
+          "end": 125,
+          "head": "file",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "database",
+            "original"
+          ],
+          "unresolved": false
+        },
+        "action": "overwrite",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action",
+          "planned_or_conditional_not_actual"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sqlite-2",
+    "claim": "SQLite allows only one writer at a time in WAL mode.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 4,
+      "actor_not_matched": 44,
+      "target_not_matched": 46,
+      "different_action": 47,
+      "planned_or_conditional_not_actual": 17,
+      "unmatched_condition": 1,
+      "subject_or_lexical_focus_not_established": 6
+    },
+    "examples": [
+      {
+        "document_id": "docs-sqlite-isolation",
+        "sentence": "WAL mode permits simultaneous readers and writers.",
+        "actor": {
+          "text": "WAL mode",
+          "start": 0,
+          "end": 8,
+          "head": "mode",
+          "head_is_proper": false,
+          "names": [
+            "wal"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "simultaneous readers and writers",
+          "start": 17,
+          "end": 49,
+          "head": "reader",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "simultaneous"
+          ],
+          "unresolved": false
+        },
+        "action": "allow",
+        "reasons": [
+          "actor_not_matched",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-isolation",
+        "sentence": "It can do this because changes do not overwrite the original database file, but rather go into the separate write-ahead log file.",
+        "actor": {
+          "text": "It",
+          "start": 51,
+          "end": 53,
+          "head": "it",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": {
+          "text": "this",
+          "start": 61,
+          "end": 65,
+          "head": "this",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "action": "do",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "planned_or_conditional_not_actual",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-isolation",
+        "sentence": "It can do this because changes do not overwrite the original database file, but rather go into the separate write-ahead log file.",
+        "actor": {
+          "text": "changes",
+          "start": 74,
+          "end": 81,
+          "head": "change",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "original database file",
+          "start": 103,
+          "end": 125,
+          "head": "file",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "database",
+            "original"
+          ],
+          "unresolved": false
+        },
+        "action": "overwrite",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "planned_or_conditional_not_actual",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sqlite-3",
+    "claim": "SQLite introduced RETURNING in version 3.35.0.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 6,
+      "actor_not_matched": 66,
+      "claim_has_no_resolved_participant": 68,
+      "different_action": 68,
+      "planned_or_conditional_not_actual": 4,
+      "different_version": 7,
+      "unmatched_condition": 2,
+      "subject_or_lexical_focus_not_established": 4
+    },
+    "examples": [
+      {
+        "document_id": "docs-sqlite-returning",
+        "sentence": "Overview\n\nreturning-clause:\n\nexpr:\n\nfilter-clause:\n\nfunction-arguments:\n\nordering-term:\n\nliteral-value:\n\nover-clause:\n\nframe-spec:\n\nordering-term:\n\nraise-function:\n\nselect-stmt:\n\ncommon-table-expression:\n\ncompound-operator:\n\njoin-clause:\n\njoin-constraint:\n\njoin-operator:\n\nordering-term:\n\nresult-column:\n\ntable-or-subquery:\n\nwindow-defn:\n\nframe-spec:\n\ntype-name:\n\nsigned-number:\n\n",
+        "actor": null,
+        "target": null,
+        "action": "return",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-returning",
+        "sentence": "Overview\n\nreturning-clause:\n\nexpr:\n\nfilter-clause:\n\nfunction-arguments:\n\nordering-term:\n\nliteral-value:\n\nover-clause:\n\nframe-spec:\n\nordering-term:\n\nraise-function:\n\nselect-stmt:\n\ncommon-table-expression:\n\ncompound-operator:\n\njoin-clause:\n\njoin-constraint:\n\njoin-operator:\n\nordering-term:\n\nresult-column:\n\ntable-or-subquery:\n\nwindow-defn:\n\nframe-spec:\n\ntype-name:\n\nsigned-number:\n\n",
+        "actor": null,
+        "target": null,
+        "action": "sign",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-returning",
+        "sentence": "The RETURNING clause is not a statement itself, but a clause that can optionally appear near the end of top-level DELETE , INSERT , and UPDATE statements.",
+        "actor": {
+          "text": "RETURNING clause",
+          "start": 387,
+          "end": 403,
+          "head": "clause",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "returning"
+          ],
+          "unresolved": false
+        },
+        "target": {
+          "text": "statement itself",
+          "start": 413,
+          "end": 429,
+          "head": "statement",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "action": "be",
+        "reasons": [
+          "actor_not_matched",
+          "claim_has_no_resolved_participant",
+          "different_action"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sqlite-4",
+    "claim": "SQLite permits multiple simultaneous writers in WAL mode.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 7,
+      "actor_not_matched": 77,
+      "target_not_matched": 80,
+      "different_action": 78,
+      "planned_or_conditional_not_actual": 8,
+      "unmatched_condition": 6,
+      "subject_or_lexical_focus_not_established": 3
+    },
+    "examples": [
+      {
+        "document_id": "docs-sqlite-isolation",
+        "sentence": "WAL mode permits simultaneous readers and writers.",
+        "actor": {
+          "text": "WAL mode",
+          "start": 0,
+          "end": 8,
+          "head": "mode",
+          "head_is_proper": false,
+          "names": [
+            "wal"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "simultaneous readers and writers",
+          "start": 17,
+          "end": 49,
+          "head": "reader",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "simultaneous"
+          ],
+          "unresolved": false
+        },
+        "action": "allow",
+        "reasons": [
+          "actor_not_matched",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-isolation",
+        "sentence": "It can do this because changes do not overwrite the original database file, but rather go into the separate write-ahead log file.",
+        "actor": {
+          "text": "It",
+          "start": 51,
+          "end": 53,
+          "head": "it",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "target": {
+          "text": "this",
+          "start": 61,
+          "end": 65,
+          "head": "this",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": true
+        },
+        "action": "do",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "planned_or_conditional_not_actual",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-isolation",
+        "sentence": "It can do this because changes do not overwrite the original database file, but rather go into the separate write-ahead log file.",
+        "actor": {
+          "text": "changes",
+          "start": 74,
+          "end": 81,
+          "head": "change",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": {
+          "text": "original database file",
+          "start": 103,
+          "end": 125,
+          "head": "file",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "database",
+            "original"
+          ],
+          "unresolved": false
+        },
+        "action": "overwrite",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "planned_or_conditional_not_actual",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sqlite-5",
+    "claim": "SQLite's authors sold a WAL patent to a foreign government.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 5,
+      "actor_not_matched": 56,
+      "different_action": 56,
+      "target_not_matched": 56,
+      "unmatched_condition": 1,
+      "planned_or_conditional_not_actual": 7,
+      "subject_or_lexical_focus_not_established": 5
+    },
+    "examples": [
+      {
+        "document_id": "docs-sqlite-wal",
+        "sentence": "The database file format is unchanged for WAL mode.",
+        "actor": {
+          "text": "database file format",
+          "start": 4,
+          "end": 24,
+          "head": "format",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "database",
+            "file"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "be",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-wal",
+        "sentence": "However, the WAL file and the wal-index are new concepts and so older versions of SQLite will not know how to recover a crashed SQLite database that was operating in WAL mode when the crash occurred.",
+        "actor": {
+          "text": "WAL file and the wal-index",
+          "start": 65,
+          "end": 91,
+          "head": "file",
+          "head_is_proper": false,
+          "names": [
+            "wal"
+          ],
+          "persons": [],
+          "modifiers": [
+            "wal"
+          ],
+          "unresolved": false
+        },
+        "target": {
+          "text": "new concepts and",
+          "start": 96,
+          "end": 112,
+          "head": "concept",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "new"
+          ],
+          "unresolved": false
+        },
+        "action": "be",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-wal",
+        "sentence": "However, the WAL file and the wal-index are new concepts and so older versions of SQLite will not know how to recover a crashed SQLite database that was operating in WAL mode when the crash occurred.",
+        "actor": {
+          "text": "older versions",
+          "start": 116,
+          "end": 130,
+          "head": "version",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "old"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "know",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sqlite-6",
+    "claim": "SQLite RETURNING costs 999 dollars per query.",
+    "predicted": "insufficient_evidence",
+    "reason_occurrences": {
+      "no_aligned_decisive_sentence": 6,
+      "actor_not_matched": 70,
+      "different_action": 70,
+      "target_not_matched": 70,
+      "planned_or_conditional_not_actual": 14,
+      "subject_or_lexical_focus_not_established": 4,
+      "unmatched_condition": 5
+    },
+    "examples": [
+      {
+        "document_id": "docs-sqlite-returning",
+        "sentence": "While SQLite does guarantee that all database changes will occur before any RETURNING output is emitted, it does not guarantee that the order of individual RETURNING rows will match the order in which those rows were changed in the database.",
+        "actor": {
+          "text": "SQLite",
+          "start": 6,
+          "end": 12,
+          "head": "sqlite",
+          "head_is_proper": true,
+          "names": [
+            "sqlite"
+          ],
+          "persons": [],
+          "modifiers": [],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "guarantee",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-returning",
+        "sentence": "While SQLite does guarantee that all database changes will occur before any RETURNING output is emitted, it does not guarantee that the order of individual RETURNING rows will match the order in which those rows were changed in the database.",
+        "actor": {
+          "text": "database changes",
+          "start": 37,
+          "end": 53,
+          "head": "change",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "database"
+          ],
+          "unresolved": false
+        },
+        "target": null,
+        "action": "occur",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      },
+      {
+        "document_id": "docs-sqlite-returning",
+        "sentence": "While SQLite does guarantee that all database changes will occur before any RETURNING output is emitted, it does not guarantee that the order of individual RETURNING rows will match the order in which those rows were changed in the database.",
+        "actor": null,
+        "target": {
+          "text": "RETURNING output",
+          "start": 76,
+          "end": 92,
+          "head": "output",
+          "head_is_proper": false,
+          "names": [],
+          "persons": [],
+          "modifiers": [
+            "returning"
+          ],
+          "unresolved": false
+        },
+        "action": "emit",
+        "reasons": [
+          "actor_not_matched",
+          "different_action",
+          "target_not_matched"
+        ]
+      }
+    ]
+  }
+]

@@ -7,7 +7,7 @@
   "review_status": "pending",
   "human_judgments": 0,
   "checks": [
-    "all 36 label spans",
+    "all 40 label spans",
     "all citation slices and hashes",
     "all question/method combinations",
     "saved case metrics and summaries",
