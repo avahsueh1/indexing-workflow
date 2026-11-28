@@ -1,0 +1,974 @@
+{
+  "multihop": {
+    "bm25": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.055728011825572805,
+          "query_bootstrap_95_interval": [
+            0.04611973392461197,
+            0.06500369549150035
+          ],
+          "wins": 494,
+          "ties": 1553,
+          "losses": 208
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.054988913525498895,
+          "query_bootstrap_95_interval": [
+            0.03902439024390244,
+            0.07006651884700665
+          ],
+          "wins": 230,
+          "ties": 1919,
+          "losses": 106
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.05898004434589801,
+          "query_bootstrap_95_interval": [
+            0.05033259423503326,
+            0.06733277900960828
+          ],
+          "wins": 415,
+          "ties": 1726,
+          "losses": 114
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.08159645232815965,
+          "query_bootstrap_95_interval": [
+            0.06651884700665188,
+            0.09623059866962307
+          ],
+          "wins": 245,
+          "ties": 1949,
+          "losses": 61
+        }
+      }
+    },
+    "dense": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": -0.00639320029563932,
+          "query_bootstrap_95_interval": [
+            -0.016555801921655577,
+            0.003806356245380635
+          ],
+          "wins": 336,
+          "ties": 1536,
+          "losses": 383
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": -0.006208425720620843,
+          "query_bootstrap_95_interval": [
+            -0.020399113082039913,
+            0.00753880266075388
+          ],
+          "wins": 136,
+          "ties": 1969,
+          "losses": 150
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": -0.0179970436067997,
+          "query_bootstrap_95_interval": [
+            -0.027309682187730965,
+            -0.009089985218034002
+          ],
+          "wins": 266,
+          "ties": 1624,
+          "losses": 365
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0022172949002217295,
+          "query_bootstrap_95_interval": [
+            -0.013303769401330377,
+            0.017738359201773836
+          ],
+          "wins": 157,
+          "ties": 1946,
+          "losses": 152
+        }
+      }
+    },
+    "hybrid": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.002254249815225425,
+          "query_bootstrap_95_interval": [
+            -0.007502771618625276,
+            0.011716555801921644
+          ],
+          "wins": 358,
+          "ties": 1539,
+          "losses": 358
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.004878048780487805,
+          "query_bootstrap_95_interval": [
+            -0.010643015521064302,
+            0.01996674057649661
+          ],
+          "wins": 169,
+          "ties": 1928,
+          "losses": 158
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.012010347376201035,
+          "query_bootstrap_95_interval": [
+            0.0030293791574279375,
+            0.020916481892091648
+          ],
+          "wins": 322,
+          "ties": 1652,
+          "losses": 281
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.019955654101995565,
+          "query_bootstrap_95_interval": [
+            0.004866962305986697,
+            0.03458980044345898
+          ],
+          "wins": 181,
+          "ties": 1938,
+          "losses": 136
+        }
+      }
+    },
+    "legacy_graph": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": -0.02246858832224686,
+          "query_bootstrap_95_interval": [
+            -0.03595805617147081,
+            -0.00956947524020696
+          ],
+          "wins": 458,
+          "ties": 1236,
+          "losses": 561
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": -0.012416851441241685,
+          "query_bootstrap_95_interval": [
+            -0.0270509977827051,
+            0.0022283813747227777
+          ],
+          "wins": 140,
+          "ties": 1947,
+          "losses": 168
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0015890613451589079,
+          "query_bootstrap_95_interval": [
+            -0.010570029563932003,
+            0.01367424242424242
+          ],
+          "wins": 446,
+          "ties": 1345,
+          "losses": 464
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.009312638580931265,
+          "query_bootstrap_95_interval": [
+            -0.009312638580931265,
+            0.02926829268292683
+          ],
+          "wins": 263,
+          "ties": 1750,
+          "losses": 242
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.016555801921655577,
+          "query_bootstrap_95_interval": [
+            0.00753880266075388,
+            0.025609756097560974
+          ],
+          "wins": 330,
+          "ties": 1638,
+          "losses": 287
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.024390243902439025,
+          "query_bootstrap_95_interval": [
+            0.012416851441241685,
+            0.037694013303769404
+          ],
+          "wins": 138,
+          "ties": 2034,
+          "losses": 83
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.026533628972653364,
+          "query_bootstrap_95_interval": [
+            0.01836566888396157,
+            0.03536585365853658
+          ],
+          "wins": 382,
+          "ties": 1620,
+          "losses": 253
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.03680709534368071,
+          "query_bootstrap_95_interval": [
+            0.021286031042128603,
+            0.05321507760532151
+          ],
+          "wins": 206,
+          "ties": 1926,
+          "losses": 123
+        }
+      }
+    },
+    "filtered_graph_rerank": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.017147080561714705,
+          "query_bootstrap_95_interval": [
+            0.007537878787878786,
+            0.026608462675535842
+          ],
+          "wins": 366,
+          "ties": 1583,
+          "losses": 306
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.025720620842572064,
+          "query_bootstrap_95_interval": [
+            0.012860310421286032,
+            0.039467849223946784
+          ],
+          "wins": 154,
+          "ties": 2005,
+          "losses": 96
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.024870657797487067,
+          "query_bootstrap_95_interval": [
+            0.016038433111603842,
+            0.034331116038433106
+          ],
+          "wins": 395,
+          "ties": 1587,
+          "losses": 273
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.042572062084257206,
+          "query_bootstrap_95_interval": [
+            0.027494456762749447,
+            0.0598669623059867
+          ],
+          "wins": 224,
+          "ties": 1903,
+          "losses": 128
+        }
+      }
+    },
+    "event_graph_rerank": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.016740576496674056,
+          "query_bootstrap_95_interval": [
+            0.007242239467849225,
+            0.026201958610495193
+          ],
+          "wins": 363,
+          "ties": 1586,
+          "losses": 306
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.025720620842572064,
+          "query_bootstrap_95_interval": [
+            0.012860310421286032,
+            0.039467849223946784
+          ],
+          "wins": 154,
+          "ties": 2005,
+          "losses": 96
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.025757575757575757,
+          "query_bootstrap_95_interval": [
+            0.016998337028824834,
+            0.0352549889135255
+          ],
+          "wins": 398,
+          "ties": 1589,
+          "losses": 268
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.042572062084257206,
+          "query_bootstrap_95_interval": [
+            0.02748337028824834,
+            0.0598669623059867
+          ],
+          "wins": 223,
+          "ties": 1905,
+          "losses": 127
+        }
+      }
+    }
+  },
+  "scifact": {
+    "bm25": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      }
+    },
+    "dense": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      }
+    },
+    "hybrid": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      }
+    },
+    "legacy_graph": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      }
+    },
+    "filtered_graph_rerank": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      }
+    },
+    "event_graph_rerank": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 300,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "nfcorpus": {
+    "bm25": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      }
+    },
+    "dense": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      }
+    },
+    "hybrid": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      }
+    },
+    "legacy_graph": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.00044228217602830603,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.001326846528084918
+          ],
+          "wins": 1,
+          "ties": 322,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      }
+    },
+    "filtered_graph_rerank": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.00016082988219211127,
+          "query_bootstrap_95_interval": [
+            -0.0008443568815085842,
+            0.001326846528084918
+          ],
+          "wins": 1,
+          "ties": 321,
+          "losses": 1
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      }
+    },
+    "event_graph_rerank": {
+      "5": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      },
+      "10": {
+        "document_recall": {
+          "packed_minus_paragraph": 0.00016082988219211127,
+          "query_bootstrap_95_interval": [
+            -0.0008443568815085842,
+            0.001326846528084918
+          ],
+          "wins": 1,
+          "ties": 321,
+          "losses": 1
+        },
+        "all_gold_documents": {
+          "packed_minus_paragraph": 0.0,
+          "query_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 323,
+          "losses": 0
+        }
+      }
+    }
+  }
+}

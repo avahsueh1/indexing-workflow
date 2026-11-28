@@ -1,0 +1,47 @@
+{
+  "multihop": {
+    "answerable_queries": 2255,
+    "null_queries": 301,
+    "gold_document_count_mean": 2.6199556541019957,
+    "gold_document_count_median": 2.0,
+    "gold_document_count_max": 4,
+    "best_possible_document_recall": {
+      "5": 1.0,
+      "10": 1.0
+    },
+    "all_gold_possible_fraction": {
+      "5": 1.0,
+      "10": 1.0
+    }
+  },
+  "scifact": {
+    "answerable_queries": 300,
+    "null_queries": 0,
+    "gold_document_count_mean": 1.13,
+    "gold_document_count_median": 1.0,
+    "gold_document_count_max": 5,
+    "best_possible_document_recall": {
+      "5": 1.0,
+      "10": 1.0
+    },
+    "all_gold_possible_fraction": {
+      "5": 1.0,
+      "10": 1.0
+    }
+  },
+  "nfcorpus": {
+    "answerable_queries": 323,
+    "null_queries": 0,
+    "gold_document_count_mean": 38.18575851393189,
+    "gold_document_count_median": 16.0,
+    "gold_document_count_max": 475,
+    "best_possible_document_recall": {
+      "5": 0.46240394900378595,
+      "10": 0.6145715227557167
+    },
+    "all_gold_possible_fraction": {
+      "5": 0.26625386996904027,
+      "10": 0.3993808049535604
+    }
+  }
+}

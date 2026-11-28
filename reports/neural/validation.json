@@ -1,0 +1,1190 @@
+{
+  "source_run_id": 46105390291,
+  "source_commit": "4a26afdd3c80a46e437e552c83d2dc8676bf3808",
+  "rankings": 44506,
+  "metric_rows": 89012,
+  "returned_passages": 443862,
+  "graph_proofs_checked": 107979,
+  "short_rankings": [
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1008",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1088",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1098",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1130",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1172",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1214",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1236",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1309",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1331",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1353",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1363",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1419",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1473",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1485",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1496",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1516",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1579",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1611",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1621",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1645",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1679",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1731",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1752",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1772",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1794",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1827",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1847",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1867",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1897",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1940",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1950",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1962",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-1972",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2009",
+      "method": "bm25",
+      "returned": 6
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2019",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2030",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2092",
+      "method": "bm25",
+      "returned": 6
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2124",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2134",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2156",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2167",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2177",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2187",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2209",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2220",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2230",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2250",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2271",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2281",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2311",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2375",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2386",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2396",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-2408",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-3211",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-478",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-499",
+      "method": "bm25",
+      "returned": 8
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-510",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-520",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-551",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-561",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-571",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-583",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-593",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-603",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-634",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-645",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-671",
+      "method": "bm25",
+      "returned": 4
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-771",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-792",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-817",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-850",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-882",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-892",
+      "method": "bm25",
+      "returned": 6
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-902",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-924",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-946",
+      "method": "bm25",
+      "returned": 6
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-987",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "paragraph",
+      "question_id": "nf-qPLAIN-997",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1008",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1088",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1098",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1130",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1172",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1214",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1236",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1309",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1331",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1353",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1363",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1419",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1473",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1485",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1496",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1516",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1579",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1611",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1621",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1645",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1679",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1731",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1752",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1772",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1794",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1827",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1847",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1867",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1897",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1940",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1950",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1962",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-1972",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2009",
+      "method": "bm25",
+      "returned": 6
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2019",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2030",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2092",
+      "method": "bm25",
+      "returned": 6
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2124",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2134",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2156",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2167",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2177",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2187",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2209",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2220",
+      "method": "bm25",
+      "returned": 1
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2230",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2250",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2271",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2281",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2311",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2375",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2386",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2396",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-2408",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-3211",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-478",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-499",
+      "method": "bm25",
+      "returned": 8
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-510",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-520",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-551",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-561",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-571",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-583",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-593",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-603",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-634",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-645",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-671",
+      "method": "bm25",
+      "returned": 4
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-771",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-792",
+      "method": "bm25",
+      "returned": 5
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-817",
+      "method": "bm25",
+      "returned": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-850",
+      "method": "bm25",
+      "returned": 7
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-882",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-892",
+      "method": "bm25",
+      "returned": 6
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-902",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-924",
+      "method": "bm25",
+      "returned": 2
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-946",
+      "method": "bm25",
+      "returned": 6
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-987",
+      "method": "bm25",
+      "returned": 3
+    },
+    {
+      "dataset": "nfcorpus",
+      "mode": "packed",
+      "question_id": "nf-qPLAIN-997",
+      "method": "bm25",
+      "returned": 0
+    }
+  ],
+  "bm25_rankings_recomputed": true,
+  "sampled_passage_pairs_checked": 25,
+  "gold_labels_recomputed": true,
+  "passages_reconstructed_from_sources": true,
+  "source_manifests": {
+    "multihop": {
+      "homepage": "https://huggingface.co/datasets/yixuantt/MultiHopRAG",
+      "paper": "https://arxiv.org/abs/2401.15391",
+      "license": "ODC-BY; original news content retains its own rights",
+      "expected_documents": 609,
+      "expected_queries": 2556,
+      "provenance": "Official author repository historical non-LFS blobs. SHA-256 values match the later release's LFS pointers, including the updated question file.",
+      "files": [
+        {
+          "path": "corpus.json",
+          "url": "https://raw.githubusercontent.com/yixuantt/MultiHop-RAG/652ce7107b1558fd934f882ac0d45d83cb534ea6/dataset/corpus.json",
+          "sha256": "20b61b5ab84de84a927420c5d265b7ec8d859ae49980699958a787ade9e4d28f"
+        },
+        {
+          "path": "MultiHopRAG.json",
+          "url": "https://raw.githubusercontent.com/yixuantt/MultiHop-RAG/ea283c4df1eeb58a08fcffdf0d6eca27c3947901/dataset/MultiHopRAG.json",
+          "sha256": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff"
+        }
+      ]
+    },
+    "scifact": {
+      "homepage": "https://huggingface.co/datasets/BeIR/scifact",
+      "official_download": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+      "paper": "https://aclanthology.org/2020.emnlp-main.609/",
+      "license": "CC-BY-SA-4.0 per BEIR dataset card",
+      "expected_documents": 5183,
+      "expected_queries": 300,
+      "provenance": "BEIR-format copy from a pinned public mirror. Verified blob bytes, row counts, identifiers, and qrel references; not independently byte-compared against the original BEIR ZIP. Only qrels/test.tsv queries are scored, not all 1109 queries.",
+      "files": [
+        {
+          "path": "corpus.jsonl",
+          "url": "https://raw.githubusercontent.com/Jonas-Gustafsson/retrieval-evaluation-thesis/c9420bc105273a72b78f2e3d644d2cfd0fb88e6d/data/raw/scifact/corpus.jsonl",
+          "sha256": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6"
+        },
+        {
+          "path": "queries.jsonl",
+          "url": "https://raw.githubusercontent.com/Jonas-Gustafsson/retrieval-evaluation-thesis/c9420bc105273a72b78f2e3d644d2cfd0fb88e6d/data/raw/scifact/queries.jsonl",
+          "sha256": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313"
+        },
+        {
+          "path": "qrels/test.tsv",
+          "url": "https://raw.githubusercontent.com/Jonas-Gustafsson/retrieval-evaluation-thesis/c9420bc105273a72b78f2e3d644d2cfd0fb88e6d/data/raw/scifact/qrels/test.tsv",
+          "sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+        }
+      ]
+    },
+    "nfcorpus": {
+      "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip",
+      "published_md5": "a89dba18a62ef92f7d323ec890a0d38d",
+      "expected_documents": 3633,
+      "expected_queries": 323,
+      "archive_sha256": "efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b",
+      "files": [
+        {
+          "path": "corpus.jsonl",
+          "sha256": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f"
+        },
+        {
+          "path": "queries.jsonl",
+          "sha256": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a"
+        },
+        {
+          "path": "qrels/test.tsv",
+          "sha256": "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a"
+        }
+      ]
+    }
+  },
+  "scope": "Mechanical source/offset, identity-of-extracted-mention, and gold-score checks. Not semantic event identity, passage entailment, or answer correctness."
+}
