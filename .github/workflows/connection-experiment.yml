@@ -1,0 +1,65 @@
+name: connection experiment
+on:
+  push:
+    branches: ['experiment/connection-demo']
+    paths: ['benchmarks/connection_run.json', '.github/workflows/connection-experiment.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: multihop
+            command: diversity --dataset multihop
+            result: diversity/multihop
+          - key: scifact
+            command: diversity --dataset scifact
+            result: diversity/scifact
+          - key: nfcorpus
+            command: diversity --dataset nfcorpus
+            result: diversity/nfcorpus
+          - key: fresh
+            command: fresh
+            result: fresh
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: connection-models-v1
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[connections]'
+      - run: python -m compileall -q indexing_workflow benchmarks
+      - run: python -m unittest discover -s tests -v
+      - name: Run frozen experiment
+        run: python -m benchmarks.connection_benchmark ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: connection-${{ matrix.key }}
+          path: reports/connections/${{ matrix.result }}/
+          retention-days: 30
+      - name: Preserve results
+        env:
+          RESULT_BRANCH: results/connections-${{ github.run_id }}-${{ matrix.key }}
+          RESULT_PATH: reports/connections/${{ matrix.result }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$RESULT_BRANCH"
+          git add "$RESULT_PATH"
+          git commit -m 'Record connection experiment results'
+          git push origin "HEAD:refs/heads/$RESULT_BRANCH"
