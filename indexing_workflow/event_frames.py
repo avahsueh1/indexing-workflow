@@ -1,5 +1,4 @@
 """Dependency-based event candidates with source spans; no automatic coreference."""
-from functools import lru_cache
 import re
 
 MODEL = "en_core_web_sm"
@@ -25,6 +24,19 @@ SCOPE_WORDS = {"default","experimental","optional","uncrewed","crewed","free-thr
 def words(text):
     return set(re.findall(r"[a-z0-9]+(?:[-.][a-z0-9]+)*",text.casefold())) - ROLE_STOP
 
+def normalized_date(value):
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}",value):
+        return value
+    months = {m:i+1 for i,m in enumerate(("jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"))}
+    parts = re.findall(r"[A-Za-z]+|\d+",value)
+    if len(parts)>=2 and parts[0][:3].lower() in months:
+        year = parts[2] if len(parts)>2 else "--"
+        return f"{year}-{months[parts[0][:3].lower()]:02d}-{int(parts[1]):02d}"
+    return value.casefold()
+
+def dates_overlap(a,b):
+    return any(x==y or (x[-5:]==y[-5:] and (x.startswith("--") or y.startswith("--"))) for x in a for y in b)
+
 def canonical_action(lemma, particles=()):
     value = " ".join([lemma.casefold(), *[p.casefold() for p in particles]])
     return ALIASES.get(value, ALIASES.get(lemma.casefold(),lemma.casefold()))
@@ -44,6 +56,8 @@ def role_matches(left, right):
     # Same generic head is insufficient when one side contains a distinguishing name.
     if bool(a) != bool(b):
         return False
+    if not set(left.get("modifiers",[])) <= set(right.get("modifiers",[])):
+        return False
     return True
 
 def frame_alignment(source, claim):
@@ -53,13 +67,15 @@ def frame_alignment(source, claim):
     for role in ("actor","target"):
         expected = claim.get(role)
         observed = source.get(role)
+        if role=="actor" and expected and not claim.get("target") and not observed and source.get("target"):
+            observed = source["target"]
         if expected and not role_matches(expected, observed):
             reasons.append(role+"_not_matched")
     if not claim.get("actor") and not claim.get("target"):
         reasons.append("claim_has_no_resolved_participant")
     if source["versions"] and claim["versions"] and not set(source["versions"]) & set(claim["versions"]):
         reasons.append("different_version")
-    if source["dates"] and claim["dates"] and not set(source["dates"]) & set(claim["dates"]):
+    if source["dates"] and claim["dates"] and not dates_overlap(source["dates"],claim["dates"]):
         reasons.append("different_event_date")
     if source["uncertain"] and not claim["uncertain"]:
         reasons.append("planned_or_conditional_not_actual")
@@ -99,12 +115,14 @@ class EventParser:
         entities = [e for e in sentence.ents if start <= e.start_char and e.end_char <= end]
         persons = [e.text.casefold() for e in entities if e.label_=="PERSON"]
         names = [e.text.casefold() for e in entities if e.label_ in {"PERSON","ORG","GPE","PRODUCT","WORK_OF_ART"}]
+        names += [t.text.casefold() for t in nodes if re.fullmatch(r"[A-Za-z]+[-/]?\d+[A-Za-z]*",t.text)]
         if not names:
             proper = [t.text.casefold() for t in sorted(nodes,key=lambda t:t.i) if t.pos_=="PROPN"]
             if proper:
                 names = [" ".join(proper)]
         return {"text":span_text,"start":start,"end":end,"head":token.lemma_.casefold(),
                 "head_is_proper":token.pos_=="PROPN","names":names,"persons":persons,
+                "modifiers":sorted({t.lemma_.casefold() for t in nodes if t is not token and t.dep_ in {"compound","amod"} and t.pos_ not in {"PROPN","DET"}}),
                 "unresolved":token.pos_=="PRON" or token.text.casefold() in PRONOUNS}
 
     def subjects(self, verb):
@@ -120,7 +138,7 @@ class EventParser:
         result = []
         for sentence in doc.sents:
             raw = sentence.text
-            dates = [m.group().casefold().replace(",","").replace(".","") for m in DATE.finditer(raw)]
+            dates = [normalized_date(m.group()) for m in DATE.finditer(raw)]
             versions = [m.group(1) for m in VERSION.finditer(raw)]
             date_removed = DATE.sub("",VERSION.sub("",raw))
             values = re.findall(r"\b\d+(?:\.\d+)?\b",date_removed)
@@ -144,6 +162,11 @@ class EventParser:
                               for o in c.children if o.dep_=="pobj"]
                 # Attributes of copular statements are part of the target, not separate actors.
                 action = canonical_action(verb.lemma_,[c.text for c in verb.children if c.dep_=="prt"])
+                states={"closed":"close","open":"open","enabled":"enable","disabled":"disable"}
+                if verb.lemma_ in {"be","remain","stay"}:
+                    state=next((states[c.text.casefold()] for c in verb.children if c.dep_ in {"acomp","attr"} and c.text.casefold() in states),None)
+                    if state:
+                        action=state
                 ancestors = [verb]+[a for a in verb.ancestors if sentence.start <= a.i < sentence.end]
                 uncertain = any(t.lemma_.casefold() in UNCERTAIN for a in ancestors for t in [a,*a.children])
                 negated = any(c.dep_=="neg" or c.text.casefold() in {"never","not"} for c in verb.children)

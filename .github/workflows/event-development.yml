@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
-      - run: python -m pip install -e . 'spacy==3.8.7' 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
+      - run: python -m pip install -e . 'spacy==3.8.7' 'click==8.1.8' 'typer==0.16.0' 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
       - run: python -m compileall -q indexing_workflow benchmarks
       - run: python -m unittest discover -s tests -v
       - run: python -m benchmarks.probe_event_parser

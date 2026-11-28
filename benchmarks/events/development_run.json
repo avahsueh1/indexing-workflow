@@ -1,4 +1,4 @@
 {
-  "revision": 1,
-  "scope": "Old disclosed failure cases only. No fresh model outcomes."
+  "revision": 2,
+  "scope": "Old disclosed failure cases only. Fix parser dependency compatibility and participant/date normalization before fresh scores."
 }

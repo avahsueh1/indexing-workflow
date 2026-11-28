@@ -3,7 +3,7 @@ from hashlib import sha256
 import time
 from .claim_verifier import decision
 from .connections import ConnectionExplorer
-from .event_frames import EventParser, frame_alignment, role_matches, serializable
+from .event_frames import EventParser, frame_alignment, role_matches, serializable, dates_overlap
 
 class SentenceVerifier:
     def __init__(self, model, parser, threshold=.9, guard=True, max_sentences=8):
@@ -19,7 +19,6 @@ class SentenceVerifier:
                 output.append(self.cache[key])
                 continue
             claims = self.parser.parse(hypothesis)
-            roots = [f for f in claims if f["sentence_start"]==0]
             # Multiple predicates are retained, but require one aligned event.
             if not claims:
                 result = {"assessment":"not_assessed","reason":"no_claim_event"}
@@ -121,7 +120,7 @@ class EventConnectionExplorer(ConnectionExplorer):
                 connection["explanation"]="The retrieved passages share a name, but a supported event relationship has not been established."
             if left_event and right_event and connection["relation"]=="conflicting_accounts":
                 a,b = set(left_event["dates"]),set(right_event["dates"])
-                if a and b and a.isdisjoint(b):
+                if a and b and not dates_overlap(a,b):
                     connection.update(relation="possible_development",assessment="unverified",
                                       explanation="Aligned participants and actions have different event-date mentions. This may be a later development; it is not an established contradiction.")
             if not claim and self.guard:
@@ -130,7 +129,7 @@ class EventConnectionExplorer(ConnectionExplorer):
                     for b in self.parser.parse(right_context["text"]):
                         actor_ok=role_matches(a.get("actor"),b.get("actor"))
                         target_ok=not a.get("target") and not b.get("target") or role_matches(a.get("target"),b.get("target"))
-                        if actor_ok and target_ok and a["family"]==b["family"] and a["dates"] and b["dates"] and set(a["dates"]).isdisjoint(b["dates"]):
+                        if actor_ok and target_ok and a["family"]==b["family"] and a["dates"] and b["dates"] and not dates_overlap(a["dates"],b["dates"]):
                             matches.append((a,b))
                 if matches:
                     a,b=matches[0]
