@@ -1,0 +1,32 @@
+name: event parser development
+on:
+  push:
+    branches: ['experiment/event-checker']
+    paths: ['.github/workflows/event-development.yml', 'benchmarks/events/development_run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -e . 'spacy==3.8.7' 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
+      - run: python -m compileall -q indexing_workflow benchmarks
+      - run: python -m unittest discover -s tests -v
+      - run: python -m benchmarks.probe_event_parser
+      - name: Preserve diagnostics
+        env:
+          RESULT_BRANCH: results/event-parser-${{ github.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$RESULT_BRANCH"
+          git add reports/events/development/
+          git commit -m 'Record event parser development diagnostics'
+          git push origin "HEAD:refs/heads/$RESULT_BRANCH"
