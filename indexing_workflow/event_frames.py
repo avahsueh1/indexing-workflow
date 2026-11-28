@@ -6,14 +6,14 @@ MODEL_VERSION = "3.8.0"
 ROLE_STOP = {"the","a","an","its","their","his","her","our","this","that","these","those"}
 DATE = re.compile(r"\b(?:\d{4}-\d{2}-\d{2}|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+\d{1,2}(?:,?\s+\d{4})?)\b",re.I)
 VERSION = re.compile(r"\b(?:version\s+|v(?=\d)|Python\s+|PineOS\s+)(\d+(?:\.\d+)+)",re.I)
-UNCERTAIN = {"may","might","could","would","plan","expect","intend","threaten","hope","propose","aim"}
+UNCERTAIN = {"can","may","might","could","would","plan","expect","intend","threaten","hope","propose","aim"}
 PRONOUNS = {"it","they","he","she","we","i","you","this","that","which","who"}
 ALIASES = {
     "step down":"resign","quit":"resign","purchase":"acquire","buy":"acquire",
     "reopen":"open","shut":"close","activate":"enable","turn on":"enable","deactivate":"disable","turn off":"disable",
     "reduce":"decrease","fall":"decrease","drop":"decrease","lower":"decrease","rise":"increase","raise":"increase",
     "permit":"allow","prohibit":"forbid","ban":"forbid","finish":"complete","conclude":"complete",
-    "lift":"remove","eliminate":"remove","reach":"arrive","touch down":"land","splash down":"land"
+    "lift":"remove","eliminate":"remove","reach":"arrive","touch down":"land","splash down":"land","lift off":"launch","take off":"launch"
 }
 FAMILIES = {"open":"open_close","close":"open_close","enable":"enable_disable","disable":"enable_disable",
             "increase":"change_quantity","decrease":"change_quantity","allow":"allow_forbid","forbid":"allow_forbid",
@@ -47,7 +47,8 @@ def role_matches(left, right):
         return False
     a, b = set(left["names"]), set(right["names"])
     if left["persons"] or right["persons"]:
-        return bool(set(left["persons"]) & set(right["persons"]))
+        # Entity-type predictions can disagree; preserve names and syntactic heads.
+        return bool(a & b) and (left["head"]==right["head"] or left["head_is_proper"] and right["head_is_proper"])
     if left["head"] != right["head"]:
         # A proper name may be modified by a role title (President Elena Voss).
         return bool(a & b) and left["head_is_proper"] and right["head_is_proper"]
@@ -86,7 +87,7 @@ def frame_alignment(source, claim):
         reasons.append("different_scope")
     opposition = (source["negated"] != claim["negated"] or
                   frozenset((source["action"],claim["action"])) in OPPOSITES or
-                  bool(source["values"] and claim["values"] and set(source["values"]).isdisjoint(claim["values"])))
+                  bool(len(source["values"])==len(claim["values"])==1 and source.get("target") and claim.get("target") and role_matches(claim["target"],source["target"]) and set(source["values"]).isdisjoint(claim["values"])))
     return {"aligned":not reasons,"reasons":reasons,"explicit_opposition":opposition}
 
 def serializable(frame):
@@ -110,6 +111,10 @@ class EventParser:
                 if child.dep_ in {"compound","amod","poss","appos","flat","nummod","conj","cc"} and child.pos_ not in {"VERB","AUX"}:
                     nodes.add(child)
                     queue.append(child)
+        if token.i+1 < sentence.end:
+            adjacent=sentence.doc[token.i+1]
+            if re.fullmatch(r"[A-Za-z]+[-/]?\d+[A-Za-z]*",adjacent.text) and adjacent.idx-token.idx-len(token.text) <= 1:
+                nodes.add(adjacent)
         start, end = min(t.idx for t in nodes), max(t.idx+len(t.text) for t in nodes)
         span_text = sentence.doc.text[start:end]
         entities = [e for e in sentence.ents if start <= e.start_char and e.end_char <= end]
@@ -122,7 +127,7 @@ class EventParser:
                 names = [" ".join(proper)]
         return {"text":span_text,"start":start,"end":end,"head":token.lemma_.casefold(),
                 "head_is_proper":token.pos_=="PROPN","names":names,"persons":persons,
-                "modifiers":sorted({t.lemma_.casefold() for t in nodes if t is not token and t.dep_ in {"compound","amod"} and t.pos_ not in {"PROPN","DET"}}),
+                "modifiers":sorted({t.lemma_.casefold() for t in nodes if t.i != token.i and t.dep_ in {"compound","amod"} and t.pos_ not in {"PROPN","DET"}}),
                 "unresolved":token.pos_=="PRON" or token.text.casefold() in PRONOUNS}
 
     def subjects(self, verb):
@@ -161,7 +166,7 @@ class EventParser:
                     actors = [o for c in verb.children if c.dep_=="agent" or (c.dep_=="prep" and c.text.casefold()=="by")
                               for o in c.children if o.dep_=="pobj"]
                 # Attributes of copular statements are part of the target, not separate actors.
-                action = canonical_action(verb.lemma_,[c.text for c in verb.children if c.dep_=="prt"])
+                action = canonical_action(verb.lemma_,[c.text for c in verb.children if c.dep_=="prt" or c.dep_ in {"advmod","prep"} and (verb.lemma_.casefold()+" "+c.text.casefold()) in ALIASES])
                 states={"closed":"close","open":"open","enabled":"enable","disabled":"disable"}
                 if verb.lemma_ in {"be","remain","stay"}:
                     state=next((states[c.text.casefold()] for c in verb.children if c.dep_ in {"acomp","attr"} and c.text.casefold() in states),None)
@@ -170,6 +175,7 @@ class EventParser:
                 ancestors = [verb]+[a for a in verb.ancestors if sentence.start <= a.i < sentence.end]
                 uncertain = any(t.lemma_.casefold() in UNCERTAIN for a in ancestors for t in [a,*a.children])
                 negated = any(c.dep_=="neg" or c.text.casefold() in {"never","not"} for c in verb.children)
+                negated = negated or any(t.text.casefold()=="no" and t.dep_=="det" for obj in objects for t in obj.subtree)
                 for actor in (actors or [None]):
                     target = targets[0] if targets else None
                     result.append({"actor":self.role(actor,sentence) if actor is not None else None,

@@ -1,0 +1,330 @@
+{
+  "fetched_utc": "2026-11-28T23:03:39.537768+00:00",
+  "document_count": 18,
+  "documents_uncompressed_sha256": "185f71bfc9c70a8e58740dba639c00724d50e4f418d1da77ef6e90eb071dbb53",
+  "sources": [
+    {
+      "id": "news-artemis-launch",
+      "domain": "news",
+      "group": "artemis",
+      "split": "development",
+      "title": "Liftoff! NASA's Artemis I Mega Rocket Launches Orion to Moon",
+      "url": "https://www.nasa.gov/news-release/liftoff-nasas-artemis-i-mega-rocket-launches-orion-to-moon/",
+      "published": "2022-11-16",
+      "format": "nasa",
+      "html_root": "div",
+      "root_classes": [
+        "entry-content"
+      ],
+      "blocks": 20,
+      "raw_sha256": "8bc59df9931cc766dfca7a19a20eb6d1799e17055234a8b51e5f9c4c91f37d7f",
+      "text_sha256": "c8911d82b6151e59b24ecefb3646ab83d16cb98772e3d3a6d4a861763ade4c37",
+      "words": 824,
+      "characters": 5203
+    },
+    {
+      "id": "news-artemis-return",
+      "domain": "news",
+      "group": "artemis",
+      "split": "development",
+      "title": "Splashdown! NASA's Orion Returns to Earth After Historic Moon Mission",
+      "url": "https://www.nasa.gov/centers-and-facilities/hq/splashdown-nasas-orion-returns-to-earth-after-historic-moon-mission/",
+      "published": "2022-12-11",
+      "format": "nasa",
+      "html_root": "div",
+      "root_classes": [
+        "entry-content"
+      ],
+      "blocks": 2,
+      "raw_sha256": "a8ec12249bb2094aeb130eba97392a99a427dc26e9b9a6fe6cb56deef0dfeb85",
+      "text_sha256": "56e457fe1e498b4cbbd87cbbbd654674cdbcdbb36ad885d4aad858342afa8eac",
+      "words": 807,
+      "characters": 5112
+    },
+    {
+      "id": "news-artemis-review",
+      "domain": "news",
+      "group": "artemis",
+      "split": "development",
+      "title": "NASA to Discuss Findings from Successful Artemis I Moon Mission",
+      "url": "https://www.nasa.gov/news-release/nasa-to-discuss-findings-from-successful-artemis-i-moon-mission/",
+      "published": "2023-03-03",
+      "format": "nasa",
+      "html_root": "div",
+      "root_classes": [
+        "entry-content"
+      ],
+      "blocks": 13,
+      "raw_sha256": "8bbe15f5415b5579d792679de4fe54b31beed85257cc46b68d296d7d2d8466d6",
+      "text_sha256": "0e045963050efaa939e8743acb88079057e5e5d372eb06e7e39794d98b5a6584",
+      "words": 276,
+      "characters": 1844
+    },
+    {
+      "id": "news-starliner-launch",
+      "domain": "news",
+      "group": "starliner",
+      "split": "heldout",
+      "title": "LIFTOFF! NASA Astronauts Pilot First Starliner Crewed Test to Station",
+      "url": "https://www.nasa.gov/news-release/liftoff-nasa-astronauts-pilot-first-starliner-crewed-test-to-station/",
+      "published": "2024-06-05",
+      "format": "nasa",
+      "html_root": "div",
+      "root_classes": [
+        "entry-content"
+      ],
+      "blocks": 44,
+      "raw_sha256": "86b39dc2874eb9e01c90855f94ee3fc3c63dc498fb51f5cfaa3da2c9920c1145",
+      "text_sha256": "6ad74cab641c046237ac9c748d51afd5d26b81056e9b213d25b3189454a1c049",
+      "words": 1313,
+      "characters": 8470
+    },
+    {
+      "id": "news-starliner-decision",
+      "domain": "news",
+      "group": "starliner",
+      "split": "heldout",
+      "title": "NASA Decides to Bring Starliner Spacecraft Back to Earth Without Crew",
+      "url": "https://www.nasa.gov/news-release/nasa-decides-to-bring-starliner-spacecraft-back-to-earth-without-crew/",
+      "published": "2024-08-24",
+      "format": "nasa",
+      "html_root": "div",
+      "root_classes": [
+        "entry-content"
+      ],
+      "blocks": 19,
+      "raw_sha256": "7b071a5679352d9e219489a65e3b680e30e2d1fcb7686f70752efe34d82318b6",
+      "text_sha256": "aa025a2b0e3d1d67e0dd074c8fb28e370ad4a2566b880fd062997f75e0ad75bc",
+      "words": 879,
+      "characters": 6020
+    },
+    {
+      "id": "news-starliner-return",
+      "domain": "news",
+      "group": "starliner",
+      "split": "heldout",
+      "title": "NASA, Boeing Welcome Starliner Spacecraft to Earth, Close Mission",
+      "url": "https://www.nasa.gov/news-release/nasa-boeing-welcome-starliner-spacecraft-to-earth-close-mission/",
+      "published": "2024-09-07",
+      "format": "nasa",
+      "html_root": "div",
+      "root_classes": [
+        "entry-content"
+      ],
+      "blocks": 13,
+      "raw_sha256": "8e4ee5ad0c525b77e0873e6483029ce965bc46d7028d0584855dbe04eceb81b1",
+      "text_sha256": "96024912f3e2bfdbe8e81f976b6513a0d603bc7187ce4761158273689f48b18c",
+      "words": 493,
+      "characters": 3363
+    },
+    {
+      "id": "paper-dpr",
+      "domain": "research",
+      "group": "retrieval",
+      "split": "development",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "url": "https://aclanthology.org/2020.emnlp-main.550.pdf",
+      "published": "2020-11",
+      "format": "acl",
+      "pdf_pages": 13,
+      "raw_sha256": "2abfc7991519be2b8ce30215905516fdb593218b7bf59e50ece0d8a088a7c4d5",
+      "text_sha256": "cbb50c88fc1f4c7e15485557bb37c97b8e9ad43765221266e263f2f79c1ca330",
+      "words": 8586,
+      "characters": 55653
+    },
+    {
+      "id": "paper-fid",
+      "domain": "research",
+      "group": "retrieval",
+      "split": "development",
+      "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+      "url": "https://aclanthology.org/2021.eacl-main.74.pdf",
+      "published": "2021-04",
+      "format": "acl",
+      "pdf_pages": 7,
+      "raw_sha256": "a0b8708f35c78bc5799322a91e042f33233a5e48226c400843082c8a76b01175",
+      "text_sha256": "c9b2762b08d8df5b97a32d3d33264b57d511b99b125058ab513cdc7ad451052b",
+      "words": 3809,
+      "characters": 25490
+    },
+    {
+      "id": "paper-colbert2",
+      "domain": "research",
+      "group": "retrieval",
+      "split": "development",
+      "title": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction",
+      "url": "https://aclanthology.org/2022.naacl-main.272.pdf",
+      "published": "2022-07",
+      "format": "acl",
+      "pdf_pages": 20,
+      "raw_sha256": "62d6558f515ef6a62dfb3047f8d79262613c7f13503cdf74d048804e17a6de93",
+      "text_sha256": "becf53b0cd3e51d6821e8154b5a83be463feea5f57d8d9a10fd3c27190e52d79",
+      "words": 12591,
+      "characters": 85663
+    },
+    {
+      "id": "paper-bert",
+      "domain": "research",
+      "group": "sentence-embeddings",
+      "split": "heldout",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "url": "https://aclanthology.org/N19-1423.pdf",
+      "published": "2019-06",
+      "format": "acl",
+      "pdf_pages": 16,
+      "raw_sha256": "987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+      "text_sha256": "06839507a3c82eb8d0327b26277514ad755996f3ede448a82c602afdf030c809",
+      "words": 9828,
+      "characters": 63524
+    },
+    {
+      "id": "paper-sbert",
+      "domain": "research",
+      "group": "sentence-embeddings",
+      "split": "heldout",
+      "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+      "url": "https://aclanthology.org/D19-1410.pdf",
+      "published": "2019-11",
+      "format": "acl",
+      "pdf_pages": 11,
+      "raw_sha256": "e2703128039850ba7e098bfc6c7d9f3f3e75e6318815c5dd90af71085b1d384e",
+      "text_sha256": "cd88046d3d247d214d8119106db5b38d9ad3e8e1a30027c10684eeb5493523c4",
+      "words": 6441,
+      "characters": 43970
+    },
+    {
+      "id": "paper-simcse",
+      "domain": "research",
+      "group": "sentence-embeddings",
+      "split": "heldout",
+      "title": "SimCSE: Simple Contrastive Learning of Sentence Embeddings",
+      "url": "https://aclanthology.org/2021.emnlp-main.552.pdf",
+      "published": "2021-11",
+      "format": "acl",
+      "pdf_pages": 17,
+      "raw_sha256": "b6bb8b5d1356095a02aae8e5e41265fde03f8f02101972e338bad0b7715f12fc",
+      "text_sha256": "e7e10631675b20c25ed2e66ab6f9ad4db8e7f265026f92deecb985945a365e24",
+      "words": 10272,
+      "characters": 68638
+    },
+    {
+      "id": "docs-python-whatsnew",
+      "domain": "technical",
+      "group": "python",
+      "split": "development",
+      "title": "What's New in Python 3.13",
+      "url": "https://docs.python.org/3.13/whatsnew/3.13.html",
+      "published": "",
+      "format": "python",
+      "html_root": "div",
+      "root_classes": [
+        "body"
+      ],
+      "blocks": 575,
+      "raw_sha256": "5e05750e219507e83d2bbfaec92c25cc23807da4d05837b0a7ef86a65df9426f",
+      "text_sha256": "69aedab58f5af511e9c9e0df28cd9b9af74e11dd0ebc29c20f3d152a7229c001",
+      "words": 15697,
+      "characters": 108637
+    },
+    {
+      "id": "docs-python-freethread",
+      "domain": "technical",
+      "group": "python",
+      "split": "development",
+      "title": "Python experimental support for free threading",
+      "url": "https://docs.python.org/3.13/howto/free-threading-python.html",
+      "published": "",
+      "format": "python",
+      "html_root": "div",
+      "root_classes": [
+        "body"
+      ],
+      "blocks": 41,
+      "raw_sha256": "b3f677ebe506aeb51439309f3161f729d786057c82155d852cee0eb2771f6631",
+      "text_sha256": "3d9ad7cb2474f720777602811a230b09032f2aea7b1a65ced717f69e636cb572",
+      "words": 835,
+      "characters": 5692
+    },
+    {
+      "id": "docs-python-threading",
+      "domain": "technical",
+      "group": "python",
+      "split": "development",
+      "title": "threading: Thread-based parallelism",
+      "url": "https://docs.python.org/3.13/library/threading.html",
+      "published": "",
+      "format": "python",
+      "html_root": "div",
+      "root_classes": [
+        "body"
+      ],
+      "blocks": 305,
+      "raw_sha256": "fc9865ed16e734effa5c096a34f07d40dcbef6e6575d98414f1520613f08d7fa",
+      "text_sha256": "060f1936daf4a317fc1fdf7bd508e799e10b1e6758c40f884cb1cc55e07008b4",
+      "words": 7074,
+      "characters": 41771
+    },
+    {
+      "id": "docs-sqlite-wal",
+      "domain": "technical",
+      "group": "sqlite",
+      "split": "heldout",
+      "title": "SQLite Write-Ahead Logging",
+      "url": "https://sqlite.org/wal.html",
+      "published": "",
+      "format": "sqlite",
+      "html_root": "div",
+      "root_classes": [
+        "fancy"
+      ],
+      "blocks": 103,
+      "raw_sha256": "f3467b530b883d4a00574fe1a898b3d121ed72764ae28cf66941080ac0badb9e",
+      "text_sha256": "6c3efe053a0a9694dfa27bbe91fed3023d0e57d62b1bc573de7cb18a2c1c46cb",
+      "words": 5056,
+      "characters": 30755
+    },
+    {
+      "id": "docs-sqlite-isolation",
+      "domain": "technical",
+      "group": "sqlite",
+      "split": "heldout",
+      "title": "Isolation In SQLite",
+      "url": "https://sqlite.org/isolation.html",
+      "published": "",
+      "format": "sqlite",
+      "html_root": "body",
+      "root_classes": [],
+      "blocks": 24,
+      "raw_sha256": "23395653f04984e4310b287ed548202d874e06ecd2cba17f32b2714e5b7ebef7",
+      "text_sha256": "e9529f129fb40aa9a3ad9aaa922a872f05bf0cd4e8746174ad58dfbc8ecfdff2",
+      "words": 1907,
+      "characters": 11634
+    },
+    {
+      "id": "docs-sqlite-returning",
+      "domain": "technical",
+      "group": "sqlite",
+      "split": "heldout",
+      "title": "SQLite RETURNING",
+      "url": "https://sqlite.org/lang_returning.html",
+      "published": "",
+      "format": "sqlite",
+      "html_root": "div",
+      "root_classes": [
+        "fancy"
+      ],
+      "blocks": 54,
+      "raw_sha256": "517687dc4be298407a237416ae1e505fd6e52bb1d01fddaae826bc8b6e25e916",
+      "text_sha256": "8dda4b443a4d5d6e0455953dd2fb632c1f3177d5eb25d584ce23609d5971c63f",
+      "words": 1257,
+      "characters": 7981
+    }
+  ],
+  "licenses": {
+    "ACL": "https://aclanthology.org/faq/copyright/",
+    "Python": "https://docs.python.org/3.13/license.html",
+    "SQLite": "https://sqlite.org/copyright.html",
+    "NASA": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  "extraction": "Full article/doc page body or all PDF pages. HTML navigation/images removed; whitespace normalized; PDF line-end hyphenation joined. No query, answer or label used for extraction."
+}

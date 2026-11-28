@@ -13,6 +13,8 @@ dependencies = ["numpy>=1.26,<3"]
 neural = ["sentence-transformers>=3,<6"]
 connections = ["sentence-transformers>=3,<6", "transformers>=4.41,<5", "sentencepiece>=0.2,<1", "protobuf>=4,<7"]
 
+events = ["sentence-transformers>=3,<6", "transformers>=4.41,<5", "sentencepiece>=0.2,<1", "protobuf>=4,<7", "spacy==3.8.7", "click==8.1.8", "typer==0.16.0"]
+
 [project.scripts]
 indexing-workflow = "indexing_workflow.cli:main"
 connection-demo = "indexing_workflow.connection_demo:main"

@@ -1,0 +1,39 @@
+name: event checker evaluation
+on:
+  push:
+    branches: ['experiment/event-checker']
+    paths: ['.github/workflows/event-evaluation.yml', 'benchmarks/events/run.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[events]' 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
+      - run: python -m compileall -q indexing_workflow benchmarks
+      - run: python -m unittest discover -s tests -v
+      - run: python -m benchmarks.smoke_connection_demo
+      - run: python -m benchmarks.evaluate_events
+      - run: python -m benchmarks.validate_events
+      - name: Event CLI smoke
+        run: |
+          python -m indexing_workflow.connection_demo query artifacts/events-index/public "Orion Artemis I" --checker events --json artifacts/events-smoke.json > /dev/null
+          python -c "import json; r=json.load(open('artifacts/events-smoke.json')); assert r['checker']=='events' and r['claim_status']=='not_assessed'"
+      - name: Preserve evaluation
+        env:
+          RESULT_BRANCH: results/event-evaluation-${{ github.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$RESULT_BRANCH"
+          git add reports/events/evaluation/
+          git commit -m 'Record frozen event-checker comparison and pending independent review'
+          git push origin "HEAD:refs/heads/$RESULT_BRANCH"

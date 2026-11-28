@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "baseline_commit": "9322a5ff4c2a9516af8488e856c6d1e7bcad3a97",
+  "source_corpus_commit": "0c6233c4f6e40c360148dbf7061b48d5193e0349",
+  "methods": [
+    "legacy",
+    "sentence",
+    "events"
+  ],
+  "retrieval": "bm25",
+  "top_k": 10,
+  "max_per_document": 2,
+  "max_sentences": 8,
+  "settings": "benchmarks/connection_run.json",
+  "label_status": "assistant_provisional",
+  "independent_review": "pending",
+  "split_policy": "Three development groups and three disjoint heldout groups; 18 cases each. Papers share background references. All 50 prior cases are regression/development, regardless of their historical split names.",
+  "freeze_policy": "No tuning after fresh model outcomes. Corrections to execution/measurement recorded separately.",
+  "scope": "Sentence ablation uses the same dependency-event-bearing sentences and budget as the guard. Reference evidence is non-exhaustive. No genuine conflicting-accounts case in the fresh corpus.",
+  "revision": 1
+}
