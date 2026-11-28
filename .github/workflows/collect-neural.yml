@@ -2,7 +2,7 @@ name: collect neural results
 on:
   push:
     branches: ['experiment/neural-workflow']
-    paths: ['benchmarks/collect_neural_run.json']
+    paths: ['benchmarks/collect_neural_run.json', 'benchmarks/collect_neural.py', 'benchmarks/validate_neural.py', '.github/workflows/collect-neural.yml']
   workflow_dispatch:
 permissions:
   actions: read
