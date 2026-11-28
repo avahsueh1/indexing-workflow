@@ -1,0 +1,226 @@
+{
+  "query": "Ingenuity Mars flights",
+  "claim": "Ingenuity completed 72 flights on Mars.",
+  "claim_status": "supported",
+  "question_answerability": "not_assessed",
+  "status": "needs_review",
+  "method": "bm25",
+  "max_per_document": 2,
+  "result_limit": 10,
+  "retrieved": [
+    {
+      "rank": 1,
+      "retrieval_score": 22.44492980153222,
+      "citation": {
+        "passage_id": "public-ingenuity-b:c0000",
+        "document_id": "public-ingenuity-b",
+        "title": "Ingenuity flight record",
+        "url": "https://science.nasa.gov/resource/ingenuity-mars-helicopter-by-the-numbers/",
+        "published": "2024-01-25",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 255,
+        "text": "NASA listed 72 completed flights for Ingenuity on Mars. The helicopter spent more than 128 minutes flying and traveled about 11 miles in total. Ingenuity arrived at Mars attached to Perseverance on February 18, 2021 and helped scout terrain for the rover.",
+        "sha256": "3b5a6de61ee466761c607f0053a818c0a94099ae2cb08e599e1a909471df8e98"
+      },
+      "claim_assessment": {
+        "decision": "supported",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.003199151949957013,
+          "entailment": 0.9881552457809448,
+          "neutral": 0.008645672351121902
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "retrieval_score": 22.363050485962663,
+      "citation": {
+        "passage_id": "public-ingenuity-a:c0000",
+        "document_id": "public-ingenuity-a",
+        "title": "Ingenuity mission ends after 72 flights",
+        "url": "https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/",
+        "published": "2024-01-25",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 244,
+        "text": "Ingenuity completed 72 flights on Mars before the mission ended. Rotor damage during the January 18, 2024 flight left the helicopter unable to fly again. Ingenuity had originally been intended to make up to five test flights during thirty days.",
+        "sha256": "ae0946184cd804e572514f49ed249e63dd4b90ed9408bfecea52491add1d1f33"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.002616044133901596,
+          "entailment": 0.8205633163452148,
+          "neutral": 0.17682065069675446
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "retrieval_score": 4.992431626522517,
+      "citation": {
+        "passage_id": "fiction-sable-a:c0001",
+        "document_id": "fiction-sable-a",
+        "title": "Fictional report: Sable Mission A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 962,
+        "end": 1893,
+        "text": "Sable Mission sent an uncrewed spacecraft to Mars. No people were aboard. This entry appears in the daily project bulletin.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. The archive preserves this account for reference.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. The report records the stated result and gives no further operational details.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. This entry appears in the daily project bulletin.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. The archive preserves this account for reference.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. The report records the stated result and gives no further operational details.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. This entry appears in the daily project bulletin.",
+        "sha256": "a343ff902ad20da5a2fb30938a2c9baf91c7276294f6474b3057aedc527fbb64"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "retrieval_score": 4.964429091638194,
+      "citation": {
+        "passage_id": "fiction-ashport-a:c0000",
+        "document_id": "fiction-ashport-a",
+        "title": "Fictional report: Ashport Station A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1156,
+        "text": "Ashport Station completed its accessibility retrofit on 2025-02-18. The report records the stated result and gives no further operational details.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. This entry appears in the daily project bulletin.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The archive preserves this account for reference.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The report records the stated result and gives no further operational details.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. This entry appears in the daily project bulletin.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The archive preserves this account for reference.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The report records the stated result and gives no further operational details.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. This entry appears in the daily project bulletin.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The archive preserves this account for reference.",
+        "sha256": "4f4ee0a6d42c0f146c412e4e1715446d88e33c89ecff046b0995dcf977f0dee4"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "retrieval_score": 4.946550611342782,
+      "citation": {
+        "passage_id": "fiction-sable-a:c0000",
+        "document_id": "fiction-sable-a",
+        "title": "Fictional report: Sable Mission A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 960,
+        "text": "Sable Mission sent an uncrewed spacecraft to Mars. No people were aboard. The report records the stated result and gives no further operational details.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. This entry appears in the daily project bulletin.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. The archive preserves this account for reference.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. The report records the stated result and gives no further operational details.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. This entry appears in the daily project bulletin.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. The archive preserves this account for reference.\n\nSable Mission sent an uncrewed spacecraft to Mars. No people were aboard. The report records the stated result and gives no further operational details.",
+        "sha256": "cdbf9f7fafeb29bdb998dff8f22dda9586dea08dee1b0091e61b797e719c5c6c"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "retrieval_score": 4.809212661125496,
+      "citation": {
+        "passage_id": "fiction-ashport-a:c0001",
+        "document_id": "fiction-ashport-a",
+        "title": "Fictional report: Ashport Station A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 1158,
+        "end": 1809,
+        "text": "Ashport Station completed its accessibility retrofit on 2025-02-18. The report records the stated result and gives no further operational details.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. This entry appears in the daily project bulletin.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The archive preserves this account for reference.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The report records the stated result and gives no further operational details.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. This entry appears in the daily project bulletin.",
+        "sha256": "d2786cc6fffd2dbd142b2b45176b9518b976b92fde84a4e36e9128c58a7bcf99"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "retrieval_score": 4.3311881807411,
+      "citation": {
+        "passage_id": "fiction-sable-b:c0000",
+        "document_id": "fiction-sable-b",
+        "title": "Fictional report: Sable Mission B",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 82,
+        "text": "The Sable Mission vehicle traveled to Mars without a crew or any human passengers.",
+        "sha256": "c741feaed7d268001f4b46e2301cf2e80c177361fe4706573fc7d9d9d4e36a31"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "retrieval_score": 4.188181035584965,
+      "citation": {
+        "passage_id": "fiction-river-b:c0000",
+        "document_id": "fiction-river-b",
+        "title": "Fictional report: River Bridge B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 78,
+        "text": "Traffic returned to River Bridge on 2025-04-20 when repair work was completed.",
+        "sha256": "26a1e7022ca4ea6dc17dfa235f086c3b452bfea7f70e88e992304cf539dc4684"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 9,
+      "retrieval_score": 4.070225322732672,
+      "citation": {
+        "passage_id": "fiction-kestrel-b:c0000",
+        "document_id": "fiction-kestrel-b",
+        "title": "Fictional report: Kestrel Studio B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 88,
+        "text": "Pixel Workshop became part of Kestrel Studio through a purchase completed on 2025-09-03.",
+        "sha256": "f369ec26c8e4d676bc37917442f90042541401fda6b72a6568c8faa5b6a9e2d4"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    }
+  ],
+  "connections": [],
+  "wall_seconds": 0.0006350679999513886,
+  "caution": "Model assessments can be wrong. Insufficient evidence describes the retrieved passages, not proof that the entire corpus lacks an answer. Publication order is not event order."
+}

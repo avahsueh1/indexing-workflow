@@ -1,0 +1,1662 @@
+[
+  {
+    "question_id": "fiction-elara-main",
+    "split": "heldout",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-elara-a",
+      "fiction-elara-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "9c0b37d87b6199d2fe90",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "elara systems"
+      ],
+      "left": {
+        "passage_id": "fiction-elara-b:c0000",
+        "document_id": "fiction-elara-b",
+        "title": "Fictional report: Elara Systems B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 83,
+        "text": "Elara Systems announced that chief executive Noor Patel stepped down on 2025-10-02.",
+        "sha256": "30ed60d76d71eb66b1174f27fd49247461a7d3e9484703124eff32ff49d6a537"
+      },
+      "right": {
+        "passage_id": "fiction-elara-c:c0000",
+        "document_id": "fiction-elara-c",
+        "title": "Fictional report: Elara Systems C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 87,
+        "text": "Elara Systems staff threatened to resign next month unless their working hours changed.",
+        "sha256": "9da408700c3b0ec37dd7600e8eb65b73e4cc579d30548d2b67bee361e166fe35"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0003720646782312542,
+          "entailment": 0.9977085590362549,
+          "neutral": 0.0019194157794117928
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9733009338378906,
+          "entailment": 4.280704524717294e-05,
+          "neutral": 0.026656290516257286
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-elara-c"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-elara-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": false
+  },
+  {
+    "question_id": "fiction-cobalt-main",
+    "split": "heldout",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-cobalt-a",
+      "fiction-cobalt-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "26b45e6c74ef75c00419",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "cobalt laboratory"
+      ],
+      "left": {
+        "passage_id": "fiction-cobalt-a:c0001",
+        "document_id": "fiction-cobalt-a",
+        "title": "Fictional report: Cobalt Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 997,
+        "end": 1963,
+        "text": "Cobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The archive preserves this account for reference.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. The report records the stated result and gives no further operational details.\n\nCobalt Laboratory found that protein C7 reduced glucose uptake in yeast cells. This entry appears in the daily project bulletin.",
+        "sha256": "947085cb63605708edcdbc1efbcb51a1d3790936f8edc3a81ec9c92535246900"
+      },
+      "right": {
+        "passage_id": "fiction-cobalt-b:c0000",
+        "document_id": "fiction-cobalt-b",
+        "title": "Fictional report: Cobalt Laboratory B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 97,
+        "text": "In yeast cells studied at Cobalt Laboratory, glucose uptake fell after treatment with protein C7.",
+        "sha256": "9729a70161d4f71a4baef9bba8ad05c78a3398b36a5b8e90552758119d153f90"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0008637274731881917,
+          "entailment": 0.9854553937911987,
+          "neutral": 0.013680961914360523
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.00014832908345852047,
+          "entailment": 0.9984934329986572,
+          "neutral": 0.0013582143001258373
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-cobalt-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-cobalt-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-pine-main",
+    "split": "development",
+    "gold": "refuted",
+    "expected_documents": [
+      "fiction-pine-a",
+      "fiction-pine-b"
+    ],
+    "expected_relation": "joint_refutation",
+    "connection": {
+      "id": "cd584cbf1150cd1e875a",
+      "relation": "joint_refutation",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as contradicting the supplied statement.",
+      "shared_entities": [
+        "pineos"
+      ],
+      "left": {
+        "passage_id": "fiction-pine-a:c0001",
+        "document_id": "fiction-pine-a",
+        "title": "Fictional report: PineOS A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 1018,
+        "end": 2005,
+        "text": "PineOS version 1.2 disables telemetry by default. Users must opt in to telemetry. This entry appears in the daily project bulletin.\n\nPineOS version 1.2 disables telemetry by default. Users must opt in to telemetry. The archive preserves this account for reference.\n\nPineOS version 1.2 disables telemetry by default. Users must opt in to telemetry. The report records the stated result and gives no further operational details.\n\nPineOS version 1.2 disables telemetry by default. Users must opt in to telemetry. This entry appears in the daily project bulletin.\n\nPineOS version 1.2 disables telemetry by default. Users must opt in to telemetry. The archive preserves this account for reference.\n\nPineOS version 1.2 disables telemetry by default. Users must opt in to telemetry. The report records the stated result and gives no further operational details.\n\nPineOS version 1.2 disables telemetry by default. Users must opt in to telemetry. This entry appears in the daily project bulletin.",
+        "sha256": "10cad9395ebddb2d7ecf2a602f6db20ecb12f7591bc5c87d4472fd2330f60dd9"
+      },
+      "right": {
+        "passage_id": "fiction-pine-b:c0000",
+        "document_id": "fiction-pine-b",
+        "title": "Fictional report: PineOS B",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 74,
+        "text": "PineOS 1.2 does not enable telemetry unless a user chooses to activate it.",
+        "sha256": "1cf4c1dbcee37babdc4c9b0f7580b5e2004b1d741aacda596d1946db142ecf85"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.9919604659080505,
+          "entailment": 0.0025780557189136744,
+          "neutral": 0.005461438093334436
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9934408068656921,
+          "entailment": 0.0012877507833763957,
+          "neutral": 0.005271494388580322
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-kestrel-main",
+    "split": "heldout",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-kestrel-a",
+      "fiction-kestrel-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "4f21be8c765b597ac97d",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "pixel workshop",
+        "kestrel studio"
+      ],
+      "left": {
+        "passage_id": "fiction-kestrel-a:c0000",
+        "document_id": "fiction-kestrel-a",
+        "title": "Fictional report: Kestrel Studio A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1012,
+        "text": "Kestrel Studio bought Pixel Workshop on 2025-09-03. The report records the stated result and gives no further operational details.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. This entry appears in the daily project bulletin.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The archive preserves this account for reference.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The report records the stated result and gives no further operational details.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. This entry appears in the daily project bulletin.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The archive preserves this account for reference.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The report records the stated result and gives no further operational details.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. This entry appears in the daily project bulletin.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The archive preserves this account for reference.",
+        "sha256": "84166e09bebc232d82439fb28641c4a024ae770e425b575d818545c4365df197"
+      },
+      "right": {
+        "passage_id": "fiction-kestrel-b:c0000",
+        "document_id": "fiction-kestrel-b",
+        "title": "Fictional report: Kestrel Studio B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 88,
+        "text": "Pixel Workshop became part of Kestrel Studio through a purchase completed on 2025-09-03.",
+        "sha256": "f369ec26c8e4d676bc37917442f90042541401fda6b72a6568c8faa5b6a9e2d4"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0019826102070510387,
+          "entailment": 0.9836845397949219,
+          "neutral": 0.014332842081785202
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.0032143499702215195,
+          "entailment": 0.9947242140769958,
+          "neutral": 0.0020614357199519873
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-kestrel-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-kestrel-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-birch-main",
+    "split": "development",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-birch-a",
+      "fiction-birch-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "c0b74e6558f7046a5d0d",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "birch logistics",
+        "cedar freight"
+      ],
+      "left": {
+        "passage_id": "fiction-birch-a:c0000",
+        "document_id": "fiction-birch-a",
+        "title": "Fictional report: Birch Logistics A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1030,
+        "text": "Birch Logistics acquired Cedar Freight on 2025-03-12. The report records the stated result and gives no further operational details.\n\nBirch Logistics acquired Cedar Freight on 2025-03-12. This entry appears in the daily project bulletin.\n\nBirch Logistics acquired Cedar Freight on 2025-03-12. The archive preserves this account for reference.\n\nBirch Logistics acquired Cedar Freight on 2025-03-12. The report records the stated result and gives no further operational details.\n\nBirch Logistics acquired Cedar Freight on 2025-03-12. This entry appears in the daily project bulletin.\n\nBirch Logistics acquired Cedar Freight on 2025-03-12. The archive preserves this account for reference.\n\nBirch Logistics acquired Cedar Freight on 2025-03-12. The report records the stated result and gives no further operational details.\n\nBirch Logistics acquired Cedar Freight on 2025-03-12. This entry appears in the daily project bulletin.\n\nBirch Logistics acquired Cedar Freight on 2025-03-12. The archive preserves this account for reference.",
+        "sha256": "97d87e0eb7b2b11360f7e5f92849625e3cd502ce8ffa4ae9d0e5f941522b7459"
+      },
+      "right": {
+        "passage_id": "fiction-birch-b:c0000",
+        "document_id": "fiction-birch-b",
+        "title": "Fictional report: Birch Logistics B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 61,
+        "text": "Cedar Freight was purchased by Birch Logistics on 2025-03-12.",
+        "sha256": "82db91a91159ace0366c5e9db61896c03d1ba37717ce9fff24c6d834cab24b7b"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0016339108115062118,
+          "entailment": 0.9916519522666931,
+          "neutral": 0.006714035291224718
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.0004148213774897158,
+          "entailment": 0.9987471103668213,
+          "neutral": 0.0008380225044675171
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-birch-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-birch-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "public-q05",
+    "split": "public_check",
+    "gold": "refuted",
+    "expected_documents": [
+      "public-osiris-a",
+      "public-osiris-b"
+    ],
+    "expected_relation": "joint_refutation",
+    "connection": {
+      "id": "343f4b6d29ac1f3b8a1e",
+      "relation": "joint_refutation",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as contradicting the supplied statement.",
+      "shared_entities": [
+        "rex"
+      ],
+      "left": {
+        "passage_id": "public-osiris-b:c0000",
+        "document_id": "public-osiris-b",
+        "title": "OSIRIS-REx sample mass announced",
+        "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/",
+        "published": "2024-02-15",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 259,
+        "text": "NASA announced that the OSIRIS-REx sample from asteroid Bennu had a total mass of 121.6 grams. The sample returned to Earth on September 24, 2023. The mission's minimum required sample mass was 60 grams, and the final collected mass exceeded that requirement.",
+        "sha256": "a6d7a77973684ea2cc77a8a8918a2e2fa5e5539134e427b1936020787bda2d09"
+      },
+      "right": {
+        "passage_id": "public-osiris-a:c0000",
+        "document_id": "public-osiris-a",
+        "title": "OSIRIS-REx capsule reaches Utah",
+        "url": "https://www.nasa.gov/news-release/nasas-first-asteroid-sample-has-landed-now-secure-in-clean-room/",
+        "published": "2023-09-24",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 248,
+        "text": "The OSIRIS-REx mission returned rocks and dust collected from asteroid Bennu to Earth. Its sample capsule landed at the Utah Test and Training Range on September 24, 2023. The capsule was moved to a temporary clean room within about ninety minutes.",
+        "sha256": "47613cf95defe55acc06b78bae826c2c2db4177918603784542a370630fcd85a"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.970737874507904,
+          "entailment": 0.00387971056625247,
+          "neutral": 0.02538250759243965
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9907896518707275,
+          "entailment": 0.0017611868679523468,
+          "neutral": 0.0074491254054009914
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2023-09-24",
+          "document_id": "public-osiris-a"
+        },
+        {
+          "publication_day": "2024-02-15",
+          "document_id": "public-osiris-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-mira-main",
+    "split": "development",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-mira-a",
+      "fiction-mira-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "6ec233805ba65adf148b",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "mira foundation"
+      ],
+      "left": {
+        "passage_id": "fiction-mira-b:c0000",
+        "document_id": "fiction-mira-b",
+        "title": "Fictional report: Mira Foundation B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 70,
+        "text": "Elena Voss stepped down as president of Mira Foundation on 2025-05-06.",
+        "sha256": "9b7661c6438fa48f205fa6c60508cefb2d179a28aee759cffa89fbb38cc1c393"
+      },
+      "right": {
+        "passage_id": "fiction-mira-c:c0000",
+        "document_id": "fiction-mira-c",
+        "title": "Fictional report: Mira Foundation C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 109,
+        "text": "Mira Foundation employees said they might resign if the board rejected their petition. They had not resigned.",
+        "sha256": "601557b8757ac17d89762a2eed1970647a2dc1485216adcb1f02e478fb24e54c"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0010798441944643855,
+          "entailment": 0.9945857524871826,
+          "neutral": 0.004334316588938236
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9937146306037903,
+          "entailment": 4.6369750634767115e-05,
+          "neutral": 0.006239000242203474
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-mira-c"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-mira-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": false
+  },
+  {
+    "question_id": "fiction-lumen-main",
+    "split": "heldout",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-lumen-a",
+      "fiction-lumen-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "3a1ba37d51657e478864",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "lumen telescope"
+      ],
+      "left": {
+        "passage_id": "fiction-lumen-a:c0000",
+        "document_id": "fiction-lumen-a",
+        "title": "Fictional report: Lumen Telescope A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1048,
+        "text": "Lumen Telescope recorded its first image on 2025-08-14. The report records the stated result and gives no further operational details.\n\nLumen Telescope recorded its first image on 2025-08-14. This entry appears in the daily project bulletin.\n\nLumen Telescope recorded its first image on 2025-08-14. The archive preserves this account for reference.\n\nLumen Telescope recorded its first image on 2025-08-14. The report records the stated result and gives no further operational details.\n\nLumen Telescope recorded its first image on 2025-08-14. This entry appears in the daily project bulletin.\n\nLumen Telescope recorded its first image on 2025-08-14. The archive preserves this account for reference.\n\nLumen Telescope recorded its first image on 2025-08-14. The report records the stated result and gives no further operational details.\n\nLumen Telescope recorded its first image on 2025-08-14. This entry appears in the daily project bulletin.\n\nLumen Telescope recorded its first image on 2025-08-14. The archive preserves this account for reference.",
+        "sha256": "9fad4446eff654f1292397d62b2ca3bce8b290fdbd84af027b230bc4dd0a4a41"
+      },
+      "right": {
+        "passage_id": "fiction-lumen-b:c0000",
+        "document_id": "fiction-lumen-b",
+        "title": "Fictional report: Lumen Telescope B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 64,
+        "text": "The first image from Lumen Telescope was captured on 2025-08-14.",
+        "sha256": "e05c5b206ba0c22a09fb355719fcf4ae702d022cdd5ea4665494b10bfe16b651"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.002282173605635762,
+          "entailment": 0.984514594078064,
+          "neutral": 0.013203201815485954
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.00019000623433385044,
+          "entailment": 0.9988077878952026,
+          "neutral": 0.0010022369679063559
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-lumen-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-lumen-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-tern-main",
+    "split": "heldout",
+    "gold": "refuted",
+    "expected_documents": [
+      "fiction-tern-a",
+      "fiction-tern-b"
+    ],
+    "expected_relation": "joint_refutation",
+    "connection": {
+      "id": "12150f0e266b826190ba",
+      "relation": "joint_refutation",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as contradicting the supplied statement.",
+      "shared_entities": [
+        "ternapp"
+      ],
+      "left": {
+        "passage_id": "fiction-tern-b:c0000",
+        "document_id": "fiction-tern-b",
+        "title": "Fictional report: TernApp B",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 96,
+        "text": "Users of TernApp must explicitly turn on backup encryption; the default backups are unencrypted.",
+        "sha256": "833ad4346e1fc0ac7405bcae9813f4822b5f67d9e8a7ef0d448e8331a144c722"
+      },
+      "right": {
+        "passage_id": "fiction-tern-c:c0000",
+        "document_id": "fiction-tern-c",
+        "title": "Fictional report: TernApp C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 40,
+        "text": "TernApp version 3 added a calendar view.",
+        "sha256": "5116ed886559a18728e14bce232e08a85398e5b6b9c6e8c2e2b1b6398f1eb3ac"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.9849381446838379,
+          "entailment": 0.011034108698368073,
+          "neutral": 0.004027743823826313
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9730700254440308,
+          "entailment": 0.00012204914673930034,
+          "neutral": 0.026807937771081924
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": false
+  },
+  {
+    "question_id": "public-q08",
+    "split": "public_check",
+    "gold": "refuted",
+    "expected_documents": [
+      "public-ingenuity-a",
+      "public-ingenuity-b"
+    ],
+    "expected_relation": "joint_refutation",
+    "connection": {
+      "id": "445be56f52758116a36d",
+      "relation": "joint_refutation",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as contradicting the supplied statement.",
+      "shared_entities": [],
+      "left": {
+        "passage_id": "public-ingenuity-a:c0000",
+        "document_id": "public-ingenuity-a",
+        "title": "Ingenuity mission ends after 72 flights",
+        "url": "https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/",
+        "published": "2024-01-25",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 244,
+        "text": "Ingenuity completed 72 flights on Mars before the mission ended. Rotor damage during the January 18, 2024 flight left the helicopter unable to fly again. Ingenuity had originally been intended to make up to five test flights during thirty days.",
+        "sha256": "ae0946184cd804e572514f49ed249e63dd4b90ed9408bfecea52491add1d1f33"
+      },
+      "right": {
+        "passage_id": "public-ingenuity-b:c0000",
+        "document_id": "public-ingenuity-b",
+        "title": "Ingenuity flight record",
+        "url": "https://science.nasa.gov/resource/ingenuity-mars-helicopter-by-the-numbers/",
+        "published": "2024-01-25",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 255,
+        "text": "NASA listed 72 completed flights for Ingenuity on Mars. The helicopter spent more than 128 minutes flying and traveled about 11 miles in total. Ingenuity arrived at Mars attached to Perseverance on February 18, 2021 and helped scout terrain for the rover.",
+        "sha256": "3b5a6de61ee466761c607f0053a818c0a94099ae2cb08e599e1a909471df8e98"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.9971242547035217,
+          "entailment": 0.0009845984168350697,
+          "neutral": 0.0018911455990746617
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.99967360496521,
+          "entailment": 0.00012710568262264132,
+          "neutral": 0.0001992613251786679
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "public-q04",
+    "split": "public_check",
+    "gold": "supported",
+    "expected_documents": [
+      "public-osiris-a",
+      "public-osiris-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "42b7a7b9715d2301bacc",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "rex"
+      ],
+      "left": {
+        "passage_id": "public-osiris-b:c0000",
+        "document_id": "public-osiris-b",
+        "title": "OSIRIS-REx sample mass announced",
+        "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/",
+        "published": "2024-02-15",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 259,
+        "text": "NASA announced that the OSIRIS-REx sample from asteroid Bennu had a total mass of 121.6 grams. The sample returned to Earth on September 24, 2023. The mission's minimum required sample mass was 60 grams, and the final collected mass exceeded that requirement.",
+        "sha256": "a6d7a77973684ea2cc77a8a8918a2e2fa5e5539134e427b1936020787bda2d09"
+      },
+      "right": {
+        "passage_id": "public-osiris-a:c0000",
+        "document_id": "public-osiris-a",
+        "title": "OSIRIS-REx capsule reaches Utah",
+        "url": "https://www.nasa.gov/news-release/nasas-first-asteroid-sample-has-landed-now-secure-in-clean-room/",
+        "published": "2023-09-24",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 248,
+        "text": "The OSIRIS-REx mission returned rocks and dust collected from asteroid Bennu to Earth. Its sample capsule landed at the Utah Test and Training Range on September 24, 2023. The capsule was moved to a temporary clean room within about ninety minutes.",
+        "sha256": "47613cf95defe55acc06b78bae826c2c2db4177918603784542a370630fcd85a"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0015959982993081212,
+          "entailment": 0.989648699760437,
+          "neutral": 0.008755338378250599
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.00045732560101896524,
+          "entailment": 0.9958838820457458,
+          "neutral": 0.0036588090006262064
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2023-09-24",
+          "document_id": "public-osiris-a"
+        },
+        {
+          "publication_day": "2024-02-15",
+          "document_id": "public-osiris-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-elara-main",
+    "split": "heldout",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-elara-a",
+      "fiction-elara-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "5fafea177b24595b12cc",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "elara systems",
+        "noor patel"
+      ],
+      "left": {
+        "passage_id": "fiction-elara-a:c0001",
+        "document_id": "fiction-elara-a",
+        "title": "Fictional report: Elara Systems A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 941,
+        "end": 1851,
+        "text": "Noor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The archive preserves this account for reference.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The report records the stated result and gives no further operational details.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The archive preserves this account for reference.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The report records the stated result and gives no further operational details.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.",
+        "sha256": "c9f137b18c51f15a9aa02a953290e025192f6d350b3060f720a1f5362480baec"
+      },
+      "right": {
+        "passage_id": "fiction-elara-b:c0000",
+        "document_id": "fiction-elara-b",
+        "title": "Fictional report: Elara Systems B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 83,
+        "text": "Elara Systems announced that chief executive Noor Patel stepped down on 2025-10-02.",
+        "sha256": "30ed60d76d71eb66b1174f27fd49247461a7d3e9484703124eff32ff49d6a537"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0034669265151023865,
+          "entailment": 0.9820883870124817,
+          "neutral": 0.014444700442254543
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.0003720646782312542,
+          "entailment": 0.9977085590362549,
+          "neutral": 0.0019194157794117928
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-elara-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-elara-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-elara-main",
+    "split": "heldout",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-elara-a",
+      "fiction-elara-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "ff9f9cc6139a42d0149d",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "elara systems"
+      ],
+      "left": {
+        "passage_id": "fiction-elara-a:c0001",
+        "document_id": "fiction-elara-a",
+        "title": "Fictional report: Elara Systems A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 941,
+        "end": 1851,
+        "text": "Noor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The archive preserves this account for reference.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The report records the stated result and gives no further operational details.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The archive preserves this account for reference.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The report records the stated result and gives no further operational details.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.",
+        "sha256": "c9f137b18c51f15a9aa02a953290e025192f6d350b3060f720a1f5362480baec"
+      },
+      "right": {
+        "passage_id": "fiction-elara-c:c0000",
+        "document_id": "fiction-elara-c",
+        "title": "Fictional report: Elara Systems C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 87,
+        "text": "Elara Systems staff threatened to resign next month unless their working hours changed.",
+        "sha256": "9da408700c3b0ec37dd7600e8eb65b73e4cc579d30548d2b67bee361e166fe35"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0034669265151023865,
+          "entailment": 0.9820883870124817,
+          "neutral": 0.014444700442254543
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9733009338378906,
+          "entailment": 4.280704524717294e-05,
+          "neutral": 0.026656290516257286
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": false
+  },
+  {
+    "question_id": "fiction-juniper-main",
+    "split": "heldout",
+    "gold": "conflicting",
+    "expected_documents": [
+      "fiction-juniper-a",
+      "fiction-juniper-b"
+    ],
+    "expected_relation": "conflicting_accounts",
+    "connection": {
+      "id": "2ade8a8e51ab722daa3d",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "the juniper sensor"
+      ],
+      "left": {
+        "passage_id": "fiction-juniper-a:c0001",
+        "document_id": "fiction-juniper-a",
+        "title": "Fictional report: Juniper Sensor A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 906,
+        "end": 1781,
+        "text": "The Juniper Sensor field test achieved an accuracy of 93 percent. This entry appears in the daily project bulletin.\n\nThe Juniper Sensor field test achieved an accuracy of 93 percent. The archive preserves this account for reference.\n\nThe Juniper Sensor field test achieved an accuracy of 93 percent. The report records the stated result and gives no further operational details.\n\nThe Juniper Sensor field test achieved an accuracy of 93 percent. This entry appears in the daily project bulletin.\n\nThe Juniper Sensor field test achieved an accuracy of 93 percent. The archive preserves this account for reference.\n\nThe Juniper Sensor field test achieved an accuracy of 93 percent. The report records the stated result and gives no further operational details.\n\nThe Juniper Sensor field test achieved an accuracy of 93 percent. This entry appears in the daily project bulletin.",
+        "sha256": "ccfda83a1cf0bf8fc68d7d9d6addd09b2bba1c2b6b4694aeeef6a89ddd8f95e4"
+      },
+      "right": {
+        "passage_id": "fiction-juniper-b:c0000",
+        "document_id": "fiction-juniper-b",
+        "title": "Fictional report: Juniper Sensor B",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 81,
+        "text": "The Juniper Sensor field test achieved an accuracy of 83 percent, not 93 percent.",
+        "sha256": "033504952b5533fc6b2753c5f017fd976fc9bd14c36209d67f74abfba7eb35f3"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0017940712859854102,
+          "entailment": 0.9856977462768555,
+          "neutral": 0.012508177198469639
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.992790937423706,
+          "entailment": 0.0036828569136559963,
+          "neutral": 0.0035262368619441986
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "public-q02",
+    "split": "public_check",
+    "gold": "refuted",
+    "expected_documents": [
+      "public-dart-a",
+      "public-dart-b"
+    ],
+    "expected_relation": "joint_refutation",
+    "connection": {
+      "id": "d4ad3b209b35f5dda1f8",
+      "relation": "joint_refutation",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as contradicting the supplied statement.",
+      "shared_entities": [
+        "dart"
+      ],
+      "left": {
+        "passage_id": "public-dart-b:c0000",
+        "document_id": "public-dart-b",
+        "title": "DART imagery confirms changed orbit",
+        "url": "https://www.nasa.gov/solar-system/nasa-dart-imagery-shows-changed-orbit-of-target-asteroid/",
+        "published": "2022-10-11",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 258,
+        "text": "NASA's analysis of observations after DART hit Dimorphos found that the impact changed the asteroid's orbit. The collision occurred on September 26, 2022. Images from the accompanying LICIACube spacecraft showed material escaping from Dimorphos after impact.",
+        "sha256": "c3f0070a72972241a63557ecaa7e8a5c27c4526d27f1b143c08676347d866f28"
+      },
+      "right": {
+        "passage_id": "public-dart-a:c0000",
+        "document_id": "public-dart-a",
+        "title": "DART impact changes Dimorphos orbit",
+        "url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+        "published": "2022-10-11",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 230,
+        "text": "NASA reported that DART struck Dimorphos on September 26, 2022. Measurements announced on October 11 showed that the impact shortened Dimorphos's orbit around Didymos by 32 minutes, from 11 hours 55 minutes to 11 hours 23 minutes.",
+        "sha256": "9aea59a16ae087508f25667aa7d3bf690e987490df35292490d587dcbd5f8103"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.9977268576622009,
+          "entailment": 0.0005575324175879359,
+          "neutral": 0.0017156029352918267
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9995973706245422,
+          "entailment": 0.00016049836995080113,
+          "neutral": 0.0002421810495434329
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-mira-main",
+    "split": "development",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-mira-a",
+      "fiction-mira-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "27201f58849458c7fe51",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "elena voss",
+        "mira foundation"
+      ],
+      "left": {
+        "passage_id": "fiction-mira-a:c0000",
+        "document_id": "fiction-mira-a",
+        "title": "Fictional report: Mira Foundation A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1093,
+        "text": "Mira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.",
+        "sha256": "61cc0ba0f9907b458722faa8c3fa6963e0652676974a39b8edd40d45914fb13d"
+      },
+      "right": {
+        "passage_id": "fiction-mira-b:c0000",
+        "document_id": "fiction-mira-b",
+        "title": "Fictional report: Mira Foundation B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 70,
+        "text": "Elena Voss stepped down as president of Mira Foundation on 2025-05-06.",
+        "sha256": "9b7661c6438fa48f205fa6c60508cefb2d179a28aee759cffa89fbb38cc1c393"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0005945723969489336,
+          "entailment": 0.9930741786956787,
+          "neutral": 0.006331242620944977
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.0010798441944643855,
+          "entailment": 0.9945857524871826,
+          "neutral": 0.004334316588938236
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-mira-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-mira-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-river-main",
+    "split": "development",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-river-a",
+      "fiction-river-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "e7b9642250529df88607",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "river bridge"
+      ],
+      "left": {
+        "passage_id": "fiction-river-a:c0000",
+        "document_id": "fiction-river-a",
+        "title": "Fictional report: River Bridge A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 989,
+        "text": "River Bridge reopened to traffic on 2025-04-20 after repairs. The report records the stated result and gives no further operational details.\n\nRiver Bridge reopened to traffic on 2025-04-20 after repairs. This entry appears in the daily project bulletin.\n\nRiver Bridge reopened to traffic on 2025-04-20 after repairs. The archive preserves this account for reference.\n\nRiver Bridge reopened to traffic on 2025-04-20 after repairs. The report records the stated result and gives no further operational details.\n\nRiver Bridge reopened to traffic on 2025-04-20 after repairs. This entry appears in the daily project bulletin.\n\nRiver Bridge reopened to traffic on 2025-04-20 after repairs. The archive preserves this account for reference.\n\nRiver Bridge reopened to traffic on 2025-04-20 after repairs. The report records the stated result and gives no further operational details.\n\nRiver Bridge reopened to traffic on 2025-04-20 after repairs. This entry appears in the daily project bulletin.",
+        "sha256": "23b660ccf5878c68371c0d8c93398c4ec1d189966ecec1a2b514a22dd080869a"
+      },
+      "right": {
+        "passage_id": "fiction-river-b:c0000",
+        "document_id": "fiction-river-b",
+        "title": "Fictional report: River Bridge B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 78,
+        "text": "Traffic returned to River Bridge on 2025-04-20 when repair work was completed.",
+        "sha256": "26a1e7022ca4ea6dc17dfa235f086c3b452bfea7f70e88e992304cf539dc4684"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0031689361203461885,
+          "entailment": 0.9784390330314636,
+          "neutral": 0.018392039462924004
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.00044359368621371686,
+          "entailment": 0.9898159503936768,
+          "neutral": 0.00974052120000124
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-river-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-river-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-delta-main",
+    "split": "development",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-delta-a",
+      "fiction-delta-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "0b34dbfbfbc43b3657d9",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "delta freight"
+      ],
+      "left": {
+        "passage_id": "fiction-delta-a:c0000",
+        "document_id": "fiction-delta-a",
+        "title": "Fictional report: Delta Freight A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1005,
+        "text": "Delta Freight delivered the Atlas cargo shipment on 2025-05-10. The report records the stated result and gives no further operational details.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. This entry appears in the daily project bulletin.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. The archive preserves this account for reference.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. The report records the stated result and gives no further operational details.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. This entry appears in the daily project bulletin.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. The archive preserves this account for reference.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. The report records the stated result and gives no further operational details.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. This entry appears in the daily project bulletin.",
+        "sha256": "698bf1238c9afc6a3e6200969d7192e07a76cdfe104b0a1233c829ba550ee45e"
+      },
+      "right": {
+        "passage_id": "fiction-delta-c:c0000",
+        "document_id": "fiction-delta-c",
+        "title": "Fictional report: Delta Freight C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 85,
+        "text": "Atlas Computing released a new server. Delta Freight was not involved in the release.",
+        "sha256": "a53ed7ab2f67e382dd78d27e6708e7c87b42da05aa6276f65a3e5299e40bd072"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.003169307019561529,
+          "entailment": 0.9799314141273499,
+          "neutral": 0.01689920574426651
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9995107650756836,
+          "entailment": 2.2079886548453942e-05,
+          "neutral": 0.00046716094948351383
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": false
+  },
+  {
+    "question_id": "fiction-mira-main",
+    "split": "development",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-mira-a",
+      "fiction-mira-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "a1624a0bd2030a8c83fc",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "mira foundation"
+      ],
+      "left": {
+        "passage_id": "fiction-mira-a:c0000",
+        "document_id": "fiction-mira-a",
+        "title": "Fictional report: Mira Foundation A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1093,
+        "text": "Mira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.",
+        "sha256": "61cc0ba0f9907b458722faa8c3fa6963e0652676974a39b8edd40d45914fb13d"
+      },
+      "right": {
+        "passage_id": "fiction-mira-c:c0000",
+        "document_id": "fiction-mira-c",
+        "title": "Fictional report: Mira Foundation C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 109,
+        "text": "Mira Foundation employees said they might resign if the board rejected their petition. They had not resigned.",
+        "sha256": "601557b8757ac17d89762a2eed1970647a2dc1485216adcb1f02e478fb24e54c"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0005945723969489336,
+          "entailment": 0.9930741786956787,
+          "neutral": 0.006331242620944977
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9937146306037903,
+          "entailment": 4.6369750634767115e-05,
+          "neutral": 0.006239000242203474
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": false
+  },
+  {
+    "question_id": "public-q01",
+    "split": "public_check",
+    "gold": "supported",
+    "expected_documents": [
+      "public-dart-a",
+      "public-dart-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "9eda346569f45556b4e2",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "dart"
+      ],
+      "left": {
+        "passage_id": "public-dart-b:c0000",
+        "document_id": "public-dart-b",
+        "title": "DART imagery confirms changed orbit",
+        "url": "https://www.nasa.gov/solar-system/nasa-dart-imagery-shows-changed-orbit-of-target-asteroid/",
+        "published": "2022-10-11",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 258,
+        "text": "NASA's analysis of observations after DART hit Dimorphos found that the impact changed the asteroid's orbit. The collision occurred on September 26, 2022. Images from the accompanying LICIACube spacecraft showed material escaping from Dimorphos after impact.",
+        "sha256": "c3f0070a72972241a63557ecaa7e8a5c27c4526d27f1b143c08676347d866f28"
+      },
+      "right": {
+        "passage_id": "public-dart-a:c0000",
+        "document_id": "public-dart-a",
+        "title": "DART impact changes Dimorphos orbit",
+        "url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+        "published": "2022-10-11",
+        "source_type": "source_derived_note",
+        "start": 0,
+        "end": 230,
+        "text": "NASA reported that DART struck Dimorphos on September 26, 2022. Measurements announced on October 11 showed that the impact shortened Dimorphos's orbit around Didymos by 32 minutes, from 11 hours 55 minutes to 11 hours 23 minutes.",
+        "sha256": "9aea59a16ae087508f25667aa7d3bf690e987490df35292490d587dcbd5f8103"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0006050836527720094,
+          "entailment": 0.9941270351409912,
+          "neutral": 0.005267861299216747
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.00045333002344705164,
+          "entailment": 0.9959327578544617,
+          "neutral": 0.003613998182117939
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-delta-main",
+    "split": "development",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-delta-a",
+      "fiction-delta-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "3d64d9887c6b2ee664f8",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "delta freight"
+      ],
+      "left": {
+        "passage_id": "fiction-delta-a:c0000",
+        "document_id": "fiction-delta-a",
+        "title": "Fictional report: Delta Freight A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1005,
+        "text": "Delta Freight delivered the Atlas cargo shipment on 2025-05-10. The report records the stated result and gives no further operational details.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. This entry appears in the daily project bulletin.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. The archive preserves this account for reference.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. The report records the stated result and gives no further operational details.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. This entry appears in the daily project bulletin.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. The archive preserves this account for reference.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. The report records the stated result and gives no further operational details.\n\nDelta Freight delivered the Atlas cargo shipment on 2025-05-10. This entry appears in the daily project bulletin.",
+        "sha256": "698bf1238c9afc6a3e6200969d7192e07a76cdfe104b0a1233c829ba550ee45e"
+      },
+      "right": {
+        "passage_id": "fiction-delta-b:c0000",
+        "document_id": "fiction-delta-b",
+        "title": "Fictional report: Delta Freight B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 85,
+        "text": "The Atlas shipment reached its destination on 2025-05-10, delivered by Delta Freight.",
+        "sha256": "59571550b7c4ed430b486f3f1a5ece76c846a29add836485674755fb86246a83"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.003169307019561529,
+          "entailment": 0.9799314141273499,
+          "neutral": 0.01689920574426651
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.00016543832316529006,
+          "entailment": 0.9985285997390747,
+          "neutral": 0.0013058892218396068
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-delta-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-delta-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-northbank-main",
+    "split": "development",
+    "gold": "conflicting",
+    "expected_documents": [
+      "fiction-northbank-a",
+      "fiction-northbank-b"
+    ],
+    "expected_relation": "conflicting_accounts",
+    "connection": {
+      "id": "80c65ab85f412999b70a",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "northbank council"
+      ],
+      "left": {
+        "passage_id": "fiction-northbank-a:c0000",
+        "document_id": "fiction-northbank-a",
+        "title": "Fictional report: Northbank Council A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1102,
+        "text": "Northbank Council lifted the water restriction on 2025-07-09. The report records the stated result and gives no further operational details.\n\nNorthbank Council lifted the water restriction on 2025-07-09. This entry appears in the daily project bulletin.\n\nNorthbank Council lifted the water restriction on 2025-07-09. The archive preserves this account for reference.\n\nNorthbank Council lifted the water restriction on 2025-07-09. The report records the stated result and gives no further operational details.\n\nNorthbank Council lifted the water restriction on 2025-07-09. This entry appears in the daily project bulletin.\n\nNorthbank Council lifted the water restriction on 2025-07-09. The archive preserves this account for reference.\n\nNorthbank Council lifted the water restriction on 2025-07-09. The report records the stated result and gives no further operational details.\n\nNorthbank Council lifted the water restriction on 2025-07-09. This entry appears in the daily project bulletin.\n\nNorthbank Council lifted the water restriction on 2025-07-09. The archive preserves this account for reference.",
+        "sha256": "b3bf633420566fdab8bd06c3bbda528a305658982a90d5624f61f44bf286098d"
+      },
+      "right": {
+        "passage_id": "fiction-northbank-b:c0000",
+        "document_id": "fiction-northbank-b",
+        "title": "Fictional report: Northbank Council B",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 102,
+        "text": "Northbank Council did not lift the water restriction on 2025-07-09; the restriction remained in force.",
+        "sha256": "23fa8aeb7b9b19b4a5ccb61587dd776702f3a983d1cc71616325ded381aa5adf"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.002076305914670229,
+          "entailment": 0.9837221503257751,
+          "neutral": 0.014201442711055279
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9993756413459778,
+          "entailment": 0.00035283248871564865,
+          "neutral": 0.0002715025038924068
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-ashport-main",
+    "split": "heldout",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-ashport-a",
+      "fiction-ashport-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "17ab016569af94b82dfc",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "ashport station"
+      ],
+      "left": {
+        "passage_id": "fiction-ashport-a:c0000",
+        "document_id": "fiction-ashport-a",
+        "title": "Fictional report: Ashport Station A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1156,
+        "text": "Ashport Station completed its accessibility retrofit on 2025-02-18. The report records the stated result and gives no further operational details.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. This entry appears in the daily project bulletin.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The archive preserves this account for reference.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The report records the stated result and gives no further operational details.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. This entry appears in the daily project bulletin.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The archive preserves this account for reference.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The report records the stated result and gives no further operational details.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. This entry appears in the daily project bulletin.\n\nAshport Station completed its accessibility retrofit on 2025-02-18. The archive preserves this account for reference.",
+        "sha256": "4f4ee0a6d42c0f146c412e4e1715446d88e33c89ecff046b0995dcf977f0dee4"
+      },
+      "right": {
+        "passage_id": "fiction-ashport-b:c0000",
+        "document_id": "fiction-ashport-b",
+        "title": "Fictional report: Ashport Station B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 74,
+        "text": "The accessibility upgrades at Ashport Station were finished on 2025-02-18.",
+        "sha256": "3b561148b201192578af660c493e2a7622a37c471e5e8b2d8a69fcee13f7a784"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.004174108151346445,
+          "entailment": 0.9777088761329651,
+          "neutral": 0.018117040395736694
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.00037471900577656925,
+          "entailment": 0.9983254075050354,
+          "neutral": 0.0012998748570680618
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-ashport-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-ashport-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": true
+  },
+  {
+    "question_id": "fiction-kestrel-unknown",
+    "split": "heldout",
+    "gold": "insufficient_evidence",
+    "expected_documents": [],
+    "expected_relation": null,
+    "connection": {
+      "id": "149fb2259c5863b790fe",
+      "relation": "joint_refutation",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as contradicting the supplied statement.",
+      "shared_entities": [
+        "pixel workshop",
+        "kestrel studio"
+      ],
+      "left": {
+        "passage_id": "fiction-kestrel-a:c0000",
+        "document_id": "fiction-kestrel-a",
+        "title": "Fictional report: Kestrel Studio A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1012,
+        "text": "Kestrel Studio bought Pixel Workshop on 2025-09-03. The report records the stated result and gives no further operational details.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. This entry appears in the daily project bulletin.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The archive preserves this account for reference.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The report records the stated result and gives no further operational details.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. This entry appears in the daily project bulletin.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The archive preserves this account for reference.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The report records the stated result and gives no further operational details.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. This entry appears in the daily project bulletin.\n\nKestrel Studio bought Pixel Workshop on 2025-09-03. The archive preserves this account for reference.",
+        "sha256": "84166e09bebc232d82439fb28641c4a024ae770e425b575d818545c4365df197"
+      },
+      "right": {
+        "passage_id": "fiction-kestrel-b:c0000",
+        "document_id": "fiction-kestrel-b",
+        "title": "Fictional report: Kestrel Studio B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 88,
+        "text": "Pixel Workshop became part of Kestrel Studio through a purchase completed on 2025-09-03.",
+        "sha256": "f369ec26c8e4d676bc37917442f90042541401fda6b72a6568c8faa5b6a9e2d4"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.9813098907470703,
+          "entailment": 9.752027835929766e-05,
+          "neutral": 0.01859249547123909
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9994043111801147,
+          "entailment": 1.170647556136828e-05,
+          "neutral": 0.0005839597433805466
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-kestrel-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-kestrel-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": false
+  },
+  {
+    "question_id": "fiction-delta-main",
+    "split": "development",
+    "gold": "supported",
+    "expected_documents": [
+      "fiction-delta-a",
+      "fiction-delta-b"
+    ],
+    "expected_relation": "corroboration",
+    "connection": {
+      "id": "f028583ca77600e4dae0",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "delta freight"
+      ],
+      "left": {
+        "passage_id": "fiction-delta-b:c0000",
+        "document_id": "fiction-delta-b",
+        "title": "Fictional report: Delta Freight B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 85,
+        "text": "The Atlas shipment reached its destination on 2025-05-10, delivered by Delta Freight.",
+        "sha256": "59571550b7c4ed430b486f3f1a5ece76c846a29add836485674755fb86246a83"
+      },
+      "right": {
+        "passage_id": "fiction-delta-c:c0000",
+        "document_id": "fiction-delta-c",
+        "title": "Fictional report: Delta Freight C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 85,
+        "text": "Atlas Computing released a new server. Delta Freight was not involved in the release.",
+        "sha256": "a53ed7ab2f67e382dd78d27e6708e7c87b42da05aa6276f65a3e5299e40bd072"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.00016543832316529006,
+          "entailment": 0.9985285997390747,
+          "neutral": 0.0013058892218396068
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9995107650756836,
+          "entailment": 2.2079886548453942e-05,
+          "neutral": 0.00046716094948351383
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-delta-c"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-delta-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    "label_correct": false
+  }
+]

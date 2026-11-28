@@ -1,0 +1,423 @@
+{
+  "query": "What do the reports say about Mira Foundation?",
+  "claim": "Elena Voss resigned as president of Mira Foundation.",
+  "claim_status": "conflicting",
+  "question_answerability": "not_assessed",
+  "status": "candidates_found",
+  "method": "bm25",
+  "max_per_document": 2,
+  "result_limit": 10,
+  "retrieved": [
+    {
+      "rank": 1,
+      "retrieval_score": 34.45283947991119,
+      "citation": {
+        "passage_id": "fiction-mira-a:c0000",
+        "document_id": "fiction-mira-a",
+        "title": "Fictional report: Mira Foundation A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1093,
+        "text": "Mira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.",
+        "sha256": "61cc0ba0f9907b458722faa8c3fa6963e0652676974a39b8edd40d45914fb13d"
+      },
+      "claim_assessment": {
+        "decision": "supported",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.0005945723969489336,
+          "entailment": 0.9930741786956787,
+          "neutral": 0.006331242620944977
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "retrieval_score": 33.39327651944181,
+      "citation": {
+        "passage_id": "fiction-mira-a:c0001",
+        "document_id": "fiction-mira-a",
+        "title": "Fictional report: Mira Foundation A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 1095,
+        "end": 1711,
+        "text": "Mira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.",
+        "sha256": "36f30f544b12b86ca0931eb2435efeb514dfd9a3822a8ba9069c280697365148"
+      },
+      "claim_assessment": {
+        "decision": "supported",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.00038198335096240044,
+          "entailment": 0.9953861832618713,
+          "neutral": 0.0042318920604884624
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "retrieval_score": 25.108242108728973,
+      "citation": {
+        "passage_id": "fiction-mira-b:c0000",
+        "document_id": "fiction-mira-b",
+        "title": "Fictional report: Mira Foundation B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 70,
+        "text": "Elena Voss stepped down as president of Mira Foundation on 2025-05-06.",
+        "sha256": "9b7661c6438fa48f205fa6c60508cefb2d179a28aee759cffa89fbb38cc1c393"
+      },
+      "claim_assessment": {
+        "decision": "supported",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.0010798441944643855,
+          "entailment": 0.9945857524871826,
+          "neutral": 0.004334316588938236
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "retrieval_score": 13.62051836154393,
+      "citation": {
+        "passage_id": "fiction-mira-c:c0000",
+        "document_id": "fiction-mira-c",
+        "title": "Fictional report: Mira Foundation C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 109,
+        "text": "Mira Foundation employees said they might resign if the board rejected their petition. They had not resigned.",
+        "sha256": "601557b8757ac17d89762a2eed1970647a2dc1485216adcb1f02e478fb24e54c"
+      },
+      "claim_assessment": {
+        "decision": "refuted",
+        "scores": {
+          "assessment": "model_scored",
+          "contradiction": 0.9937146306037903,
+          "entailment": 4.6369750634767115e-05,
+          "neutral": 0.006239000242203474
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "retrieval_score": 5.713552061298223,
+      "citation": {
+        "passage_id": "fiction-helix-a:c0001",
+        "document_id": "fiction-helix-a",
+        "title": "Fictional report: Helix Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 1032,
+        "end": 2033,
+        "text": "Helix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.",
+        "sha256": "b3a807d23c527ab81ffbd9f97ebd2cf7878108bb61edf24353eae1f4afab9309"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "retrieval_score": 5.6618749742536005,
+      "citation": {
+        "passage_id": "fiction-helix-a:c0000",
+        "document_id": "fiction-helix-a",
+        "title": "Fictional report: Helix Laboratory A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1030,
+        "text": "Helix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. This entry appears in the daily project bulletin.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The archive preserves this account for reference.\n\nHelix Laboratory reports that enzyme H4 reduced the assay signal by thirty percent. The report records the stated result and gives no further operational details.",
+        "sha256": "7700f991d34bd86e0d4b0c1621c524bed732d0cec3c89c9d51c3652e706afcee"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "retrieval_score": 5.10920255859302,
+      "citation": {
+        "passage_id": "fiction-helix-b:c0000",
+        "document_id": "fiction-helix-b",
+        "title": "Fictional report: Helix Laboratory B",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 79,
+        "text": "Helix Laboratory reports that enzyme H4 did not reduce the assay signal at all.",
+        "sha256": "ba686d9acc8ff21e07e395dec2dff07ef65684583813f6317a19b9083c40371d"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "retrieval_score": 5.07480521540884,
+      "citation": {
+        "passage_id": "fiction-elara-a:c0001",
+        "document_id": "fiction-elara-a",
+        "title": "Fictional report: Elara Systems A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 941,
+        "end": 1851,
+        "text": "Noor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The archive preserves this account for reference.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The report records the stated result and gives no further operational details.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The archive preserves this account for reference.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The report records the stated result and gives no further operational details.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.",
+        "sha256": "c9f137b18c51f15a9aa02a953290e025192f6d350b3060f720a1f5362480baec"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 9,
+      "retrieval_score": 5.027404851772133,
+      "citation": {
+        "passage_id": "fiction-elara-a:c0000",
+        "document_id": "fiction-elara-a",
+        "title": "Fictional report: Elara Systems A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 939,
+        "text": "Noor Patel resigned as chief executive of Elara Systems on 2025-10-02. The report records the stated result and gives no further operational details.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The archive preserves this account for reference.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The report records the stated result and gives no further operational details.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. This entry appears in the daily project bulletin.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The archive preserves this account for reference.\n\nNoor Patel resigned as chief executive of Elara Systems on 2025-10-02. The report records the stated result and gives no further operational details.",
+        "sha256": "a4d29b18fd7d88876e7530f684ecac096f7517accd3d3210448ab8a8d033755c"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    },
+    {
+      "rank": 10,
+      "retrieval_score": 4.779268150000738,
+      "citation": {
+        "passage_id": "fiction-kestrel-c:c0000",
+        "document_id": "fiction-kestrel-c",
+        "title": "Fictional report: Kestrel Studio C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 64,
+        "text": "Kestrel Wildlife Center held a photography workshop about birds.",
+        "sha256": "f00b447779f0c800480ca18b33d9d85f04ec26d2176e7afb6f8679f2449909e6"
+      },
+      "claim_assessment": {
+        "decision": "insufficient_evidence",
+        "scores": {
+          "assessment": "not_assessed",
+          "reason": "subject_or_lexical_focus_not_established"
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "27201f58849458c7fe51",
+      "relation": "corroboration",
+      "assessment": "model_supported_candidate",
+      "explanation": "Both passages are scored as supporting the supplied statement.",
+      "shared_entities": [
+        "elena voss",
+        "mira foundation"
+      ],
+      "left": {
+        "passage_id": "fiction-mira-a:c0000",
+        "document_id": "fiction-mira-a",
+        "title": "Fictional report: Mira Foundation A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1093,
+        "text": "Mira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.",
+        "sha256": "61cc0ba0f9907b458722faa8c3fa6963e0652676974a39b8edd40d45914fb13d"
+      },
+      "right": {
+        "passage_id": "fiction-mira-b:c0000",
+        "document_id": "fiction-mira-b",
+        "title": "Fictional report: Mira Foundation B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 70,
+        "text": "Elena Voss stepped down as president of Mira Foundation on 2025-05-06.",
+        "sha256": "9b7661c6438fa48f205fa6c60508cefb2d179a28aee759cffa89fbb38cc1c393"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0005945723969489336,
+          "entailment": 0.9930741786956787,
+          "neutral": 0.006331242620944977
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.0010798441944643855,
+          "entailment": 0.9945857524871826,
+          "neutral": 0.004334316588938236
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-mira-a"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-mira-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    {
+      "id": "a1624a0bd2030a8c83fc",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "mira foundation"
+      ],
+      "left": {
+        "passage_id": "fiction-mira-a:c0000",
+        "document_id": "fiction-mira-a",
+        "title": "Fictional report: Mira Foundation A",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 1093,
+        "text": "Mira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The report records the stated result and gives no further operational details.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. This entry appears in the daily project bulletin.\n\nMira Foundation president Elena Voss resigned on 2025-05-06. The archive preserves this account for reference.",
+        "sha256": "61cc0ba0f9907b458722faa8c3fa6963e0652676974a39b8edd40d45914fb13d"
+      },
+      "right": {
+        "passage_id": "fiction-mira-c:c0000",
+        "document_id": "fiction-mira-c",
+        "title": "Fictional report: Mira Foundation C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 109,
+        "text": "Mira Foundation employees said they might resign if the board rejected their petition. They had not resigned.",
+        "sha256": "601557b8757ac17d89762a2eed1970647a2dc1485216adcb1f02e478fb24e54c"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0005945723969489336,
+          "entailment": 0.9930741786956787,
+          "neutral": 0.006331242620944977
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9937146306037903,
+          "entailment": 4.6369750634767115e-05,
+          "neutral": 0.006239000242203474
+        }
+      },
+      "publication_sequence": [],
+      "same_event_established": false,
+      "independent_sources_established": false
+    },
+    {
+      "id": "6ec233805ba65adf148b",
+      "relation": "conflicting_accounts",
+      "assessment": "model_supported_candidate",
+      "explanation": "The passages receive opposing assessments of the same supplied statement. Check dates and scope.",
+      "shared_entities": [
+        "mira foundation"
+      ],
+      "left": {
+        "passage_id": "fiction-mira-b:c0000",
+        "document_id": "fiction-mira-b",
+        "title": "Fictional report: Mira Foundation B",
+        "url": "",
+        "published": "2025-11-21",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 70,
+        "text": "Elena Voss stepped down as president of Mira Foundation on 2025-05-06.",
+        "sha256": "9b7661c6438fa48f205fa6c60508cefb2d179a28aee759cffa89fbb38cc1c393"
+      },
+      "right": {
+        "passage_id": "fiction-mira-c:c0000",
+        "document_id": "fiction-mira-c",
+        "title": "Fictional report: Mira Foundation C",
+        "url": "",
+        "published": "2025-11-20",
+        "source_type": "synthetic_fixture",
+        "start": 0,
+        "end": 109,
+        "text": "Mira Foundation employees said they might resign if the board rejected their petition. They had not resigned.",
+        "sha256": "601557b8757ac17d89762a2eed1970647a2dc1485216adcb1f02e478fb24e54c"
+      },
+      "model_scores": {
+        "left": {
+          "assessment": "model_scored",
+          "contradiction": 0.0010798441944643855,
+          "entailment": 0.9945857524871826,
+          "neutral": 0.004334316588938236
+        },
+        "right": {
+          "assessment": "model_scored",
+          "contradiction": 0.9937146306037903,
+          "entailment": 4.6369750634767115e-05,
+          "neutral": 0.006239000242203474
+        }
+      },
+      "publication_sequence": [
+        {
+          "publication_day": "2025-11-20",
+          "document_id": "fiction-mira-c"
+        },
+        {
+          "publication_day": "2025-11-21",
+          "document_id": "fiction-mira-b"
+        }
+      ],
+      "same_event_established": false,
+      "independent_sources_established": false
+    }
+  ],
+  "wall_seconds": 0.0008283040000378605,
+  "caution": "Model assessments can be wrong. Insufficient evidence describes the retrieved passages, not proof that the entire corpus lacks an answer. Publication order is not event order."
+}
