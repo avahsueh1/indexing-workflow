@@ -23,3 +23,10 @@ jobs:
         if: hashFiles('reports/events/evaluation/predictions.jsonl.gz') != ''
         run: python -m benchmarks.validate_events
 
+
+      - name: Recompute answering model results
+        if: hashFiles('reports/agent_eval/metrics.json') != ''
+        run: python -m benchmarks.validate_agent_eval
+      - name: Check saved Lindo model outputs
+        if: hashFiles('reports/lindo_agent/metrics.json') != ''
+        run: python -m benchmarks.validate_lindo_agent

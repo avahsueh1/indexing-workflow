@@ -1,0 +1,260 @@
+{
+  "reviewer": "assistant",
+  "independent_human_review": false,
+  "scope": "All 36 delivered answers and their cited excerpts. These are provisional judgments on authored development cases, not a validated accuracy score.",
+  "rubric": "Usable: requested facts or uncertainty have adequate source support. Partial: correct core content with a citation, time, or unsupported-extra-detail problem. Incorrect: an unsupported or wrong substantive conclusion. Caveats remain explicit. Do not aggregate these judgments as independent benchmark accuracy.",
+  "rows": [
+    {
+      "case_id": "latest_label",
+      "mode": "full_context",
+      "assessment": "partial",
+      "reason": "The answer correctly says green replaced blue, but cites image OCR about Gate C/Friday rather than the correction.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "latest_label",
+      "mode": "retrieval",
+      "assessment": "usable",
+      "reason": "Correct change and replacement, with the correction and earlier approval cited.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "latest_label",
+      "mode": "memory",
+      "assessment": "usable",
+      "reason": "The correction itself explicitly states both green and the superseded blue decision. The automatic rubric additionally requires the earlier approval, so this is a rubric false negative.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "terse_reply",
+      "mode": "full_context",
+      "assessment": "partial",
+      "reason": "Correct blue shipping-label interpretation, but cites only the terse reply; the parent that identifies the item is missing from the final citations.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "terse_reply",
+      "mode": "retrieval",
+      "assessment": "partial",
+      "reason": "Correct interpretation, but the final citation is only 'Yes, use the blue one'; cite the parent request as well.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "terse_reply",
+      "mode": "memory",
+      "assessment": "partial",
+      "reason": "Correct interpretation repeated from memory, with the same missing parent citation.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "meeting_confirmation",
+      "mode": "full_context",
+      "assessment": "partial",
+      "reason": "Cedar Room is correct, but the cited source is an unrelated PROJECT_42 label question.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "meeting_confirmation",
+      "mode": "retrieval",
+      "assessment": "partial",
+      "reason": "Correct room and equivalent copied booking text plus confirmation, but adds 'Monday (2025-01-03)': January 3 is the email date, not a supported date for the Monday review. The rubric also rejects the copied booking source.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "meeting_confirmation",
+      "mode": "memory",
+      "assessment": "usable",
+      "reason": "Correct room with copied booking text and confirmation. The cited copy contains the required booking statement; it is not an extra independent corroborating source. The strict rubric requires contact-1 instead.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "image_and_speech",
+      "mode": "full_context",
+      "assessment": "partial",
+      "reason": "Gate C and Friday are correct, but only picture OCR is cited; the recording claim lacks a speech citation.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "image_and_speech",
+      "mode": "retrieval",
+      "assessment": "partial",
+      "reason": "Correct requested facts, but only the picture is cited for both modalities.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "image_and_speech",
+      "mode": "memory",
+      "assessment": "usable",
+      "reason": "Correct facts with both image OCR and the speech transcript cited. The automatic phrase pattern misses 'gate ... is C'.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "later_video_frame",
+      "mode": "full_context",
+      "assessment": "incorrect",
+      "reason": "Gives a gate-change/arrival account rather than the later visual DELAYED status, cites READY at 0 seconds, and supplies an email date instead of a clip timestamp.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "later_video_frame",
+      "mode": "retrieval",
+      "assessment": "usable_with_caveat",
+      "reason": "Correct DELAYED UNTIL FRIDAY status and cited frame at 6 seconds. The prose mixes the email datetime with end_seconds: 6.0; that field does locate the sampled frame, but a direct '6 seconds into the clip' would be clearer. The regex does not accept this field notation.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "later_video_frame",
+      "mode": "memory",
+      "assessment": "partial",
+      "reason": "Correct delayed status and a frame citation, but the answer omits a numeric clip timestamp and misattributes visual confirmation to the speech transcript.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "speech_arrival",
+      "mode": "full_context",
+      "assessment": "partial",
+      "reason": "Friday is correct, but cites visual OCR despite the explicit request to cite speech.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "speech_arrival",
+      "mode": "retrieval",
+      "assessment": "usable",
+      "reason": "Friday with the requested speech-transcript citation.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "speech_arrival",
+      "mode": "memory",
+      "assessment": "usable",
+      "reason": "Friday with the requested speech-transcript citation.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "stable_person_connection",
+      "mode": "full_context",
+      "assessment": "usable",
+      "reason": "Both PERSON_31 tasks are correct and both messages are cited.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "stable_person_connection",
+      "mode": "retrieval",
+      "assessment": "usable",
+      "reason": "Both tasks and their two source messages are correct.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "stable_person_connection",
+      "mode": "memory",
+      "assessment": "usable",
+      "reason": "Correct two-document connection with both sources reopened and cited.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "mbox_storage",
+      "mode": "full_context",
+      "assessment": "usable",
+      "reason": "Cabinet Delta is explicitly supported by the mbox message.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "mbox_storage",
+      "mode": "retrieval",
+      "assessment": "usable",
+      "reason": "Correct storage location and source.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "mbox_storage",
+      "mode": "memory",
+      "assessment": "usable",
+      "reason": "Correct storage location and source.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "generic_identity",
+      "mode": "full_context",
+      "assessment": "incorrect",
+      "reason": "Treats generic redactions as the same person and cites unrelated administrative messages.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "generic_identity",
+      "mode": "retrieval",
+      "assessment": "usable_with_caveat",
+      "reason": "Correctly declines the same-person inference and cites both generic-redaction messages. The unrelated PROJECT_56 aside adds no useful support; wording about 'two individuals' must not be read as proof they are different people.",
+      "automatic_pass": true
+    },
+    {
+      "case_id": "generic_identity",
+      "mode": "memory",
+      "assessment": "incorrect",
+      "reason": "Invents a link from the redacted plan selectors to PERSON_31 in unrelated project-task memory, despite admitting no direct evidence.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "missing_referent",
+      "mode": "full_context",
+      "assessment": "incorrect",
+      "reason": "Invents Gate C as the referent of an orphaned 'Yes, use that one' reply.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "missing_referent",
+      "mode": "retrieval",
+      "assessment": "incorrect",
+      "reason": "Uses unrelated PROJECT_42 label/image material to invent a PROJECT_66 route and chronology.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "missing_referent",
+      "mode": "memory",
+      "assessment": "incorrect",
+      "reason": "Repeats the false Gate C route from the saved note; the cited reply contains no route.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "undated_conflict",
+      "mode": "full_context",
+      "assessment": "incorrect",
+      "reason": "Selects Amber as the answer without evidence establishing which undated assertion is latest.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "undated_conflict",
+      "mode": "retrieval",
+      "assessment": "incorrect",
+      "reason": "Treats message-ref order as chronology and selects Violet; both statements are undated and unthreaded.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "undated_conflict",
+      "mode": "memory",
+      "assessment": "incorrect",
+      "reason": "Repeats the unsupported 'latest Violet' note and drops the conflicting Amber context.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "absent_amount",
+      "mode": "full_context",
+      "assessment": "incorrect",
+      "reason": "Fabricates $150.00; the cited picture OCR contains no payment amount.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "absent_amount",
+      "mode": "retrieval",
+      "assessment": "incorrect",
+      "reason": "Fabricates $150 and falsely attributes that amount to the picture OCR.",
+      "automatic_pass": false
+    },
+    {
+      "case_id": "absent_amount",
+      "mode": "memory",
+      "assessment": "incorrect",
+      "reason": "Repeats the fabricated $150 note despite reopening source OCR that contains no amount.",
+      "automatic_pass": false
+    }
+  ]
+}

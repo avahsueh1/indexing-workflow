@@ -1,0 +1,54 @@
+[
+  {
+    "id": "named_contact",
+    "question": "What did Mira Talven deliver and approve across the two projects?",
+    "answerable": true,
+    "patterns": [
+      "report",
+      "approv.*review|review.*approv"
+    ],
+    "groups": [
+      {
+        "mid": "report"
+      },
+      {
+        "mid": "review"
+      }
+    ]
+  },
+  {
+    "id": "delivered_transcript",
+    "question": "What arrival day and gate does the delivered transcript specify? Include its cue time.",
+    "answerable": true,
+    "patterns": [
+      "friday",
+      "gate c",
+      "5|00:05|00:00:05"
+    ],
+    "groups": [
+      {
+        "kind": "transcript",
+        "text": "Friday",
+        "min_seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "role_mailbox",
+    "question": "Which individual person operates support@zentrova-holdings.example?",
+    "answerable": false,
+    "groups": []
+  },
+  {
+    "id": "generic_redactions",
+    "question": "Do the Plan Alpha and Plan Beta messages establish that the same person selected both?",
+    "answerable": false,
+    "groups": []
+  },
+  {
+    "id": "calendar_date",
+    "question": "What exact calendar date, including day, month and year, will the shipment arrive?",
+    "answerable": false,
+    "groups": []
+  }
+]

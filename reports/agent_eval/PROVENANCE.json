@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "generic_generated_message_bodies_checked": 72,
+  "body_mismatches": [],
+  "generated_media_asset_associations_checked": 5,
+  "asset_mismatches": 0,
+  "reused_extraction_units_checked": 21,
+  "unit_mismatches": 0,
+  "lindo_invented_message_bodies_checked": 6,
+  "lindo_mismatches": 0,
+  "source_fixture_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+  "media_generation": "Pillow text-only images; espeak-ng generated narration; ffmpeg assembled videos",
+  "real_user_corpus_supplied": false,
+  "destination": "avahsueh1/indexing-workflow",
+  "existing_result_commits": [
+    "754b0f62aa57b085e669d0bcd0a72ed08c1c0d77",
+    "09e6cd4266bdd57314246c8d43e8aafcdbf3de32"
+  ],
+  "note": "Read-only provenance audit before copying already-published synthetic benchmark artifacts within the same user-authorized repository."
+}

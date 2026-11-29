@@ -31,3 +31,5 @@ VTT (text/vtt) and SRT (application/x-subrip or application/x-srt) attachments b
 ## Validation and remaining work
 
 Ten focused tests cover names across addresses, quoted copies, namespace isolation, alias collisions, roles, date-policy invalidation, raw-video rejection, cue provenance, malformed timestamps and ordinary collections, and a relevant message beyond the bounded contact fallback. The generated demo is a compatibility fixture, not a Lindo export. Actual delivery manifest/receipt schemas, complex aliases, non-Latin cases, omissions and answer accuracy still need an approved real sample. No production compatibility claim follows from synthetic tests.
+
+The [live model integration check](../reports/lindo_agent/RESULTS.md) answered the synthetic-name and transcript questions correctly but made unsupported claims about a role mailbox and generic redactions. These model failures are separate from the passing index/adapter tests.

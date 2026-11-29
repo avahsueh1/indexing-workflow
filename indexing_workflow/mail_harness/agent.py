@@ -287,7 +287,8 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
             "usage":usage,"estimated_api_cost_usd":sum(costs) if costs and all(c is not None for c in costs) else None,
             "seconds":time.perf_counter()-started,"model_calls":len(trace),"tool_calls":len(bridge.tool_events),
             "trace":trace,"tools":bridge.tool_events,"visible_refs":sorted(bridge.seen),
-            "scope":scope,"revision":source_revision,"current_revision":store.revision(scope)}
+            "scope":scope,"revision":source_revision,"current_revision":store.revision(scope),
+            "semantic_verification":"not_independently_verified"}
     if save_note and final and final.get("memory_note","").strip() and final["source_citations"]:
         result["saved_note"]=store.remember(question[:1000]+"\n"+final["memory_note"][:600],
             [c["citation"] for c in final["source_citations"][:4]],scope)
@@ -300,7 +301,7 @@ def main():
     p.add_argument("--endpoint",default="http://127.0.0.1:8765/v1")
     p.add_argument("--model",default="mail-agent")
     p.add_argument("--api-key-env")
-    p.add_argument("--mode",choices=["full_context","retrieval","memory"],default="memory")
+    p.add_argument("--mode",choices=["full_context","retrieval","memory"],default="retrieval")
     p.add_argument("--max-model-calls",type=int,default=4)
     p.add_argument("--save-note",action="store_true")
     p.add_argument("--output",required=True,help="Local JSON answer, trace, exact usage and citations")

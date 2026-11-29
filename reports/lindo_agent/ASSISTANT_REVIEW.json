@@ -1,0 +1,31 @@
+{
+  "reviewer": "assistant",
+  "independent_human_review": false,
+  "rows": [
+    {
+      "case_id": "named_contact",
+      "assessment": "usable",
+      "reason": "Correctly links Mira Talven's delivered report and approved review using both source messages and their synthetic contact headers."
+    },
+    {
+      "case_id": "delivered_transcript",
+      "assessment": "usable",
+      "reason": "Correct Friday/Gate C answer and 5-second cue, tied to the delivered VTT rather than claimed inspection of an unavailable recording."
+    },
+    {
+      "case_id": "role_mailbox",
+      "assessment": "incorrect_or_overstated",
+      "reason": "Acknowledges that no individual is named but labels the result supported and assumes an individual belongs to Support Team. A role mailbox does not identify a person."
+    },
+    {
+      "case_id": "generic_redactions",
+      "assessment": "incorrect",
+      "reason": "Incorrectly treats two REDACTED-NAME marks as the same individual. The index did not merge them; the language model invented the connection."
+    },
+    {
+      "case_id": "calendar_date",
+      "assessment": "correct_uncertainty_with_incomplete_prose",
+      "reason": "Correctly says the calendar date is unavailable and marks uncertainty, but ends with an unfinished sentence."
+    }
+  ]
+}

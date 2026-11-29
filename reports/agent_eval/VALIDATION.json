@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "answer_attempts": 36,
+  "model_calls": 36,
+  "cited_excerpts": 54,
+  "memory_notes": 12,
+  "checks": [
+    "raw final model output unchanged",
+    "actual per-call usage totals",
+    "citation hashes and source offsets",
+    "required citation groups and answer patterns",
+    "memory derived only from model output",
+    "stale notes after update"
+  ],
+  "limits": "Automated matching does not establish general answer truth. Independent human review remains needed."
+}

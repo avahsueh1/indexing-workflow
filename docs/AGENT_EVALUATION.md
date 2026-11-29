@@ -37,6 +37,8 @@ $mailAgentServer = (Get-ChildItem artifacts/agent-runtime/server-win -Recurse -F
 
 The Python client disables model thinking per request. The Windows server instructions use the published official archive; the model evaluation itself ran on Linux. Python agent/store tests also run on Windows.
 
+Retrieval is the CLI default. Memory reuse requires --mode memory, and saving a model note requires --save-note. The small model can make unsupported identity claims even with valid citations; treat its conclusions and saved notes as candidates for review.
+
 With the server running:
 
 ~~~sh
@@ -44,7 +46,7 @@ python -m indexing_workflow.mail_harness.agent --store artifacts/mail-memory --s
 python -m indexing_workflow.mail_harness.agent --store artifacts/mail-memory --scope collection-a --endpoint http://127.0.0.1:8765/v1 --model mail-agent --mode memory --save-note --output artifacts/reusable-answer.json "Which shipping label was approved for PROJECT_42?"
 ~~~
 
-The JSON output includes the answer, source citations, tool calls, model requests/responses, actual prompt/completion token counts, errors and timings. Keep private traces in ignored artifacts/. Unknown or unseen citations fail validation; they are not silently replaced. If the runner observes a collection revision change during inference, it rejects the answer and does not save a note; the completed model call still counts toward usage.
+The JSON output includes the answer, source citations, tool calls, model requests/responses, actual prompt/completion token counts, errors and timings. semantic_verification is not_independently_verified: the model's supported status is its own decision, not a verified fact. Keep private traces in ignored artifacts/. Unknown or unseen citations fail validation; they are not silently replaced. If the runner observes a collection revision change during inference, it rejects the answer and does not save a note; the completed model call still counts toward usage.
 
 The endpoint must support llama.cpp's structured JSON output, seed, chat_template_kwargs and cache_prompt options and return usage counts. Other providers may require an adapter. API-key environment-variable support is available through --api-key-env; do not put a key in the URL. Remote endpoints must use HTTPS. The local text model tested here consumes extracted OCR/transcript text; it does not directly reason over pixels or audio.
 

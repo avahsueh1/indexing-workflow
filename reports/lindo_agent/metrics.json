@@ -1,0 +1,14 @@
+{
+  "scope": "Generated Lindo-shaped fixture; text model, retrieval only, no real export.",
+  "model": "Qwen/Qwen3-1.7B-GGUF",
+  "cases": 5,
+  "messages": 6,
+  "valid_answers": 5,
+  "automatic_pass": 3,
+  "model_calls": 5,
+  "prompt_tokens": 3097,
+  "completion_tokens": 436,
+  "seconds": 72.49733451499998,
+  "citation_integrity": true,
+  "limits": "Pattern/status checks are not entailment judgments; independent human and real-export validation remain pending."
+}
