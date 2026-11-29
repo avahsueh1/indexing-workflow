@@ -1,0 +1,26 @@
+{
+  "text": "{\"action\":\"answer\",\"answer\":\"The launch label is silver.\",\"citations\":[\"E0001\"],\"memory_note\":\"The evidence directly states the color of the launch label.\", \"status\":\"supported\"}",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 43,
+    "prompt_tokens": 321,
+    "total_tokens": 364,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "seconds": 5.517450516000011,
+  "model": "mail-agent",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 321,
+    "prompt_ms": 2567.96,
+    "prompt_per_token_ms": 7.9998753894081,
+    "prompt_per_second": 125.00194707082665,
+    "predicted_n": 43,
+    "predicted_ms": 2946.257,
+    "predicted_per_token_ms": 70.14897619047619,
+    "predicted_per_second": 14.255375549383507
+  },
+  "estimated_api_cost_usd": null
+}
