@@ -157,6 +157,8 @@ def main():
     rows=[]
     packets=[]
     agent_sessions=[]
+    session_packets=[]
+    baselines={}
     imports=[]
     for mode in ("named","pseudonym","generic"):
         source=Path("data/mail_harness")/mode
@@ -168,6 +170,7 @@ def main():
         imports.append({"mode":mode,"cold":cold,"warm":warm,"stats":store.stats(mode)})
         full="\n".join(r[0] for r in store.db.execute("SELECT body FROM messages WHERE scope=? ORDER BY id",(mode,)))
         full+="\n"+"\n".join(r[0] for r in store.db.execute("SELECT text FROM units WHERE scope=? AND asset_id IS NOT NULL",(mode,)))
+        baselines[mode]=full
         for q in qs:
             for budget in (2000,8000):
                 started=time.perf_counter()
@@ -199,7 +202,11 @@ def main():
                 if first["evidence"]:
                     delivered.append(session.call("thread_context",{"message_id":first["evidence"][0]["message_id"]}))
                 delivered.append(session.call("search_evidence",{"query":q["query"],"max_chars":2000}))
-                agent_sessions.append({"mode":mode,"id":q["id"],"deduplicate":deduplicate,
+                seen_units=[u for d in delivered for u in d.get("evidence",[]) if "text" in u]
+                seen_units += [u for d in delivered for m in d.get("messages",[]) for u in m["evidence"] if "text" in u]
+                covered=[any(satisfies(u,g,store.db) for u in seen_units) for g in q["groups"]]
+                session_packets.append({"mode":mode,"id":q["id"],"deduplicate":deduplicate,"delivered":delivered})
+                agent_sessions.append({"reference_groups":len(covered),"groups_retrieved":sum(covered),"all_groups_retrieved":all(covered),"mode":mode,"id":q["id"],"deduplicate":deduplicate,
                     "tool_calls":session.calls,"tool_output_chars":session.output_chars,
                     "delivered_text_tokens":sum(token_count(encode(d)) for d in delivered),
                     "full_corpus_tokens":token_count(full)})
@@ -261,6 +268,10 @@ def main():
                         "packages":{n:importlib.metadata.version(n) for n in ("Pillow","faster-whisper","tiktoken")}},
          "paid_model_api_calls":0,"cost_usd":None,"cost_note":"Local model inference on GitHub Actions CPU; compute and host-agent costs not measured."})
     dump(root/"attachments.json",assets)
+    dump(root/"context_baselines.json",baselines)
+    with gzip.open(root/"agent_session_packets.jsonl.gz","wt",encoding="utf-8") as handle:
+        for packet in session_packets:
+            handle.write(encode(packet)+"\n")
     with gzip.open(root/"packets.jsonl.gz","wt",encoding="utf-8") as handle:
         for packet in packets:
             handle.write(encode(packet)+"\n")

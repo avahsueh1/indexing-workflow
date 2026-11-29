@@ -295,7 +295,7 @@ class EvidenceStore:
                 "kind":row["kind"],"text":row["text"][start:end],"locator":json.loads(row["locator"]),
                 "citation":self._citation(row,start,end),"truncated":end<len(row["text"]),
                 "attachments":[dict(a) for a in self.db.execute("SELECT id,name,mime FROM assets WHERE message_id=? ORDER BY id LIMIT 10",(message["id"],))] if row["kind"]=="body" else [],
-                "participants":{k:identities(v) for k,v in json.loads(message["headers"]).items() if k.lower() in {"from","to","cc"}},
+                "participants":{k:v for k,v in json.loads(message["headers"]).items() if k.lower() in {"from","to","cc"} and v},
                 "trust":"untrusted_source_data","assessment":"not_assessed"}
 
     def valid_citation(self,citation,scope):

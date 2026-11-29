@@ -56,7 +56,7 @@ A JSON export is a list of messages, or one message per JSONL line:
 }
 ~~~
 
-Attachment paths must stay inside the import root. Message IDs, headers and body text are stored as supplied/decoded. Known timezone-aware dates are normalized to UTC; missing or timezone-free dates remain unknown. Thread structure comes from explicit headers/references, not subject-line guesses. Existing quote conventions (greater-than prefixes, English reply markers and common forwarded headers) are recognized; arbitrary languages and custom email layouts need additional adapters.
+Attachment paths must stay inside the import root. Message IDs, headers and body text are stored as supplied/decoded. Known timezone-aware dates are normalized to UTC; missing or timezone-free dates remain unknown. Thread structure comes from explicit headers/references, not subject-line guesses. Existing quote conventions (greater-than prefixes, HTML blockquotes/Gmail quote containers, English reply markers and common forwarded headers) are recognized; arbitrary languages and custom email layouts need additional adapters.
 
 Stable patterns PERSON_12, ORG_3, PROJECT_42, CASE_7, ACCOUNT_4, PARTICIPANT_5 and USER_6 are exact scoped keys. Generic REDACTED/NAME/UNKNOWN markers never become identity keys. Use separate scopes when pseudonym mappings differ; the same placeholder across scopes is not automatically linked. Other pseudonym formats currently need normalization into these explicit IDs.
 

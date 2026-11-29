@@ -40,23 +40,45 @@ def date_value(value):
         return None
 
 class VisibleHTML(HTMLParser):
+    """Visible decoded text with explicit HTML quote boundaries retained."""
+    BLOCKS={"p","div","li","tr","blockquote","section"}
+    VOID={"br","img","hr","meta","link","input","source","wbr"}
     def __init__(self):
         super().__init__()
         self.parts=[]
         self.hidden=0
+        self.quoted=0
+        self.line_start=True
+        self.stack=[]
+    def emit(self,data):
+        if self.hidden:
+            return
+        for piece in data.splitlines(keepends=True):
+            if self.line_start and self.quoted and piece.strip():
+                self.parts.append("> "*self.quoted)
+            self.parts.append(piece)
+            self.line_start=piece.endswith(("\n","\r"))
     def handle_starttag(self,tag,attrs):
+        attributes=dict(attrs)
+        classes=set(attributes.get("class","").lower().split())
+        if tag in self.BLOCKS or tag=="br":
+            self.emit("\n")
+        if tag not in self.VOID:
+            self.stack.append((tag,self.hidden,self.quoted))
         if tag in {"script","style"}:
             self.hidden+=1
-        elif tag in {"p","div","br","li","tr","blockquote"} and not self.hidden:
-            self.parts.append("\n")
+        if tag=="blockquote" or classes & {"gmail_quote","yahoo_quoted"}:
+            self.quoted+=1
     def handle_endtag(self,tag):
-        if tag in {"script","style"}:
-            self.hidden=max(0,self.hidden-1)
-        elif tag in {"p","div","blockquote"} and not self.hidden:
-            self.parts.append("\n")
+        if tag in self.BLOCKS:
+            self.emit("\n")
+        for i in range(len(self.stack)-1,-1,-1):
+            if self.stack[i][0]==tag:
+                _,self.hidden,self.quoted=self.stack[i]
+                self.stack=self.stack[:i]
+                break
     def handle_data(self,data):
-        if not self.hidden:
-            self.parts.append(data)
+        self.emit(data)
 
 def html_text(value):
     parser=VisibleHTML()
@@ -184,8 +206,14 @@ def json_messages(path,root):
         headers={k:str(v) for k,v in row.get("headers",{}).items()}
         for role,values in row.get("participants",{}).items():
             headers[role]=values if isinstance(values,str) else ", ".join(values)
-        parent=row.get("in_reply_to",[])
-        refs=row.get("references",[])
+        def normalized_ids(value):
+            values=[value] if isinstance(value,str) else value or []
+            return [mid for item in values for mid in message_ids(str(item))]
+        parent=normalized_ids(row.get("in_reply_to",[]))
+        refs=normalized_ids(row.get("references",[]))
+        mids=normalized_ids(str(row.get("message_id",rid)))
+        if len(body)>2_000_000:
+            raise ValueError("Decoded body exceeds 2 million characters")
         assets=[]
         for a in row.get("attachments",[]):
             source=(path.parent/a["path"]).resolve()
@@ -199,8 +227,8 @@ def json_messages(path,root):
             import mimetypes
             assets.append(Asset(a.get("filename",source.name),a.get("mime_type") or mimetypes.guess_type(source.name)[0] or "application/octet-stream",raw,a.get("content_id","")))
         key=path.relative_to(root).as_posix()+"#"+rid
-        messages.append(Message(key,str(path),str(row.get("message_id",rid)),[parent] if isinstance(parent,str) else parent,
-            [refs] if isinstance(refs,str) else refs,str(row.get("subject","")),date_value(str(row.get("sent_at",""))) or "",
+        messages.append(Message(key,str(path),mids[0] if mids else "",parent,
+            refs,str(row.get("subject","")),date_value(str(row.get("sent_at",""))) or "",
             headers,body,assets))
     return messages
 

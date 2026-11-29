@@ -255,5 +255,34 @@ class MailHarnessTests(unittest.TestCase):
         self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
         self.assertEqual(self.store.stats("demo")["messages"],4)
 
+    def test_html_quotes_are_not_independent_evidence(self):
+        mail=EmailMessage()
+        mail["Subject"]="HTML reply"
+        mail.set_content('<p>Received, thank you.</p><blockquote><p>UniqueQuotedToken was approved.</p></blockquote><p>New comment.</p><div class="gmail_quote">CopiedAgainToken</div>',subtype="html")
+        (self.input/"reply.eml").write_bytes(mail.as_bytes())
+        self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
+        self.assertEqual(self.store.search("UniqueQuotedToken CopiedAgainToken","demo")["evidence"],[])
+        own=[r["text"] for r in self.store.db.execute("SELECT text FROM units WHERE kind='body'")]
+        self.assertTrue(any("New comment." in t for t in own))
+        self.assertTrue(self.store.db.execute("SELECT count(*) FROM units WHERE kind='quoted'").fetchone()[0])
+
+    def test_json_bracketed_ids_and_participant_headers_are_preserved(self):
+        self.write([{"id":"a","message_id":"<first@example.invalid>","body_text":"Initial request.","participants":{"From":["Avery <avery@example.invalid>"]}},
+                    {"id":"b","message_id":"<second@example.invalid>","in_reply_to":"<first@example.invalid>","body_text":"The reply."}])
+        self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
+        thread=self.store.thread(self.ids()["second@example.invalid"],"demo")
+        self.assertEqual(len(thread["messages"]),2)
+        units=[u for msg in thread["messages"] for u in msg["evidence"]]
+        self.assertTrue(any(u["participants"].get("From")=="Avery <avery@example.invalid>" for u in units))
+
+    def test_warm_import_still_reports_unprocessed_attachment(self):
+        (self.input/"unknown.bin").write_bytes(b"unsupported")
+        self.write([{"id":"a","body_text":"See attachment.","attachments":[{"path":"unknown.bin"}]}])
+        first=self.store.ingest(self.input,"demo",MediaConfig())
+        warm=self.store.ingest(self.input,"demo",MediaConfig())
+        self.assertEqual((first["status"],warm["status"]),("partial","partial"))
+        self.assertEqual(warm["changed"],0)
+        self.assertEqual(len(warm["incomplete_assets"]),1)
+
 if __name__=="__main__":
     unittest.main()

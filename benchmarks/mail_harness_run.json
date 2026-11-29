@@ -9,6 +9,11 @@
   ],
   "query_chars": 8000,
   "seed": 42,
-  "revision": 2,
-  "changes": "Add parser-cache invalidation, empty-import removal, scoped image inspection, delayed-audio timestamps, repeated-excerpt suppression and fresh-run isolation."
+  "revision": 3,
+  "changes": [
+    "Preserve HTML quote structure and supplied participant fields",
+    "Normalize JSON message-ID brackets",
+    "Validate source citations, budgets, coverage and tokens from saved artifacts",
+    "Measure delivered excerpts with and without session deduplication"
+  ]
 }
