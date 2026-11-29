@@ -1,0 +1,47 @@
+{
+  "shard": "full-1",
+  "attempts": 3,
+  "summaries": {
+    "full_context": {
+      "attempts": 3,
+      "automatic_pass": 1,
+      "answerable_cases": 2,
+      "answerable_automatic_pass": 1,
+      "unsupported_cases": 1,
+      "correct_declines": 0,
+      "all_required_citations": 1,
+      "mean_prompt_tokens": 12027.333333333334,
+      "mean_completion_tokens": 99.33333333333333,
+      "mean_total_tokens": 12126.666666666666,
+      "mean_seconds": 1109.2643004166666,
+      "total_model_calls": 3,
+      "total_cached_prompt_tokens": 0
+    }
+  },
+  "elapsed_seconds": 3327.812966706,
+  "memory_notes_created": 0,
+  "memory_before_update": {
+    "scope": "demo",
+    "revision": 3,
+    "messages": 71,
+    "assets": 5,
+    "units": 93,
+    "links": 7,
+    "mentions": 77,
+    "active_notes": 0,
+    "stale_notes": 0
+  },
+  "memory_after_update": {
+    "scope": "demo",
+    "revision": 4,
+    "messages": 72,
+    "assets": 5,
+    "units": 94,
+    "links": 7,
+    "mentions": 77,
+    "active_notes": 0,
+    "stale_notes": 0
+  },
+  "cost_usd": null,
+  "paid_model_api_calls": 0
+}

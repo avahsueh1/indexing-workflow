@@ -21,14 +21,15 @@ async def main():
             opened=await session.call_tool("open_evidence",{"unit_id":packet["evidence"][0]["id"]})
             cite=json.loads(opened.content[0].text)["citation"]
             saved=await session.call_tool("save_memory",{"note":"PROJECT_42 decisions need the later reply checked.","citations":[cite]})
-            assert json.loads(saved.content[0].text)["status"]=="unverified_note"
+            candidate=json.loads(saved.content[0].text)
+            assert candidate["status"]=="unverified_note" and candidate["review_status"]=="pending"
             image_search=await session.call_tool("search_evidence",{"query":"DELIVERY GATE C FRIDAY"})
             evidence=json.loads(image_search.content[0].text)["evidence"]
             asset=next(u["locator"]["asset_id"] for u in evidence if u["kind"]=="ocr")
             visual=await session.call_tool("inspect_image",{"asset_id":asset,"max_side":512})
             assert not visual.isError and any(c.type=="image" for c in visual.content)
             memory=await session.call_tool("find_memory",{"query":"PROJECT_42"})
-            assert json.loads(memory.content[0].text)
-    print("Official MCP client passed initialize, discovery, search, open, cited memory save/recall and an actual image-content response.")
+            assert candidate["id"] not in {n["id"] for n in json.loads(memory.content[0].text)}
+    print("Official MCP client passed initialize, discovery, search, open, pending note save/exclusion and an actual image-content response.")
 if __name__=="__main__":
     asyncio.run(main())

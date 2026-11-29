@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "attempts": 36,
+  "cited_excerpts": 62,
+  "checks": [
+    "all cases and conditions",
+    "unchanged model outputs",
+    "source citation hashes and offsets",
+    "same source bodies",
+    "model/server hashes",
+    "usage and scoring recomputation",
+    "memory provenance",
+    "stale-note invalidation"
+  ],
+  "limits": "Mechanical verification; does not establish semantic correctness."
+}

@@ -1,0 +1,32 @@
+{
+  "server_sha256": "742c6c06c363a6f58812d3bef9862a98d3c204ee167cc22edfaa9b1b9e9d386f",
+  "model_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+  "command": [
+    "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/stronger-runtime/server/llama-b12843/llama-server",
+    "-m",
+    "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/stronger-runtime/Qwen3-8B-Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8765",
+    "-c",
+    "16384",
+    "-np",
+    "1",
+    "-t",
+    "2",
+    "-tb",
+    "2",
+    "-ngl",
+    "0",
+    "--jinja",
+    "--chat-template-kwargs",
+    "{\"enable_thinking\": false}",
+    "--alias",
+    "mail-agent",
+    "--no-context-shift"
+  ],
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "cpu": 4,
+  "configured_threads": 2
+}

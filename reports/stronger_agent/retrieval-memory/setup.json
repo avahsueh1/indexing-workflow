@@ -1,0 +1,15 @@
+{
+  "reused_extraction_units": 21,
+  "stats": {
+    "scope": "demo",
+    "revision": 3,
+    "messages": 71,
+    "assets": 5,
+    "units": 93,
+    "links": 7,
+    "mentions": 77,
+    "active_notes": 0,
+    "stale_notes": 0
+  },
+  "source": "Previously measured real OCR/ASR outputs, source byte hashes checked; no new extraction run"
+}
