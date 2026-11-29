@@ -26,6 +26,7 @@ class LindoTests(unittest.TestCase):
             {"id":"b","participants":{"from":"MIRA TALVEN <mira.talven@other.example>"},"body_text":"Approved the review."},
             {"id":"c","body_text":"Mira Talven confirmed delivery."},
             {"id":"quote","body_text":"> Mira Talven confirmed delivery.\nThanks."},
+            {"id":"punctuation","body_text":"Mira. Talven is a surname mentioned in a separate sentence."},
             {"id":"generic","participants":{"from":"[REDACTED] <info@zentrova.example>"},"body_text":"[REDACTED] agreed."}]
     def test_delivered_full_name_connects_addresses_and_body_but_not_quote(self):
         self.ingest(self.rows())
@@ -34,8 +35,9 @@ class LindoTests(unittest.TestCase):
         self.assertEqual(name["messages"],email["messages"])
         self.assertEqual(len(name["messages"]),3)
         packet=self.store.search("What did Mira Talven do?","delivery",context=False,max_chars=16000)
-        self.assertEqual(len({e["message_id"] for e in packet["evidence"]}),3)
-        self.assertTrue(all(e["retrieval_reason"]=="delivered_identity_match" for e in packet["evidence"]))
+        matches=[e for e in packet["evidence"] if e["retrieval_reason"]=="delivered_identity_match"]
+        self.assertEqual(len({e["message_id"] for e in matches}),3)
+        self.assertNotIn("punctuation",{self.store._message(e["message_id"],"delivery")["mid"] for e in matches})
         with self.assertRaises(ValueError):
             self.store.participant("Talven","delivery")
         with self.assertRaises(ValueError):

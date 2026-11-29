@@ -49,6 +49,16 @@ def full_name(value):
         return None
     return value
 
+def phrases(text,word_limit=None):
+    text=normalize(text)
+    words=list(re.finditer(r"[\w@.+’'-]+",text))
+    if word_limit is not None:
+        words=words[:word_limit]
+    for i in range(len(words)):
+        for width in range(1,min(6,len(words)-i)+1):
+            # Preserve punctuation between words so separate clauses do not become names.
+            yield text[words[i].start():words[i+width-1].end()].rstrip(".")
+
 def rebuild_mentions(store,scope,rows):
     if not profile(store,scope):
         return
@@ -86,13 +96,11 @@ def rebuild_mentions(store,scope,rows):
             store.db.execute("INSERT OR IGNORE INTO mentions VALUES (?,?,?)",(scope,entity,mid))
     # Full names are learned only from explicit contact fields in this opted-in namespace.
     # No initials, surnames alone, fuzzy matches or generic redaction marks are joined.
-    patterns=[(re.compile(r"(?<!\w)"+re.escape(a)+r"(?!\w)"),e) for a,e in unique.items()]
     for row in rows:
         own="\n".join(p["text"] for p in split_body(row["body"]) if p["kind"]=="body")
-        text=normalize(own)
-        for pattern,entity in patterns:
-            if pattern.search(text):
-                store.db.execute("INSERT OR IGNORE INTO mentions VALUES (?,?,?)",(scope,entity,row["id"]))
+        # Linear in body tokens (at most six probes per token), not contacts x messages.
+        for entity in {unique[p] for p in phrases(own) if p in unique}:
+            store.db.execute("INSERT OR IGNORE INTO mentions VALUES (?,?,?)",(scope,entity,row["id"]))
     store.db.execute("INSERT OR REPLACE INTO meta VALUES (?,?)",("lindo_alias_summary:"+scope,
         json.dumps({"aliases":len(unique),"ambiguous_aliases_ignored":sum(len(v)>1 for v in candidates.values())})))
 
@@ -106,12 +114,11 @@ def query_units(store,scope,query):
     """Probe the alias index using query n-grams; never scan the contact catalog."""
     if not profile(store,scope):
         return []
-    words=re.findall(r"[\w@.+’'-]+",normalize(query))[:64]
-    phrases=list({" ".join(words[i:i+n]) for n in range(1,7) for i in range(len(words)-n+1)})
-    if not phrases:
+    probes=list(set(phrases(query,64)))
+    if not probes:
         return []
-    marks=",".join("?" for _ in phrases)
-    entities=[r[0] for r in store.db.execute("SELECT DISTINCT entity FROM surrogate_aliases WHERE scope=? AND alias IN ("+marks+")",(scope,*phrases))]
+    marks=",".join("?" for _ in probes)
+    entities=[r[0] for r in store.db.execute("SELECT DISTINCT entity FROM surrogate_aliases WHERE scope=? AND alias IN ("+marks+")",(scope,*probes))]
     if not entities:
         return []
     marks=",".join("?" for _ in entities)

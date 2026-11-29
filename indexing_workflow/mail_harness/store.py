@@ -153,8 +153,10 @@ class EvidenceStore:
             raise ValueError("Use a simple nonempty collection scope")
         wall_started=time.perf_counter()
         messages,parse_stats=self._parsed_messages(source)
-        from .lindo import profile
-        if profile(self,scope) and any(a.mime.startswith(("video/","audio/")) for m in messages for a in m.assets):
+        from . import lindo
+        delivery_profile=lindo.profile(self,scope)
+        identity_recipe=digest(Path(lindo.__file__).read_bytes()) if delivery_profile else ""
+        if delivery_profile and any(a.mime.startswith(("video/","audio/")) for m in messages for a in m.assets):
             raise ValueError("Lindo delivery profile accepts delivered transcripts, not raw audio/video")
         root=str(Path(source).resolve())
         extractor=MediaExtractor(self.root/"media-cache",media or MediaConfig())
@@ -168,7 +170,7 @@ class EvidenceStore:
             for message in messages:
                 mid=digest(scope+"|"+root+"|"+message.key)[:24]
                 seen.add(mid)
-                fingerprint=digest(digest(Path(__file__).read_bytes())+"|"+message.fingerprint()+"|"+(extractor.recipe_hash if message.assets else "text"))
+                fingerprint=digest(digest(Path(__file__).read_bytes())+"|"+identity_recipe+"|"+message.fingerprint()+"|"+(extractor.recipe_hash if message.assets else "text"))
                 prior=self.db.execute("SELECT fingerprint FROM messages WHERE id=?",(mid,)).fetchone()
                 if prior and prior[0]==fingerprint and not refresh_media:
                     skipped+=1
