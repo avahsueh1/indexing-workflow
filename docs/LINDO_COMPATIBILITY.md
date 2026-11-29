@@ -13,7 +13,7 @@ Reviewed [Lindo Data Preparation Standard, section 5](https://lindo.petrarch.co/
 
 ## Use
 
-Choose scope and namespace from the delivery report. Separate unrelated deliveries; reuse a scope across generations only when continuity is explicitly established. The identifier below is illustrative.
+Choose scope and namespace from the delivery report. Separate unrelated deliveries; reuse a scope across generations only when continuity is explicitly established. For a replacement generation, reingest the same import location or use a fresh store/scope: importing a different directory adds another source and does not retire the previous directory. The identifier below is illustrative.
 
 ~~~sh
 python -m indexing_workflow.mail_harness.lindo --store artifacts/lindo --scope delivery-a --namespace engagement-a --date-basis unknown --source data/lindo_demo
@@ -30,4 +30,4 @@ VTT (text/vtt) and SRT (application/x-subrip or application/x-srt) attachments b
 
 ## Validation and remaining work
 
-Nine focused tests cover names across addresses, quoted copies, namespace isolation, alias collisions, roles, date-policy invalidation, raw-video rejection, cue provenance, malformed timestamps and ordinary collections. The generated demo is a compatibility fixture, not a Lindo export. Actual delivery manifest/receipt schemas, complex aliases, non-Latin cases, omissions and answer accuracy still need an approved real sample. No production compatibility claim follows from synthetic tests.
+Ten focused tests cover names across addresses, quoted copies, namespace isolation, alias collisions, roles, date-policy invalidation, raw-video rejection, cue provenance, malformed timestamps and ordinary collections, and a relevant message beyond the bounded contact fallback. The generated demo is a compatibility fixture, not a Lindo export. Actual delivery manifest/receipt schemas, complex aliases, non-Latin cases, omissions and answer accuracy still need an approved real sample. No production compatibility claim follows from synthetic tests.

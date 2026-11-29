@@ -388,7 +388,7 @@ class EvidenceStore:
                 ORDER BY score,units.id LIMIT 200""",(match,scope)))
         selected=[]
         from .lindo import query_units
-        identity_candidates=query_units(self,scope,query)
+        identity_candidates=query_units(self,scope,query,candidates)
         identity_ids={r["id"] for r in identity_candidates}
         candidates=identity_candidates+candidates
         hashes=set()

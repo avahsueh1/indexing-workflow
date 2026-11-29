@@ -95,5 +95,18 @@ class LindoTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.participant("Mira Talven","ordinary")
 
+
+    def test_topic_match_is_not_hidden_by_the_bounded_contact_fallback(self):
+        rows=[{"id":"mail-"+str(i),"participants":{"from":"Mira Talven <mira.talven@org.example>"},
+               "body_text":"Routine ordinary update."} for i in range(100)]
+        self.ingest(rows)
+        last=self.store.db.execute("SELECT mid FROM messages WHERE scope='delivery' ORDER BY id DESC LIMIT 1").fetchone()[0]
+        for row in rows:
+            if row["id"]==last:
+                row["body_text"]="The quartz shipment was approved."
+        self.ingest(rows)
+        packet=self.store.search("Mira Talven quartz","delivery",limit=1,context=False,max_chars=8000)
+        self.assertEqual(self.store._message(packet["evidence"][0]["message_id"],"delivery")["mid"],last)
+
 if __name__=="__main__":
     unittest.main()

@@ -110,7 +110,7 @@ def resolve(store,scope,value):
     row=store.db.execute("SELECT entity FROM surrogate_aliases WHERE scope=? AND alias=?",(scope,normalize(value))).fetchone()
     return row[0] if row else None
 
-def query_units(store,scope,query):
+def query_units(store,scope,query,candidates=()):
     """Probe the alias index using query n-grams; never scan the contact catalog."""
     if not profile(store,scope):
         return []
@@ -122,8 +122,17 @@ def query_units(store,scope,query):
     if not entities:
         return []
     marks=",".join("?" for _ in entities)
-    return list(store.db.execute("""SELECT DISTINCT units.*,0 AS score FROM mentions JOIN units ON units.message_id=mentions.message_id
+    relevant=[]
+    if candidates:
+        unit_marks=",".join("?" for _ in candidates)
+        hits={r[0] for r in store.db.execute("""SELECT units.id FROM mentions JOIN units ON units.message_id=mentions.message_id
+            WHERE mentions.scope=? AND units.scope=? AND entity IN ("""+marks+") AND units.id IN ("+unit_marks+")",
+            (scope,scope,*entities,*[r["id"] for r in candidates]))}
+        relevant=[r for r in candidates if r["id"] in hits]
+    fallback=list(store.db.execute("""SELECT DISTINCT units.*,0 AS score FROM mentions JOIN units ON units.message_id=mentions.message_id
         WHERE mentions.scope=? AND units.scope=? AND units.kind='body' AND entity IN ("""+marks+") ORDER BY units.message_id,units.id LIMIT 40",(scope,scope,*entities)))
+    seen={r["id"] for r in relevant}
+    return relevant+[r for r in fallback if r["id"] not in seen]
 
 def main():
     from .store import EvidenceStore
