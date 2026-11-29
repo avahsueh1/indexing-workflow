@@ -11,6 +11,10 @@ def main():
     cases = read("benchmarks/agent_eval_cases.json")["questions"]
     case_map = {c["id"]: c for c in cases}
     records, runtimes, inventories = [], [], []
+    # Public generated-fixture provenance was audited in the previous experiment.
+    expected_bodies = sorted((m["source_key"], m["body"]) for m in read("reports/agent_eval/source_manifest.json") if m["mid"] != "new")
+    expected_assets = sorted((a["sha"], a["name"], a["mime"]) for a in read("reports/agent_eval/source_assets.json"))
+    expected_units = {(u["kind"], u["text"], u["sha"]) for u in read("reports/agent_eval/source_units.json")}
     excerpts = 0
     for shard in ["full-0", "full-1", "full-2", "full-3", "retrieval-memory"]:
         path = root / shard
@@ -18,6 +22,9 @@ def main():
         metrics = read(path / "metrics.json")
         sources = SavedSources(path)
         inventories.append(sorted((m["source_key"], m["body"]) for m in sources.messages.values() if m["mid"] != "new"))
+        assert inventories[-1] == expected_bodies, "Artifact differs from the committed generated source corpus"
+        assert sorted((a["sha"], a["name"], a["mime"]) for a in sources.assets.values()) == expected_assets
+        assert all((u["kind"], u["text"], u["sha"]) in expected_units for u in sources.units.values())
         runtimes.append(read(path / "runtime.json"))
         with gzip.open(path / "traces.jsonl.gz", "rt", encoding="utf-8") as handle:
             rows = [json.loads(line) for line in handle]
@@ -65,6 +72,10 @@ def main():
     dump(root / "VALIDATION.json", {"status": "passed", "attempts": len(records), "cited_excerpts": excerpts,
          "checks": ["all cases and conditions", "unchanged model outputs", "source citation hashes and offsets", "same source bodies", "model/server hashes", "usage and scoring recomputation", "memory provenance", "stale-note invalidation"],
          "limits": "Mechanical verification; does not establish semantic correctness."})
+    dump(root / "PROVENANCE.json", {"status": "passed", "generated_messages_per_condition": len(expected_bodies),
+         "asset_associations": len(expected_assets), "reference_source": "reports/agent_eval/PROVENANCE.json",
+         "checks": ["message bodies equal the committed generated corpus", "media asset hashes equal generated slides/videos", "all indexed text equals previously recorded generated-fixture units"],
+         "real_lindo_sample": False, "private_mail_used": False})
     print(json.dumps(result, indent=2))
 
 

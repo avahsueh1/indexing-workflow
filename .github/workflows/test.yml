@@ -30,3 +30,9 @@ jobs:
       - name: Check saved Lindo model outputs
         if: hashFiles('reports/lindo_agent/metrics.json') != ''
         run: python -m benchmarks.validate_lindo_agent
+      - name: Recompute larger-model comparison
+        if: hashFiles('reports/stronger_agent/metrics.json') != ''
+        run: python -m benchmarks.merge_stronger_agent
+      - name: Check reviewed-memory results
+        if: hashFiles('reports/reviewed_memory/metrics.json') != ''
+        run: python -m benchmarks.validate_reviewed_memory
