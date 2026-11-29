@@ -1,6 +1,6 @@
 # Run an answering agent with the mail harness
 
-Memory now requires a separate [evidence review](MEMORY_REVIEW.md) before default reuse. New notes are pending; --mode memory uses approved current notes and falls back to retrieval otherwise. --allow-unreviewed-memory is an explicit experimental override. Historical benchmark results below used unreviewed notes and remain unchanged. See the [larger-model protocol](STRONGER_AGENT_EVALUATION.md) and [pending real-data pilot](LINDO_PILOT.md).
+Memory now requires a separate [evidence review](MEMORY_REVIEW.md) before default reuse. New notes are pending; --mode memory uses approved current notes and falls back to retrieval otherwise. --allow-unreviewed-memory is an explicit experimental override. Historical benchmark results below used unreviewed notes and remain unchanged. See the [larger-model results](../reports/stronger_agent/RESULTS.md), [protocol](STRONGER_AGENT_EVALUATION.md) and [pending real-data pilot](LINDO_PILOT.md).
 
 The local runner's model instructions are the SYSTEM string in indexing_workflow/mail_harness/agent.py. The separate agents/email_researcher.md guides external MCP agents; editing that Markdown alone does not change this runner's prompt.
 

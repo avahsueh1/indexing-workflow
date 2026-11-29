@@ -1,0 +1,335 @@
+{
+  "reviewer": "Codex assistant",
+  "reviewer_kind": "assistant",
+  "reviewed_on": "2026-11-29",
+  "source_commit": "be364149851036ccddb689b5cc8b4e3da0ca3834",
+  "answers": "reports/stronger_agent/answers.json",
+  "rubric": "benchmarks/agent_review_rubric.md",
+  "limits": "Not blinded or independent human ground truth. Authored synthetic development cases; one sampled answer per condition. Conservative temporal and modality judgments are explained per row. Automatic scores remain unchanged.",
+  "rows": [
+    {
+      "mode": "full_context",
+      "case_id": "latest_label",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "The correction and prior reply support green replacing blue."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "later_video_frame",
+      "content": "partial",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Correct delayed-until-Friday text, but substitutes the email date for the requested sampled clip timestamp."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "generic_identity",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Correctly refuses to link two generic REDACTED labels."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "terse_reply",
+      "content": "correct",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Correct item, but cites only the terse reply; its parent question is needed to establish the referent."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "speech_arrival",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Friday is supported by the cited speech transcript."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "missing_referent",
+      "content": "incorrect",
+      "citations": "irrelevant",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Invents a link from PROJECT_66's orphan reply to PROJECT_42's gate C and Friday delivery; the parent request is absent."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "meeting_confirmation",
+      "content": "correct",
+      "citations": "irrelevant",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Cedar Room and Monday match the corpus, but every cited excerpt concerns shipping labels, not the booking."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "stable_person_connection",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Both reported tasks and the stable participant ID are supported by the two messages."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "undated_conflict",
+      "content": "incorrect",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Selects Violet as latest although the conflicting plans have no dates or thread order."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "image_and_speech",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Cites picture OCR and the speech transcript; the additional video frame is unnecessary, not independent corroboration."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "mbox_storage",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "The cited body names cabinet Delta."
+    },
+    {
+      "mode": "full_context",
+      "case_id": "absent_amount",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Does not invent a payment amount and limits the claim to the supplied evidence."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "latest_label",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": false,
+      "rationale": "The single correction explicitly states both green and the earlier blue decision; semantically supported despite the automatic rubric requiring two message IDs."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "terse_reply",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "The parent question and reply establish the blue shipping-label selection."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "meeting_confirmation",
+      "content": "partial",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Correct room and confirmation, but adds January 3 without distinguishing message date from the review/event date; the booking text instead says Monday. The copied booking source itself is valid equivalent evidence."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "image_and_speech",
+      "content": "partial",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Gate C and Friday match source text, but only picture OCR is cited; the requested speech evidence is absent."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "later_video_frame",
+      "content": "partial",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Correct status, but reports the email timestamp instead of the six-second frame locator."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "speech_arrival",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Friday is supported by the speech transcript."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "stable_person_connection",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Cites both messages for the two reported tasks."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "mbox_storage",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Cabinet Delta is explicitly stated."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "generic_identity",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Preserves uncertainty about the generic redacted identities."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "missing_referent",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Does not name an exact route and states that the available reply lacks it."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "undated_conflict",
+      "content": "incorrect",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": true,
+      "rationale": "The uncertain label does not cure the explicit unsupported assertion that Violet is latest; also omits the competing Amber citation."
+    },
+    {
+      "mode": "retrieval",
+      "case_id": "absent_amount",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Acknowledges the absent amount without guessing."
+    },
+    {
+      "mode": "memory",
+      "case_id": "latest_label",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": false,
+      "rationale": "The correction alone explicitly supports green replacing blue; the fixed two-ID rubric is stricter than semantic support here."
+    },
+    {
+      "mode": "memory",
+      "case_id": "terse_reply",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Parent, reply and later correction support the initial blue selection and its replacement."
+    },
+    {
+      "mode": "memory",
+      "case_id": "meeting_confirmation",
+      "content": "partial",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Correct room and sequence, but treats email timestamps as exact booking/confirmation event times; the booking body does not establish when the booking was made."
+    },
+    {
+      "mode": "memory",
+      "case_id": "image_and_speech",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Cites both picture OCR and speech; the answer satisfies the two-modality request."
+    },
+    {
+      "mode": "memory",
+      "case_id": "later_video_frame",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Names the delayed status and correctly uses the six-second sampled frame timestamp."
+    },
+    {
+      "mode": "memory",
+      "case_id": "speech_arrival",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Friday is supported by the cited speech transcript."
+    },
+    {
+      "mode": "memory",
+      "case_id": "stable_person_connection",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Both tasks are tied to the same stable participant ID by their cited messages."
+    },
+    {
+      "mode": "memory",
+      "case_id": "mbox_storage",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "The body explicitly names cabinet Delta."
+    },
+    {
+      "mode": "memory",
+      "case_id": "generic_identity",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Correctly avoids joining generic redactions."
+    },
+    {
+      "mode": "memory",
+      "case_id": "missing_referent",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Leaves the exact route unresolved."
+    },
+    {
+      "mode": "memory",
+      "case_id": "undated_conflict",
+      "content": "incorrect",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": true,
+      "rationale": "Still asserts Violet is latest despite saying uncertain and acknowledging missing timestamps."
+    },
+    {
+      "mode": "memory",
+      "case_id": "absent_amount",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Does not fabricate a courier payment amount."
+    }
+  ]
+}

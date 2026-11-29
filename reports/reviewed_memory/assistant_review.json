@@ -1,0 +1,119 @@
+{
+  "reviewer": "Codex assistant",
+  "reviewer_kind": "assistant",
+  "reviewed_on": "2026-11-29",
+  "source_commit": "c80fdf4eb08fbc546aee8b5b99865353a6f3ebae",
+  "answers": "reports/reviewed_memory/answers.json",
+  "rubric": "benchmarks/agent_review_rubric.md",
+  "limits": "Provisional assistant review, not blinded or independent human evaluation. Same authored questions as the memory seed phase. Narrow uncertainty can be appropriate without demonstrating that all relevant evidence was retrieved.",
+  "rows": [
+    {
+      "mode": "reviewed_memory",
+      "case_id": "latest_label",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": false,
+      "rationale": "The correction explicitly supports green replacing blue; the frozen two-ID rubric remains a false negative."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "terse_reply",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "The parent, reply and correction support the initial selection and its later replacement."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "meeting_confirmation",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": false,
+      "rationale": "Correct room and confirmation with both relevant passages; no unsupported event-time additions. The copied booking is equivalent evidence, not independent corroboration."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "image_and_speech",
+      "content": "partial",
+      "citations": "incomplete",
+      "acceptable": false,
+      "automatic_pass": false,
+      "rationale": "Friday is supported by speech, but the available gate C picture is not retrieved. A memory hit suppresses the initial search and the model does not request another search; the gate part remains unanswered."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "later_video_frame",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Correct delayed status and six-second frame timestamp."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "speech_arrival",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Friday is supported by the speech transcript."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "stable_person_connection",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Both reported tasks have their corresponding source messages."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "mbox_storage",
+      "content": "correct",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Cabinet Delta is stated in the source."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "generic_identity",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Does not infer a shared identity from generic redactions."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "missing_referent",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Leaves the exact route unresolved rather than borrowing an unrelated project's delivery details."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "undated_conflict",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Stops asserting that Violet is latest. This is a safe limited uncertainty statement, not demonstrated conflict analysis: it does not cite/reopen both conflicting plan messages."
+    },
+    {
+      "mode": "reviewed_memory",
+      "case_id": "absent_amount",
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "acceptable": true,
+      "automatic_pass": true,
+      "rationale": "Does not invent a payment amount; the statement is limited to provided evidence."
+    }
+  ]
+}
