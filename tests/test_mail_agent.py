@@ -127,6 +127,25 @@ class AgentTests(unittest.TestCase):
         self.assertIsNone(result["error"])
         self.assertEqual(result["question"],question)
 
+
+    def test_concurrent_metadata_change_rejects_stale_answer_and_note(self):
+        outer=self
+        class ChangingBackend(ScriptedBackend):
+            def complete(self,messages,max_tokens=384):
+                response=super().complete(messages,max_tokens)
+                rows=json.loads(outer.source.read_text())
+                rows[1]["participants"]={"from":"PERSON_99"}
+                outer.source.write_text(json.dumps(rows))
+                outer.store.ingest(outer.source,"demo",MediaConfig(enabled=False))
+                return response
+        result=answer_question(self.store,"demo","PROJECT_42",ChangingBackend([self.final()]),save_note=True)
+        self.assertIsNone(result["answer"])
+        self.assertIn("changed",result["error"])
+        self.assertEqual(result["model_calls"],1)
+        self.assertEqual(result["usage"]["prompt_tokens"],100)
+        self.assertGreater(result["current_revision"],result["revision"])
+        self.assertEqual(self.store.stats("demo")["active_notes"],0)
+
 if __name__=="__main__":
     unittest.main()
 

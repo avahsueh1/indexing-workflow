@@ -224,6 +224,7 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
     if not question.strip() or len(question)>2000:
         raise ValueError("Use a question of 1–2000 characters")
     started=time.perf_counter()
+    source_revision=store.revision(scope)
     bridge=AgentEvidence(store,scope,memory_enabled=mode=='memory')
     if mode=="full_context":
         initial=bridge.full_context()
@@ -238,12 +239,18 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
     final=None
     error=None
     for step in range(max_model_calls):
+        if store.revision(scope)!=source_revision:
+            error="Collection changed during the question; retrieve fresh evidence and retry"
+            break
         request=[dict(m) for m in messages]
         if step==max_model_calls-1:
             request.append({"role":"user","content":"This is the final call. Return action=answer using the evidence already provided. If insufficient, explain uncertainty."})
         completion=backend.complete(request)
         event={"messages":request,"response":completion}
         trace.append(event)
+        if store.revision(scope)!=source_revision:
+            error="Collection changed during the model call; retrieve fresh evidence and retry"
+            break
         messages.append({"role":"assistant","content":completion["text"]})
         try:
             action=json.loads(completion["text"])
@@ -280,7 +287,7 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
             "usage":usage,"estimated_api_cost_usd":sum(costs) if costs and all(c is not None for c in costs) else None,
             "seconds":time.perf_counter()-started,"model_calls":len(trace),"tool_calls":len(bridge.tool_events),
             "trace":trace,"tools":bridge.tool_events,"visible_refs":sorted(bridge.seen),
-            "scope":scope,"revision":store.revision(scope)}
+            "scope":scope,"revision":source_revision,"current_revision":store.revision(scope)}
     if save_note and final and final.get("memory_note","").strip() and final["source_citations"]:
         result["saved_note"]=store.remember(question[:1000]+"\n"+final["memory_note"][:600],
             [c["citation"] for c in final["source_citations"][:4]],scope)
