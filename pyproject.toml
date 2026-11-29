@@ -27,3 +27,4 @@ mail-agent = "indexing_workflow.mail_harness.agent:main"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["indexing_workflow*"]
+

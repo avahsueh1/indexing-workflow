@@ -165,3 +165,4 @@ This requires downloading model weights or supplying a local model directory. Pa
 5. Add independent citation-entailment judgments and a calibrated answerability model. The current lexical gate remains a diagnostic heuristic.
 
 The [Graphify review](docs/GRAPHIFY_REVIEW.md) identifies the upstream code studied and the integration points. The [architecture](docs/ARCHITECTURE.md) distinguishes implemented behavior from the scaling and extraction work still needed.
+

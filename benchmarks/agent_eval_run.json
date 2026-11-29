@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "source_base": "40207395a8942274673e1e4291bb69eb70bbc5f7",
   "model": "Qwen/Qwen3-1.7B-GGUF",
   "model_revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
@@ -21,5 +21,6 @@
   ],
   "prompt_cache": false,
   "measurement": "actual backend usage including conversation replay",
-  "lindo_status": "consistent IDs confirmed by user screenshot; section 5 not yet readable; exact format and scope unverified"
+  "lindo_status": "Section 5 reviewed: consistent synthetic names and addresses; continuity depends on engagement; raw audio/video replaced by transcripts. This benchmark remains a generic token fixture."
 }
+

@@ -1,0 +1,7 @@
+{
+  "url": "https://lindo.petrarch.co/data-standard",
+  "verified": false,
+  "http_status": 200,
+  "content_sha256": "fd09a00138195d170f9305dfc7272e58209291b7985bc1583d3cbedf093b89c1",
+  "note": "Page fetched; section 5 still requires explicit review before claiming compatibility."
+}

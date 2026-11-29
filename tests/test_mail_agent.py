@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import sqlite3
 import unittest
-from indexing_workflow.mail_harness.agent import AgentEvidence,ChatBackend,answer_question
+from indexing_workflow.mail_harness.agent import ACTION_SCHEMA,AgentEvidence,ChatBackend,answer_question
 from indexing_workflow.mail_harness.media import MediaConfig
 from indexing_workflow.mail_harness.store import EvidenceStore
 
@@ -115,5 +115,18 @@ class AgentTests(unittest.TestCase):
         result=after.search("orange")
         self.assertEqual(len(result["evidence"]),1)
 
+    def test_each_action_schema_requires_its_payload(self):
+        variants={v["properties"]["action"]["const"]:v for v in ACTION_SCHEMA["oneOf"]}
+        self.assertTrue({"answer","status","citations","memory_note"}.issubset(variants["answer"]["required"]))
+        self.assertIn("query",variants["search"]["required"])
+        self.assertIn("ref",variants["open"]["required"])
+
+    def test_long_memory_question_is_bounded_without_losing_user_question(self):
+        question="PROJECT_42 "+"label "*200
+        result=answer_question(self.store,"demo",question,ScriptedBackend([self.final()]),mode="memory")
+        self.assertIsNone(result["error"])
+        self.assertEqual(result["question"],question)
+
 if __name__=="__main__":
     unittest.main()
+

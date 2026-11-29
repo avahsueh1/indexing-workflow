@@ -23,13 +23,20 @@ Return ONE JSON object per turn. Actions:
 {"action":"answer","status":"supported|unsupported|uncertain","answer":"short answer including any relevant timestamp","citations":["E0001"],"memory_note":"optional short reusable finding"}
 Use only refs actually provided. For a supported answer cite every needed source, including both messages for a connection. If context cannot establish an answer, use unsupported or uncertain and explain what is missing. Do not turn a missing fact into a negative fact. Never claim an unseen image/video was directly inspected. Reply with answer when enough evidence is available; do not keep calling tools unnecessarily. Keep the answer below 100 words. /no_think"""
 
-ACTION_SCHEMA={"type":"object","properties":{
-    "action":{"type":"string","enum":["answer","search","open","thread","memory"]},
-    "query":{"type":"string"},"ref":{"type":"string"},
-    "status":{"type":"string","enum":["supported","unsupported","uncertain"]},
-    "answer":{"type":"string"},"citations":{"type":"array","items":{"type":"string"},"maxItems":8},
-    "memory_note":{"type":"string"}},
-    "required":["action"],"additionalProperties":False}
+def action_schema(action,properties):
+    fields={"action":{"type":"string","const":action},**properties}
+    return {"type":"object","properties":fields,"required":list(fields),"additionalProperties":False}
+
+# An action cannot terminate before its required payload is generated.
+ACTION_SCHEMA={"oneOf":[
+    action_schema("answer",{
+        "status":{"type":"string","enum":["supported","unsupported","uncertain"]},
+        "answer":{"type":"string","minLength":1},
+        "citations":{"type":"array","items":{"type":"string"},"maxItems":8},
+        "memory_note":{"type":"string"}}),
+    *[action_schema(action,{"query":{"type":"string","minLength":1}}) for action in ("search","memory")],
+    *[action_schema(action,{"ref":{"type":"string","minLength":1}}) for action in ("open","thread")]
+]}
 
 class ChatBackend:
     def __init__(self,endpoint="http://127.0.0.1:8765/v1",model="mail-agent",api_key_env=None,
@@ -171,7 +178,7 @@ class AgentEvidence:
     def search(self,query):
         return self.tool("search_evidence",{"query":query[:512],"limit":6,"max_chars":8000})
     def memory(self,query):
-        notes=self.store.memory(query,self.scope,limit=2)
+        notes=self.store.memory(query[:512],self.scope,limit=2)
         result={"notes":self.compact(notes),"reopened_sources":[]}
         reopened=set()
         for note in notes:
@@ -304,3 +311,4 @@ def main():
         store.close()
 if __name__=="__main__":
     main()
+

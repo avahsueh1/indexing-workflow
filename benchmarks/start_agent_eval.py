@@ -11,6 +11,7 @@ from urllib.request import urlopen
 from urllib.error import URLError,HTTPError
 from benchmarks.agent_eval import read,dump
 from indexing_workflow.mail_harness.mail import html_text
+from indexing_workflow.mail_harness.agent import ChatBackend,SYSTEM
 
 def sha(path):
     h=hashlib.sha256()
@@ -43,8 +44,8 @@ def main():
             raw=response.read(2_000_000).decode("utf-8","replace")
             standard.update(http_status=response.status,content_sha256=hashlib.sha256(raw.encode()).hexdigest())
             text=html_text(raw)
-            (out/"lindo_page_text.txt").write_text(text,encoding="utf-8")
-            standard["note"]="Page fetched; section 5 still requires explicit review before claiming compatibility."
+            # Do not republish a complete third-party standard in result artifacts.
+            standard["note"]="Page fetched; reviewed requirements are documented separately in docs/LINDO_COMPATIBILITY.md."
     except (URLError,OSError,ValueError) as exc:
         standard["error"]=str(exc)[:300]
     dump(out/"lindo_access.json",standard)
@@ -61,11 +62,12 @@ def main():
     model_hash=download("https://huggingface.co/"+cfg["model"]+"/resolve/"+cfg["model_revision"]+"/"+cfg["model_file"],model)
     env=dict(os.environ)
     env["LD_LIBRARY_PATH"]=str(binary.parent)+":"+env.get("LD_LIBRARY_PATH","")
+    threads=min(4,os.cpu_count() or 1)
     command=[str(binary),"-m",str(model.resolve()),"--host","127.0.0.1","--port","8765",
-             "-c","16384","-np","1","-t","2","-tb","2","-ngl","0","--jinja",
+             "-c","16384","-np","1","-t",str(threads),"-tb",str(threads),"-ngl","0","--jinja",
              "--chat-template-kwargs",json.dumps({"enable_thinking":False}),"--alias","mail-agent","--no-context-shift"]
     dump(out/"runtime.json",{"server_sha256":server_hash,"model_sha256":model_hash,"command":command,
-                             "python":sys.version,"cpu":os.cpu_count(),"configured_threads":2})
+                             "python":sys.version,"cpu":os.cpu_count(),"configured_threads":threads})
     with (root/"server.log").open("w") as log:
         process=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env)
         try:
@@ -80,6 +82,17 @@ def main():
                     time.sleep(1)
             else:
                 raise RuntimeError("Inference server was not ready")
+            # A cheap live protocol check before processing the complete corpus.
+            preflight=ChatBackend().complete([
+                {"role":"system","content":SYSTEM},
+                {"role":"user","content":"Question: What color is the launch label? Evidence: E0001: The launch label is silver. Return action=answer now."}])
+            dump(out/"preflight.json",preflight)
+            answer=json.loads(preflight["text"])
+            if not (answer.get("action")=="answer" and answer.get("answer","").strip()
+                    and answer.get("status") in {"supported","unsupported","uncertain"}
+                    and isinstance(answer.get("citations"),list)):
+                raise RuntimeError("Live model protocol preflight failed; full evaluation not started")
+            print("Live model protocol preflight passed: "+preflight["text"],flush=True)
             subprocess.run([sys.executable,"-m","benchmarks.agent_eval"],check=True)
         finally:
             process.terminate()
@@ -90,3 +103,4 @@ def main():
                 process.wait()
 if __name__=="__main__":
     main()
+

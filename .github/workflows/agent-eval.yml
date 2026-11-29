@@ -9,7 +9,7 @@ permissions:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,3 +31,4 @@ jobs:
           git add reports/agent_eval/
           git diff --cached --quiet || git commit -m 'Record answering model evaluation and measured token usage'
           git push origin "HEAD:refs/heads/$RESULT_BRANCH"
+

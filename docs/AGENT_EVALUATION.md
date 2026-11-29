@@ -6,6 +6,8 @@ The agent can answer a question, choose follow-up searches or thread reads, cite
 
 The earlier experiment measured retrieval packets. This evaluation measures actual model requests and generated answers, including repeated conversation history.
 
+This is a workflow with both code and model instructions. Python enforces collection boundaries, citation checks, cache invalidation and call limits. The model chooses actions and generates text; those outputs are not guaranteed deterministic. The experiment fixes the model, seed and sampling settings for reproducibility, without promising identical output across machines or inference versions.
+
 ## What is connected
 
 - A llama.cpp-compatible local Chat Completions endpoint supplies the model.
@@ -89,3 +91,4 @@ The user-provided conversation confirms that Lindo uses consistent identifiers. 
 The launcher records an ordinary attempt to read https://lindo.petrarch.co/data-standard in reports/agent_eval/lindo_access.json. A successful download still needs review before any claim of compatibility.
 
 Real deidentified email validation is pending an approved sample and the actual export rules. The synthetic corpus and local text-model results do not establish production reliability. A real-data review should separately assess answer correctness, source support, appropriate uncertainty, placeholder collisions, lost thread headers and media recognition errors.
+
