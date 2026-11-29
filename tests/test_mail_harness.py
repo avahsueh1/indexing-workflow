@@ -90,7 +90,9 @@ class MailHarnessTests(unittest.TestCase):
         self.seed()
         packet=self.store.search("PROJECT_42 shipping label","demo")
         cite=packet["evidence"][0]["citation"]
-        self.store.remember("PROJECT_42 shipping label requires checking later replies.",[cite],"demo")
+        note=self.store.remember("PROJECT_42 shipping label requires checking later replies.",[cite],"demo")
+        review=self.store.note_for_review(note["id"],"demo")
+        self.store.review_note(note["id"],"approved","test reviewer","human","A procedural reminder to inspect later replies.",review["review_token"],"demo")
         self.assertEqual(len(self.store.memory("PROJECT_42","demo")),1)
         self.write([{"id":"new","subject":"PROJECT_42","body_text":"New instructions supersede yesterday."}],"new.mail.json")
         self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
@@ -287,3 +289,4 @@ class MailHarnessTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+

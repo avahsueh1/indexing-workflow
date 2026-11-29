@@ -1,0 +1,15 @@
+{
+  "status": "awaiting_approved_sample_and_new_questions",
+  "instructions": "Copy outside the imported source directory. Never index gold answers/evidence. Fill with new real-sample questions before model evaluation.",
+  "question_schema": {
+    "id": "unique string",
+    "question": "question sent to the model",
+    "category": "lookup|paraphrase|thread_context|correction|cross_thread|attachment|unsupported",
+    "split": "development|held_out",
+    "story_group": "group related threads to prevent split leakage",
+    "answerability": "answerable|unsupported|ambiguous",
+    "reference_answer": "reviewer-only expected answer or reason no answer is supported",
+    "required_evidence": "reviewer-only list of delivered message IDs and exact passages/cue times"
+  },
+  "questions": []
+}

@@ -10,6 +10,7 @@ import time
 from .mail import load_messages,split_body,identities,digest,Message,Asset
 from . import mail as mail_module
 from .media import MediaExtractor,MediaConfig
+from .memory_review import MemoryReview
 
 SCHEMA="mail-harness-v1"
 STOP={"the","a","an","is","are","was","were","what","which","who","where","when","how","did","does","do","to","of","in","on","for","and","or","it","this","that","with","about","please"}
@@ -30,7 +31,7 @@ def chunks(text,max_chars=1000):
             break
         start=max(start+1,end-100)
 
-class EvidenceStore:
+class EvidenceStore(MemoryReview):
     def __init__(self,path):
         self.root=Path(path).resolve()
         self.root.mkdir(parents=True,exist_ok=True)
@@ -64,6 +65,7 @@ class EvidenceStore:
             raise ValueError("Unsupported evidence-store version")
         self.db.execute("INSERT OR IGNORE INTO meta VALUES ('schema',?)",(SCHEMA,))
         self.db.commit()
+        self._init_memory_review()
     def close(self):
         self.db.close()
     def revision(self,scope):
@@ -437,36 +439,41 @@ class EvidenceStore:
             self.db.execute("INSERT OR REPLACE INTO query_cache VALUES (?,?,?,?)",(key,scope,revision,encode(result)))
         return result
 
-    def memory(self,query,scope="default",limit=5):
+    def memory(self,query,scope="default",limit=5,include_unreviewed=False):
         if not 1<=limit<=10 or len(query)>512:
             raise ValueError("Invalid memory query")
         terms=self._terms(query)
         if not terms:
             return []
         match=" OR ".join('"'+t+'"' for t in terms)
+        review_filter="" if include_unreviewed else " AND EXISTS (SELECT 1 FROM note_reviews r WHERE r.note_id=notes.id AND r.scope=notes.scope AND r.revision=notes.revision AND r.decision='approved')"
         rows=self.db.execute("""SELECT notes.* FROM note_search JOIN notes ON notes.id=note_search.id
-            WHERE note_search MATCH ? AND notes.scope=? AND notes.revision=? ORDER BY bm25(note_search) LIMIT ?""",
+            WHERE note_search MATCH ? AND notes.scope=? AND notes.revision=?"""+review_filter+" ORDER BY bm25(note_search) LIMIT ?",
             (match,scope,self.revision(scope),limit))
         output=[]
         for row in rows:
             citations=json.loads(row["citations"])
-            if all(self.valid_citation(c,scope) for c in citations):
+            review=self.review_state(row)
+            if review["decision"]!="rejected" and (include_unreviewed or review["decision"]=="approved") and all(self.valid_citation(c,scope) for c in citations):
                 output.append({"id":row["id"],"note":row["note"],"citations":citations,
-                               "status":"unverified_note","instruction":"Reopen citations before treating this note as evidence."})
+                               "status":"reviewed_note" if review["decision"]=="approved" else "unverified_note",
+                               "review":review,"instruction":"Reopen citations. Review is a recorded judgment, not guaranteed truth."})
         return output
     def remember(self,note,citations,scope="default"):
         if not isinstance(note,str) or not note.strip() or len(note)>2000 or not 1<=len(citations)<=8:
-            raise ValueError("A short note and 1–8 source citations are required")
+            raise ValueError("A short note and 1-8 source citations are required")
         if not all(self.valid_citation(c,scope) for c in citations):
             raise ValueError("Invalid or stale source citation")
         nid=digest(scope+"|"+note)[:24]
         with self.db:
+            self.db.execute("DELETE FROM note_reviews WHERE note_id=? AND scope=?",(nid,scope))
+            self.db.execute("DELETE FROM note_review_sessions WHERE note_id=? AND scope=?",(nid,scope))
             self.db.execute("DELETE FROM note_search WHERE id=?",(nid,))
             self.db.execute("INSERT OR REPLACE INTO notes VALUES (?,?,?,?,?,?)",
                 (nid,scope,note,encode(citations),self.revision(scope),datetime.now(timezone.utc).isoformat()))
             self.db.execute("INSERT INTO note_search VALUES (?,?,?)",(nid,scope,note))
             self.db.execute("DELETE FROM query_cache WHERE scope=?",(scope,))
-        return {"id":nid,"status":"unverified_note","revision":self.revision(scope)}
+        return {"id":nid,"status":"unverified_note","review_status":"pending","revision":self.revision(scope)}
     def participant(self,identity,scope="default",limit=10):
         from .lindo import resolve
         entity=identity.upper() if identities(identity)==[identity.upper()] else resolve(self,scope,identity)

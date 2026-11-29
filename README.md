@@ -14,6 +14,8 @@ Persistent parsed-mail/media caches, indexed search, bounded context, query cach
 
 ## Answering agent evaluation
 
+Candidate memory now has a separate [review workflow](docs/MEMORY_REVIEW.md). Notes remain pending until an operator reopens their evidence and records approval or rejection; ordinary retrieval exposes only approved current notes. Review remains fallible and does not replace citations. The [larger-model comparison protocol](docs/STRONGER_AGENT_EVALUATION.md) preserves the earlier unreviewed-memory condition separately. The [real Lindo pilot](docs/LINDO_PILOT.md) is prepared but awaiting an approved sample.
+
 A [bounded answering agent](docs/AGENT_EVALUATION.md) now connects a local language model to the email harness. It can request follow-up evidence, answer with source citations, and reuse notes after reopening their sources. The [model evaluation](reports/agent_eval/RESULTS.md) compares full-context answers, retrieval and warm memory, with backend-reported tokens for every model call. In the completed pilot, retrieval used 91.8% fewer model tokens than full context. Warm memory saved another 21.1%, but failed all four unsupported questions. The small model also invented facts with valid-looking citations; these results do not establish reliable unattended answering. These are authored development cases, not validation on real deidentified mail.
 
 The opt-in [Lindo delivery profile](docs/LINDO_COMPATIBILITY.md) follows the reviewed section 5 requirements: scoped synthetic contact names/addresses, explicit date interpretation, and delivered transcripts with cue timestamps. Try the generated [Lindo-style example](data/lindo_demo); an actual export is still needed to validate compatibility and answer quality.

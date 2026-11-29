@@ -99,11 +99,13 @@ The eight tools support search, precise excerpts, bounded thread context, stable
 
 ## Memory and optimization
 
+Saved notes now enter a pending review queue. Default search and find_memory expose only approved current notes. Use the separate [operator review commands](MEMORY_REVIEW.md) to reopen exact citations and record a decision. Approval is a reviewer judgment, not guaranteed truth. Rejecting or resaving a note clears its cached use; a source update invalidates prior reviews. The answering agent cannot approve its own notes through MCP.
+
 The persistent store has three distinct layers:
 
 1. Original decoded messages, attachment associations and exact source references.
 2. Derived extraction/index caches, keyed by content and extractor/model configuration.
-3. Short unverified notes with source citations and a collection revision.
+3. Short candidate notes with source citations, a collection revision, and a separate review state.
 
 Unchanged input files reuse parsed messages; content/dependency hashes are still checked. Unchanged messages skip reindexing. Identical media reuses extraction. Search uses an indexed BM25 query rather than sending the mailbox to an LLM. Results deduplicate exact text and cap per-message excerpts. Context expansion follows only nearby explicit links. Query results are cached against collection revision and retrieval settings. Repeated identical excerpts are omitted within an MCP session; their citations remain, and open_evidence(repeat_text=true) can request the text again. Notes become stale when any source changes, including new replies that could change an earlier conclusion.
 

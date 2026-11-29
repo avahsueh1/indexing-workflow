@@ -45,6 +45,8 @@ class AgentTests(unittest.TestCase):
     def test_memory_reopens_sources_and_stales_after_update(self):
         first=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]),save_note=True)
         self.assertEqual(first["saved_note"]["status"],"unverified_note")
+        review=self.store.note_for_review(first["saved_note"]["id"],"demo")
+        self.store.review_note(review["note_id"],"approved","test reviewer","human","The correction explicitly says to use green.",review["review_token"],"demo")
         second=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]),mode="memory")
         self.assertTrue(any(t["name"]=="open_evidence" for t in second["tools"]))
         self.source.write_text(json.dumps([{"id":"changed","body_text":"Use orange now."}]))
@@ -80,7 +82,7 @@ class AgentTests(unittest.TestCase):
         self.assertIsNone(result["error"])
         self.assertEqual(result["question"],question)
         self.assertLessEqual(len(result["tools"][0]["arguments"]["query"]),512)
-        self.assertLessEqual(len(self.store.memory("PROJECT_42","demo")[0]["note"]),2000)
+        self.assertLessEqual(len(self.store.memory("PROJECT_42","demo",include_unreviewed=True)[0]["note"]),2000)
     def test_empty_model_answer_is_not_success(self):
         result=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([{**self.final(),"answer":" "}]),max_model_calls=1)
         self.assertIsNone(result["answer"])

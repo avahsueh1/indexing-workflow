@@ -159,7 +159,7 @@ def main():
             store.remember(note["question"]+"\n"+note["note"],note["citations"],"demo")
         dump(output/"memory_seed.json",notes)
         for case in cases:
-            record=answer_question(store,"demo",case["question"],backend,"memory",args.max_model_calls)
+            record=answer_question(store,"demo",case["question"],backend,"memory",args.max_model_calls,allow_unreviewed_memory=True)
             record["case_id"]=case["id"]
             record["evaluation"]=evaluate_attempt(record,case,store)
             records.append(record)

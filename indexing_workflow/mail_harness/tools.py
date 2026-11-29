@@ -20,9 +20,9 @@ TOOLS=[
   "inputSchema":schema({"asset_id":STRING},("asset_id",))},
  {"name":"inspect_image","description":"Send one bounded image preview or sampled video frame to a vision-capable agent. Default session limit: two images; visual token charges depend on your model.",
   "inputSchema":schema({"asset_id":STRING,"frame_index":INTEGER,"max_side":INTEGER},("asset_id",))},
- {"name":"find_memory","description":"Retrieve current-revision unverified notes; reopen their citations before use.",
+ {"name":"find_memory","description":"Retrieve current-revision approved notes. Reopen citations; a recorded review is not guaranteed truth. Pending/rejected notes are excluded.",
   "inputSchema":schema({"query":STRING,"limit":INTEGER},("query",))},
- {"name":"save_memory","description":"Save a short unverified note tied to citations already shown in this session. Does not establish truth.",
+ {"name":"save_memory","description":"Save a pending candidate note tied to citations already shown. It cannot be reused by default until reviewed through the separate operator CLI.",
   "inputSchema":schema({"note":STRING,"citations":{"type":"array","items":{"type":"object"}}},("note","citations"))}
 ]
 

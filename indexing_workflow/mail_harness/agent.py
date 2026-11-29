@@ -126,9 +126,10 @@ def ensure_reference_catalog(store,scope):
         store.db.execute("INSERT OR REPLACE INTO meta VALUES (?,?)",(key,revision))
 
 class AgentEvidence:
-    def __init__(self,store,scope,memory_enabled=True):
+    def __init__(self,store,scope,memory_enabled=True,allow_unreviewed_memory=False):
         self.store,self.scope=store,scope
         self.memory_enabled=memory_enabled
+        self.allow_unreviewed_memory=allow_unreviewed_memory
         self.session=ToolSession(store,scope,max_calls=16,max_output_chars=64000)
         ensure_reference_catalog(store,scope)
         self.message_ref=ReferenceMap(store,scope,"message")
@@ -159,7 +160,7 @@ class AgentEvidence:
                                       "start_seconds":loc.get("start_seconds"),"end_seconds":loc.get("end_seconds"),"verified":False}
             return result
         if "note" in value and "citations" in value:
-            return {"note":value["note"],"status":"unverified_note",
+            return {"note":value["note"],"status":value.get("status","unverified_note"),"review":value.get("review",{"decision":"pending"}),
                     "source_refs":[self.unit_ref[c["unit_id"]] for c in value["citations"] if c.get("unit_id") in self.unit_ref]}
         result={}
         for key,v in value.items():
@@ -180,7 +181,7 @@ class AgentEvidence:
     def search(self,query):
         return self.tool("search_evidence",{"query":query[:512],"limit":6,"max_chars":8000})
     def memory(self,query):
-        notes=self.store.memory(query[:512],self.scope,limit=2)
+        notes=self.store.memory(query[:512],self.scope,limit=2,include_unreviewed=self.allow_unreviewed_memory)
         result={"notes":self.compact(notes),"reopened_sources":[]}
         reopened=set()
         for note in notes:
@@ -218,14 +219,14 @@ class AgentEvidence:
                            "locator":item["locator"],"citation":item["citation"]})
         return result
 
-def answer_question(store,scope,question,backend,mode="retrieval",max_model_calls=4,save_note=False):
+def answer_question(store,scope,question,backend,mode="retrieval",max_model_calls=4,save_note=False,allow_unreviewed_memory=False):
     if mode not in {"full_context","retrieval","memory"} or not 1<=max_model_calls<=8:
         raise ValueError("Invalid agent mode or call limit")
     if not question.strip() or len(question)>2000:
-        raise ValueError("Use a question of 1–2000 characters")
+        raise ValueError("Use a question of 1-2000 characters")
     started=time.perf_counter()
     source_revision=store.revision(scope)
-    bridge=AgentEvidence(store,scope,memory_enabled=mode=='memory')
+    bridge=AgentEvidence(store,scope,memory_enabled=mode=='memory',allow_unreviewed_memory=allow_unreviewed_memory)
     if mode=="full_context":
         initial=bridge.full_context()
         max_model_calls=1
@@ -304,13 +305,14 @@ def main():
     p.add_argument("--mode",choices=["full_context","retrieval","memory"],default="retrieval")
     p.add_argument("--max-model-calls",type=int,default=4)
     p.add_argument("--save-note",action="store_true")
+    p.add_argument("--allow-unreviewed-memory",action="store_true",help="Experimental: expose pending candidate notes. Rejected notes remain excluded.")
     p.add_argument("--output",required=True,help="Local JSON answer, trace, exact usage and citations")
     p.add_argument("question")
     args=p.parse_args()
     backend=ChatBackend(args.endpoint,args.model,args.api_key_env)
     store=EvidenceStore(args.store)
     try:
-        result=answer_question(store,args.scope,args.question,backend,args.mode,args.max_model_calls,args.save_note)
+        result=answer_question(store,args.scope,args.question,backend,args.mode,args.max_model_calls,args.save_note,args.allow_unreviewed_memory)
         path=Path(args.output)
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

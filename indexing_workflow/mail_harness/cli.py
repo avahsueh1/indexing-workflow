@@ -41,6 +41,12 @@ def main():
     p.add_argument("asset_id")
     p=sub.add_parser("memory")
     p.add_argument("query")
+    p.add_argument("--include-unreviewed",action="store_true")
+    sub.add_parser("review-queue")
+    p=sub.add_parser("review-open")
+    p.add_argument("note_id")
+    p=sub.add_parser("review-note")
+    p.add_argument("json_file",help="Review decision with note_id, review_token, decision, reviewer, reviewer_kind and rationale")
     p=sub.add_parser("remember")
     p.add_argument("json_file",help="JSON object with note and citations")
     sub.add_parser("stats")
@@ -71,7 +77,14 @@ def main():
         elif args.command=="attachment":
             result=store.asset(args.asset_id,args.scope)
         elif args.command=="memory":
-            result=store.memory(args.query,args.scope)
+            result=store.memory(args.query,args.scope,include_unreviewed=args.include_unreviewed)
+        elif args.command=="review-queue":
+            result=store.pending_notes(args.scope)
+        elif args.command=="review-open":
+            result=store.note_for_review(args.note_id,args.scope)
+        elif args.command=="review-note":
+            value=json.loads(Path(args.json_file).read_text(encoding="utf-8"))
+            result=store.review_note(scope=args.scope,**value)
         elif args.command=="remember":
             value=json.loads(Path(args.json_file).read_text(encoding="utf-8"))
             result=store.remember(value["note"],value["citations"],args.scope)

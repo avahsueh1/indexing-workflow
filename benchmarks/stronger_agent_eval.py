@@ -48,7 +48,7 @@ def main():
                     store.remember(note["question"] + "\n" + note["note"], note["citations"], "demo")
                 dump(root / "memory_seed.json", notes)
             for case in selected:
-                record = answer_question(store, "demo", case["question"], backend, mode, 4)
+                record = answer_question(store, "demo", case["question"], backend, mode, 4, allow_unreviewed_memory=True)
                 record["case_id"] = case["id"]
                 record["evaluation"] = evaluate_attempt(record, case, store)
                 records.append(record)
