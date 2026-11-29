@@ -1,0 +1,25 @@
+{
+  "revision": 1,
+  "source_base": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+  "model": "Qwen/Qwen3-1.7B-GGUF",
+  "model_revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "model_file": "Qwen3-1.7B-Q8_0.gguf",
+  "server_release": "b12843",
+  "server_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12843/llama-b12843-bin-ubuntu-x64.tar.gz",
+  "server_sha256": "742c6c06c363a6f58812d3bef9862a98d3c204ee167cc22edfaa9b1b9e9d386f",
+  "seed": 42,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "thinking": false,
+  "max_model_calls": 4,
+  "max_output_tokens_per_call": 384,
+  "questions": 12,
+  "conditions": [
+    "full_context",
+    "retrieval",
+    "memory"
+  ],
+  "prompt_cache": false,
+  "measurement": "actual backend usage including conversation replay",
+  "lindo_status": "consistent IDs confirmed by user screenshot; section 5 not yet readable; exact format and scope unverified"
+}

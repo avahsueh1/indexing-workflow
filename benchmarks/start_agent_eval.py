@@ -1,0 +1,92 @@
+"""Fetch pinned public model/server, start local-only inference and run the evaluation."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import time
+from urllib.request import urlopen
+from urllib.error import URLError,HTTPError
+from benchmarks.agent_eval import read,dump
+from indexing_workflow.mail_harness.mail import html_text
+
+def sha(path):
+    h=hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda:handle.read(1024*1024),b""):
+            h.update(chunk)
+    return h.hexdigest()
+def download(url,path,expected=None):
+    path=Path(path)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    if not path.exists():
+        with urlopen(url,timeout=300) as response,path.open("wb") as handle:
+            while True:
+                chunk=response.read(1024*1024)
+                if not chunk:
+                    break
+                handle.write(chunk)
+    actual=sha(path)
+    if expected and actual!=expected:
+        raise ValueError("Download SHA256 mismatch")
+    return actual
+def main():
+    cfg=read("benchmarks/agent_eval_run.json")
+    out=Path("reports/agent_eval")
+    out.mkdir(parents=True,exist_ok=True)
+    # One ordinary read of the user-provided public standard; no credentials or circumvention.
+    standard={"url":"https://lindo.petrarch.co/data-standard","verified":False}
+    try:
+        with urlopen(standard["url"],timeout=20) as response:
+            raw=response.read(2_000_000).decode("utf-8","replace")
+            standard.update(http_status=response.status,content_sha256=hashlib.sha256(raw.encode()).hexdigest())
+            text=html_text(raw)
+            (out/"lindo_page_text.txt").write_text(text,encoding="utf-8")
+            standard["note"]="Page fetched; section 5 still requires explicit review before claiming compatibility."
+    except (URLError,OSError,ValueError) as exc:
+        standard["error"]=str(exc)[:300]
+    dump(out/"lindo_access.json",standard)
+    root=Path("artifacts/agent-runtime")
+    archive=root/"server.tar.gz"
+    server_hash=download(cfg["server_url"],archive,cfg["server_sha256"])
+    with tarfile.open(archive) as handle:
+        handle.extractall(root/"server",filter="data")
+    candidates=list((root/"server").rglob("llama-server"))
+    if len(candidates)!=1:
+        raise ValueError("Expected one inference server")
+    binary=candidates[0].resolve()
+    model=root/cfg["model_file"]
+    model_hash=download("https://huggingface.co/"+cfg["model"]+"/resolve/"+cfg["model_revision"]+"/"+cfg["model_file"],model)
+    env=dict(os.environ)
+    env["LD_LIBRARY_PATH"]=str(binary.parent)+":"+env.get("LD_LIBRARY_PATH","")
+    command=[str(binary),"-m",str(model.resolve()),"--host","127.0.0.1","--port","8765",
+             "-c","16384","-np","1","-t","2","-tb","2","-ngl","0","--jinja",
+             "--chat-template-kwargs",json.dumps({"enable_thinking":False}),"--alias","mail-agent","--no-context-shift"]
+    dump(out/"runtime.json",{"server_sha256":server_hash,"model_sha256":model_hash,"command":command,
+                             "python":sys.version,"cpu":os.cpu_count(),"configured_threads":2})
+    with (root/"server.log").open("w") as log:
+        process=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env)
+        try:
+            for _ in range(120):
+                if process.poll() is not None:
+                    raise RuntimeError("Inference server exited: "+(root/"server.log").read_text()[-2000:])
+                try:
+                    with urlopen("http://127.0.0.1:8765/health",timeout=2) as response:
+                        if response.status==200:
+                            break
+                except (URLError,OSError):
+                    time.sleep(1)
+            else:
+                raise RuntimeError("Inference server was not ready")
+            subprocess.run([sys.executable,"-m","benchmarks.agent_eval"],check=True)
+        finally:
+            process.terminate()
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+if __name__=="__main__":
+    main()

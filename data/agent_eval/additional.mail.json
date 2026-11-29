@@ -1,0 +1,40 @@
+[
+  {
+    "id": "person-task-1",
+    "subject": "PROJECT_201 report handoff",
+    "sent_at": "2025-01-04T09:00:00Z",
+    "participants": {
+      "From": [
+        "PERSON_31"
+      ]
+    },
+    "body_text": "PERSON_31 delivered the report file for PROJECT_201 to the review team."
+  },
+  {
+    "id": "person-task-2",
+    "subject": "PROJECT_202 review approval",
+    "sent_at": "2025-01-05T10:00:00Z",
+    "participants": {
+      "From": [
+        "PERSON_31"
+      ]
+    },
+    "body_text": "PERSON_31 approved the review for PROJECT_202. The review can proceed."
+  },
+  {
+    "id": "missing-route",
+    "subject": "PROJECT_66 route decision",
+    "in_reply_to": "missing-request-66",
+    "body_text": "Yes, use that one."
+  },
+  {
+    "id": "undated-a",
+    "subject": "PROJECT_56 plan",
+    "body_text": "The approved plan for PROJECT_56 is Amber."
+  },
+  {
+    "id": "undated-b",
+    "subject": "PROJECT_56 plan",
+    "body_text": "The approved plan for PROJECT_56 is Violet."
+  }
+]

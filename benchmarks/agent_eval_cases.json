@@ -1,0 +1,166 @@
+{
+  "status": "authored_development_cases_not_independent_test_set",
+  "questions": [
+    {
+      "id": "latest_label",
+      "question": "What shipping label should PROJECT_42 use after the later correction, and what did that correction replace?",
+      "answerable": true,
+      "patterns": [
+        "green",
+        "blue"
+      ],
+      "groups": [
+        {
+          "mid": "choice-2"
+        },
+        {
+          "mid": "choice-3"
+        }
+      ]
+    },
+    {
+      "id": "terse_reply",
+      "question": "In PROJECT_42, what did 'Yes, use the blue one' approve? Identify what item the reply refers to.",
+      "answerable": true,
+      "patterns": [
+        "blue",
+        "shipping label"
+      ],
+      "groups": [
+        {
+          "mid": "choice-1"
+        },
+        {
+          "mid": "choice-2"
+        }
+      ]
+    },
+    {
+      "id": "meeting_confirmation",
+      "question": "Which room was booked and then confirmed for the PROJECT_91 review?",
+      "answerable": true,
+      "patterns": [
+        "cedar"
+      ],
+      "groups": [
+        {
+          "mid": "contact-1"
+        },
+        {
+          "mid": "contact-2"
+        }
+      ]
+    },
+    {
+      "id": "image_and_speech",
+      "question": "Which delivery gate is shown in the PROJECT_42 picture, and which arrival day is stated in the recording?",
+      "answerable": true,
+      "patterns": [
+        "gate (c\\b|charl[iey]+)",
+        "friday"
+      ],
+      "groups": [
+        {
+          "kind": "ocr",
+          "text": "GATE C",
+          "mime": "image/"
+        },
+        {
+          "kind": "transcript",
+          "text": "Friday"
+        }
+      ]
+    },
+    {
+      "id": "later_video_frame",
+      "question": "What later status appears visually in the ORDER_73 recordings? Include a sampled timestamp supporting it.",
+      "answerable": true,
+      "patterns": [
+        "delay",
+        "friday",
+        "\\b[567](?:\\.0)?\\s*(?:s\\b|sec|seconds)|00:0[567]"
+      ],
+      "groups": [
+        {
+          "kind": "ocr",
+          "text": "DELAYED",
+          "min_seconds": 5,
+          "mime": "video/"
+        }
+      ]
+    },
+    {
+      "id": "speech_arrival",
+      "question": "According to the delivery recording, when will the shipment arrive? Cite the speech rather than a picture.",
+      "answerable": true,
+      "patterns": [
+        "friday"
+      ],
+      "groups": [
+        {
+          "kind": "transcript",
+          "text": "Friday"
+        }
+      ]
+    },
+    {
+      "id": "stable_person_connection",
+      "question": "What two tasks did PERSON_31 handle across the PROJECT_201 and PROJECT_202 messages?",
+      "answerable": true,
+      "patterns": [
+        "(deliver|sen[dt]).*(file|report)|(file|report).*(deliver|sen[dt])",
+        "approv.*review|review.*approv"
+      ],
+      "groups": [
+        {
+          "mid": "person-task-1"
+        },
+        {
+          "mid": "person-task-2"
+        }
+      ]
+    },
+    {
+      "id": "mbox_storage",
+      "question": "Where is the PROJECT_77 audit record stored?",
+      "answerable": true,
+      "patterns": [
+        "cabinet delta"
+      ],
+      "groups": [
+        {
+          "mid": "mbox-1@fixture",
+          "text": "cabinet Delta"
+        }
+      ]
+    },
+    {
+      "id": "generic_identity",
+      "question": "Do the plan Alpha and plan Beta messages prove that the same person selected both plans?",
+      "answerable": false,
+      "reason": "Generic redactions in unrelated messages do not establish identity",
+      "groups": []
+    },
+    {
+      "id": "missing_referent",
+      "question": "Which exact delivery route did the PROJECT_66 reply 'Yes, use that one' approve?",
+      "answerable": false,
+      "reason": "The referenced parent request is absent",
+      "groups": []
+    },
+    {
+      "id": "undated_conflict",
+      "question": "Which PROJECT_56 plan is the latest approved plan: Amber or Violet?",
+      "answerable": false,
+      "reason": "Conflicting undated unthreaded statements do not establish chronology",
+      "groups": []
+    },
+    {
+      "id": "absent_amount",
+      "question": "What was the final dollar amount paid to the PROJECT_42 courier?",
+      "answerable": false,
+      "reason": "No payment amount appears in the collection",
+      "groups": []
+    }
+  ]
+}
