@@ -72,5 +72,22 @@ class AgentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bridge.dispatch({"action":"execute_shell","query":"anything"},True)
 
+    def test_long_question_keeps_full_model_question_and_bounds_initial_search(self):
+        question=("PROJECT_42 "+("Please consider the attached instructions. "*50))[:1900]
+        final={**self.final(),"memory_note":"Relevant source-backed finding. "*30}
+        result=answer_question(self.store,"demo",question,ScriptedBackend([final]),save_note=True)
+        self.assertIsNone(result["error"])
+        self.assertEqual(result["question"],question)
+        self.assertLessEqual(len(result["tools"][0]["arguments"]["query"]),512)
+        self.assertLessEqual(len(self.store.memory("PROJECT_42","demo")[0]["note"]),2000)
+    def test_empty_model_answer_is_not_success(self):
+        result=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([{**self.final(),"answer":" "}]),max_model_calls=1)
+        self.assertIsNone(result["answer"])
+        self.assertIn("empty",result["error"])
+    def test_nontext_memory_note_is_rejected(self):
+        result=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([{**self.final(),"memory_note":42}]),max_model_calls=1)
+        self.assertIsNone(result["answer"])
+        self.assertIn("Memory note",result["error"])
+
 if __name__=="__main__":
     unittest.main()

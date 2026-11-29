@@ -12,6 +12,10 @@ The [email harness](docs/MAIL_HARNESS.md) imports EML, mbox and JSON mail, prese
 
 Persistent parsed-mail/media caches, indexed search, bounded context, query caching and compact references for previously delivered excerpts reduce repeated work. Notes are marked unverified and become stale when the collection changes. The harness does not automatically run an answering LLM. Read the [controlled test results and token measurements](reports/mail_harness/RESULTS.md) before relying on it for real deidentified mail.
 
+## Answering agent evaluation
+
+A [bounded answering agent](docs/AGENT_EVALUATION.md) now connects a local language model to the email harness. It can request follow-up evidence, answer with source citations, and reuse notes after reopening their sources. The [model evaluation](reports/agent_eval/RESULTS.md) compares full-context answers, retrieval and warm memory, with backend-reported tokens for every model call. These are authored development cases, not validation on real deidentified mail. Lindo section 5 compatibility is still unverified.
+
 ## Event-aware checker experiment
 
 An optional [event checker](docs/EVENT_CHECKER.md) extracts participants, actions, targets and dates and checks exact source sentences. The [new full-document evaluation](reports/events/RESULTS.md) covers 18 public documents and 36 provisional questions, plus the 50 prior regression cases. It removes all eight previously reviewed misleading links but retains only four of 17 useful ones. On the new held-out cases it accepts only one of 12 supported/refuted statements, so it remains experimental. Independent human review is pending; the [review packet](reports/events/evaluation/review/CONNECTIONS.md) and blank judgments are ready.

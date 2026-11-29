@@ -126,7 +126,7 @@ class AgentEvidence:
         self.tool_events.append({"name":name,"arguments":args,"response":compact})
         return compact
     def search(self,query):
-        return self.tool("search_evidence",{"query":query,"limit":6,"max_chars":8000})
+        return self.tool("search_evidence",{"query":query[:512],"limit":6,"max_chars":8000})
     def memory(self,query):
         notes=self.store.memory(query,self.scope,limit=2)
         result={"notes":self.compact(notes),"reopened_sources":[]}
@@ -200,6 +200,10 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
             if action.get("action")=="answer":
                 if action.get("status") not in {"supported","unsupported","uncertain"} or not isinstance(action.get("answer"),str):
                     raise ValueError("Answer needs status and answer text")
+                if not action["answer"].strip():
+                    raise ValueError("Answer text must not be empty")
+                if not isinstance(action.get("memory_note",""),str):
+                    raise ValueError("Memory note must be text")
                 refs=action.get("citations",[])
                 if not isinstance(refs,list) or not all(isinstance(r,str) for r in refs):
                     raise ValueError("Citations must be a list of evidence refs")
@@ -226,7 +230,7 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
             "trace":trace,"tools":bridge.tool_events,"visible_refs":sorted(bridge.seen),
             "scope":scope,"revision":store.revision(scope)}
     if save_note and final and final.get("memory_note","").strip() and final["source_citations"]:
-        result["saved_note"]=store.remember(question+"\n"+final["memory_note"][:600],
+        result["saved_note"]=store.remember(question[:1000]+"\n"+final["memory_note"][:600],
             [c["citation"] for c in final["source_citations"][:4]],scope)
     return result
 
