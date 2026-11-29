@@ -1,0 +1,44 @@
+[
+  {
+    "id": "7e97a51f2e8ba6b2adb2abf9",
+    "mid": "report",
+    "source_key": "messages.mail.json#report",
+    "headers": "{\"from\":\"Mira Talven <mira.talven@zentrova-holdings.example>\"}",
+    "body": "I delivered the inspection report for Project Vesper."
+  },
+  {
+    "id": "f7649e49f70570ddc0cbd7ca",
+    "mid": "review",
+    "source_key": "messages.mail.json#review",
+    "headers": "{\"from\":\"Mira Talven <mira.talven@other.example>\"}",
+    "body": "I approved the Project Solace review."
+  },
+  {
+    "id": "044ffa270c3ac7eb5168fcf4",
+    "mid": "recording",
+    "source_key": "messages.mail.json#recording",
+    "headers": "{\"from\":\"Neri Valden <neri.valden@zentrova-holdings.example>\"}",
+    "body": "The delivered transcript is attached. The original recording is not supplied."
+  },
+  {
+    "id": "55f7ae8b6d5239fed765da05",
+    "mid": "receipt",
+    "source_key": "messages.mail.json#receipt",
+    "headers": "{\"from\":\"Support Team <support@zentrova-holdings.example>\"}",
+    "body": "The receipt is available."
+  },
+  {
+    "id": "0a6323618a7de7374544843c",
+    "mid": "unknown-a",
+    "source_key": "messages.mail.json#unknown-a",
+    "headers": "{}",
+    "body": "[REDACTED-NAME] selected Alpha."
+  },
+  {
+    "id": "40fda966cfb46db29fdf5699",
+    "mid": "unknown-b",
+    "source_key": "messages.mail.json#unknown-b",
+    "headers": "{}",
+    "body": "[REDACTED-NAME] selected Beta."
+  }
+]
