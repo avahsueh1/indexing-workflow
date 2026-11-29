@@ -1,0 +1,62 @@
+{
+  "shard": "retrieval-memory",
+  "attempts": 24,
+  "summaries": {
+    "retrieval": {
+      "attempts": 12,
+      "automatic_pass": 8,
+      "answerable_cases": 8,
+      "answerable_automatic_pass": 4,
+      "unsupported_cases": 4,
+      "correct_declines": 4,
+      "all_required_citations": 5,
+      "mean_prompt_tokens": 889.5,
+      "mean_completion_tokens": 88.66666666666667,
+      "mean_total_tokens": 978.1666666666666,
+      "mean_seconds": 50.22876966616666,
+      "total_model_calls": 12,
+      "total_cached_prompt_tokens": 0
+    },
+    "memory": {
+      "attempts": 12,
+      "automatic_pass": 10,
+      "answerable_cases": 8,
+      "answerable_automatic_pass": 6,
+      "unsupported_cases": 4,
+      "correct_declines": 4,
+      "all_required_citations": 6,
+      "mean_prompt_tokens": 698.3333333333334,
+      "mean_completion_tokens": 103.91666666666667,
+      "mean_total_tokens": 802.25,
+      "mean_seconds": 48.98119321133334,
+      "total_model_calls": 12,
+      "total_cached_prompt_tokens": 0
+    }
+  },
+  "elapsed_seconds": 1190.616895464,
+  "memory_notes_created": 11,
+  "memory_before_update": {
+    "scope": "demo",
+    "revision": 3,
+    "messages": 71,
+    "assets": 5,
+    "units": 93,
+    "links": 7,
+    "mentions": 77,
+    "active_notes": 11,
+    "stale_notes": 0
+  },
+  "memory_after_update": {
+    "scope": "demo",
+    "revision": 4,
+    "messages": 72,
+    "assets": 5,
+    "units": 94,
+    "links": 7,
+    "mentions": 77,
+    "active_notes": 0,
+    "stale_notes": 11
+  },
+  "cost_usd": null,
+  "paid_model_api_calls": 0
+}

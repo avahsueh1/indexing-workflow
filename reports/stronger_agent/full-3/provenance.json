@@ -1,0 +1,9 @@
+{
+  "source_commit": "35b90121bdc0361f339ddf536f63a2fe7fe327e3",
+  "inputs": [
+    "data/mail_harness/pseudonym",
+    "data/agent_eval"
+  ],
+  "data_status": "Generated emails, Pillow slides, espeak-ng narration; no real user mail",
+  "prior_extraction_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7"
+}
