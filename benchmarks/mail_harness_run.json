@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "base_commit": "934377d2e2c40599af7dd061b44206c2875c361a",
+  "purpose": "Controlled email/media integration and context-size experiment; not independent real-mail accuracy evaluation",
+  "scope_modes": [
+    "named",
+    "pseudonym",
+    "generic"
+  ],
+  "query_chars": 8000,
+  "seed": 42,
+  "revision": 1
+}
