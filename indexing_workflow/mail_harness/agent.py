@@ -73,18 +73,61 @@ class ChatBackend:
             value["estimated_api_cost_usd"]=None
         return value
 
+class ReferenceMap:
+    """Indexed alias lookup; ordinary questions do not enumerate the corpus."""
+    def __init__(self,store,scope,kind,reverse=False):
+        self.store,self.scope,self.kind,self.reverse=store,scope,kind,reverse
+    def __getitem__(self,key):
+        source,target=("ref","target") if self.reverse else ("target","ref")
+        row=self.store.db.execute("SELECT "+target+" FROM agent_refs WHERE scope=? AND kind=? AND "+source+"=?",
+                                  (self.scope,self.kind,key)).fetchone()
+        if not row:
+            raise KeyError(key)
+        return row[0]
+    def __contains__(self,key):
+        try:
+            self[key]
+            return True
+        except KeyError:
+            return False
+    def __iter__(self):
+        # Enumeration is used only by the explicit full-context comparison arm.
+        source="ref" if self.reverse else "target"
+        for row in self.store.db.execute("SELECT "+source+" FROM agent_refs WHERE scope=? AND kind=? ORDER BY ordinal",
+                                         (self.scope,self.kind)):
+            yield row[0]
+
+def ensure_reference_catalog(store,scope):
+    """Materialize the short-ref index once per collection revision."""
+    store.db.execute("""CREATE TABLE IF NOT EXISTS agent_refs(
+        scope TEXT,kind TEXT,target TEXT,ref TEXT,ordinal INTEGER,
+        PRIMARY KEY(scope,kind,target),UNIQUE(scope,kind,ref))""")
+    store.db.execute("CREATE INDEX IF NOT EXISTS agent_refs_order ON agent_refs(scope,kind,ordinal)")
+    key="agent_refs_v1:"+scope
+    revision=str(store.revision(scope))
+    row=store.db.execute("SELECT value FROM meta WHERE key=?",(key,)).fetchone()
+    if row and row[0]==revision:
+        return
+    with store.db:
+        store.db.execute("DELETE FROM agent_refs WHERE scope=?",(scope,))
+        messages=store.db.execute("SELECT id FROM messages WHERE scope=? ORDER BY source_key,id",(scope,)).fetchall()
+        units=store.db.execute("""SELECT units.id FROM units JOIN messages ON units.message_id=messages.id
+            WHERE units.scope=? ORDER BY messages.source_key,units.kind,units.text,units.id""",(scope,)).fetchall()
+        store.db.executemany("INSERT INTO agent_refs VALUES (?,?,?,?,?)",
+            [(scope,"message",m["id"],"M"+str(i+1).zfill(3),i) for i,m in enumerate(messages)]+
+            [(scope,"unit",u["id"],"E"+str(i+1).zfill(4),i) for i,u in enumerate(units)])
+        store.db.execute("INSERT OR REPLACE INTO meta VALUES (?,?)",(key,revision))
+
 class AgentEvidence:
     def __init__(self,store,scope,memory_enabled=True):
         self.store,self.scope=store,scope
         self.memory_enabled=memory_enabled
         self.session=ToolSession(store,scope,max_calls=16,max_output_chars=64000)
-        messages=list(store.db.execute("SELECT id FROM messages WHERE scope=? ORDER BY source_key,id",(scope,)))
-        self.message_ref={m["id"]:"M"+str(i+1).zfill(3) for i,m in enumerate(messages)}
-        units=list(store.db.execute("""SELECT units.id FROM units JOIN messages ON units.message_id=messages.id
-            WHERE units.scope=? ORDER BY messages.source_key,units.kind,units.text,units.id""",(scope,)))
-        self.unit_ref={u["id"]:"E"+str(i+1).zfill(4) for i,u in enumerate(units)}
-        self.ref_unit={v:k for k,v in self.unit_ref.items()}
-        self.ref_message={v:k for k,v in self.message_ref.items()}
+        ensure_reference_catalog(store,scope)
+        self.message_ref=ReferenceMap(store,scope,"message")
+        self.unit_ref=ReferenceMap(store,scope,"unit")
+        self.ref_unit=ReferenceMap(store,scope,"unit",reverse=True)
+        self.ref_message=ReferenceMap(store,scope,"message",reverse=True)
         self.seen={}
         self.tool_events=[]
     def compact(self,value):

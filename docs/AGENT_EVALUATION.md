@@ -10,7 +10,7 @@ The earlier experiment measured retrieval packets. This evaluation measures actu
 
 - A llama.cpp-compatible local Chat Completions endpoint supplies the model.
 - The agent calls the same EvidenceStore and ToolSession implementations used by the existing MCP server. It runs in process; it is not a new MCP client.
-- A compact view gives the model short E0001 evidence refs and M001 message refs. The saved trace maps them back to exact source citations and hashes.
+- A compact view gives the model short E0001 evidence refs and M001 message refs. The saved trace maps them back to exact source citations and hashes. This alias catalog is indexed once per collection revision and persisted in SQLite; ordinary repeat questions look up only selected refs. The first use after an index update builds the catalog.
 - Python performs one initial search. The model may request more searches, exact excerpts, thread context or current memory before answering, up to four model calls by default.
 - Memory mode looks for up to two current notes and reopens their cited sources before providing them to the model. Notes are unverified; sources still decide the answer.
 - Model actions cannot execute shell commands, send email, fetch URLs or change files. The configured model endpoint is chosen by the operator, never by source text.

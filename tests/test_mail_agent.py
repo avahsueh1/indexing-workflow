@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import tempfile
+import sqlite3
 import unittest
 from indexing_workflow.mail_harness.agent import AgentEvidence,ChatBackend,answer_question
 from indexing_workflow.mail_harness.media import MediaConfig
@@ -88,6 +89,31 @@ class AgentTests(unittest.TestCase):
         result=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([{**self.final(),"memory_note":42}]),max_model_calls=1)
         self.assertIsNone(result["answer"])
         self.assertIn("Memory note",result["error"])
+
+    def test_alias_catalog_survives_restart_without_reading_all_sources(self):
+        first=AgentEvidence(self.store,"demo")
+        uid=first.ref_unit[self.ref]
+        self.store.close()
+        self.store=EvidenceStore(self.root/"store")
+        def authorize(action,table,column,db,trigger):
+            if action==sqlite3.SQLITE_READ and table in {"units","messages"}:
+                return sqlite3.SQLITE_DENY
+            return sqlite3.SQLITE_OK
+        self.store.db.set_authorizer(authorize)
+        try:
+            reopened=AgentEvidence(self.store,"demo")
+            self.assertEqual(reopened.ref_unit[self.ref],uid)
+        finally:
+            self.store.db.set_authorizer(None)
+    def test_reference_catalog_refreshes_after_source_change(self):
+        before=AgentEvidence(self.store,"demo")
+        old=before.ref_unit[self.ref]
+        self.source.write_text(json.dumps([{"id":"changed","subject":"PROJECT_42","body_text":"Only orange now."}]))
+        self.store.ingest(self.source,"demo",MediaConfig(enabled=False))
+        after=AgentEvidence(self.store,"demo")
+        self.assertNotIn(old,after.unit_ref)
+        result=after.search("orange")
+        self.assertEqual(len(result["evidence"]),1)
 
 if __name__=="__main__":
     unittest.main()
