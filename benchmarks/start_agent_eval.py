@@ -1,4 +1,5 @@
 """Fetch pinned public model/server, start local-only inference and run the evaluation."""
+import argparse
 import hashlib
 import json
 import os
@@ -34,8 +35,11 @@ def download(url,path,expected=None):
         raise ValueError("Download SHA256 mismatch")
     return actual
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suite",choices=["generic","lindo"],default="generic")
+    args=parser.parse_args()
     cfg=read("benchmarks/agent_eval_run.json")
-    out=Path("reports/agent_eval")
+    out=Path("reports/lindo_agent" if args.suite=="lindo" else "reports/agent_eval")
     out.mkdir(parents=True,exist_ok=True)
     # One ordinary read of the user-provided public standard; no credentials or circumvention.
     standard={"url":"https://lindo.petrarch.co/data-standard","verified":False}
@@ -93,7 +97,7 @@ def main():
                     and isinstance(answer.get("citations"),list)):
                 raise RuntimeError("Live model protocol preflight failed; full evaluation not started")
             print("Live model protocol preflight passed: "+preflight["text"],flush=True)
-            subprocess.run([sys.executable,"-m","benchmarks.agent_eval"],check=True)
+            subprocess.run([sys.executable,"-m","benchmarks.lindo_agent_eval" if args.suite=="lindo" else "benchmarks.agent_eval"],check=True)
         finally:
             process.terminate()
             try:
