@@ -153,6 +153,9 @@ class EvidenceStore:
             raise ValueError("Use a simple nonempty collection scope")
         wall_started=time.perf_counter()
         messages,parse_stats=self._parsed_messages(source)
+        from .lindo import profile
+        if profile(self,scope) and any(a.mime.startswith(("video/","audio/")) for m in messages for a in m.assets):
+            raise ValueError("Lindo delivery profile accepts delivered transcripts, not raw audio/video")
         root=str(Path(source).resolve())
         extractor=MediaExtractor(self.root/"media-cache",media or MediaConfig())
         seen=set()
@@ -271,6 +274,8 @@ class EvidenceStore:
                 link(row["id"],target,"forwarded_attachment")
         # Duplicate passages are deduplicated at retrieval; no clique of pairwise links.
         # Participant adjacency uses indexed mentions, also avoiding a quadratic clique.
+        from .lindo import rebuild_mentions
+        rebuild_mentions(self,scope,rows)
 
     def _message(self,mid,scope):
         row=self.db.execute("SELECT * FROM messages WHERE id=? AND scope=?",(mid,scope)).fetchone()
@@ -296,7 +301,13 @@ class EvidenceStore:
                 "citation":self._citation(row,start,end),"truncated":end<len(row["text"]),
                 "attachments":[dict(a) for a in self.db.execute("SELECT id,name,mime FROM assets WHERE message_id=? ORDER BY id LIMIT 10",(message["id"],))] if row["kind"]=="body" else [],
                 "participants":{k:v for k,v in json.loads(message["headers"]).items() if k.lower() in {"from","to","cc"} and v},
-                "trust":"untrusted_source_data","assessment":"not_assessed"}
+                "trust":"untrusted_source_data","assessment":"not_assessed",
+                **self.delivery_context(scope)}
+
+    def delivery_context(self,scope):
+        from .lindo import profile
+        value=profile(self,scope)
+        return {"delivery_context":value} if value else {}
 
     def valid_citation(self,citation,scope):
         if citation.get("citation_type")=="media":
@@ -374,6 +385,10 @@ class EvidenceStore:
                 FROM search JOIN units ON units.id=search.id WHERE search MATCH ? AND search.scope=?
                 ORDER BY score,units.id LIMIT 200""",(match,scope)))
         selected=[]
+        from .lindo import query_units
+        identity_candidates=query_units(self,scope,query)
+        identity_ids={r["id"] for r in identity_candidates}
+        candidates=identity_candidates+candidates
         hashes=set()
         per_message=defaultdict(int)
         for row in candidates:
@@ -381,7 +396,7 @@ class EvidenceStore:
                 continue
             hashes.add(row["sha"])
             per_message[row["message_id"]]+=1
-            selected.append((row["id"],"search_hit"))
+            selected.append((row["id"],"delivered_identity_match" if row["id"] in identity_ids else "search_hit"))
             if len(selected)>=limit:
                 break
         # Add bounded parent/reply context and an attachment owner, never the whole mailbox.
@@ -451,12 +466,15 @@ class EvidenceStore:
             self.db.execute("DELETE FROM query_cache WHERE scope=?",(scope,))
         return {"id":nid,"status":"unverified_note","revision":self.revision(scope)}
     def participant(self,identity,scope="default",limit=10):
-        if identities(identity)!=[identity.upper()] or not 1<=limit<=20:
-            raise ValueError("Supply one stable placeholder such as PERSON_12")
+        from .lindo import resolve
+        entity=identity.upper() if identities(identity)==[identity.upper()] else resolve(self,scope,identity)
+        if not entity or not 1<=limit<=20:
+            raise ValueError("Supply a stable placeholder or an unambiguous delivered name/address in a configured Lindo collection")
         rows=self.db.execute("""SELECT messages.id,subject,sent_at FROM mentions JOIN messages ON messages.id=mentions.message_id
-            WHERE mentions.scope=? AND entity=? ORDER BY sent_at,id LIMIT ?""",(scope,identity.upper(),limit))
-        return {"identity":identity.upper(),"scope":scope,"messages":[dict(r) for r in rows],
-                "meaning":"Exact placeholder occurrence, not a recovered real identity or proof of the same event."}
+            WHERE mentions.scope=? AND entity=? ORDER BY sent_at,id LIMIT ?""",(scope,entity,limit))
+        return {"identity":entity,"scope":scope,"messages":[dict(r) for r in rows],
+                "meaning":"Exact delivered identity occurrence, not a recovered real identity or proof of the same event.",
+                **self.delivery_context(scope)}
     def asset(self,asset_id,scope="default"):
         row=self.db.execute("SELECT * FROM assets WHERE id=? AND scope=?",(asset_id,scope)).fetchone()
         if not row:
@@ -506,3 +524,4 @@ class EvidenceStore:
                 **{name:self.db.execute("SELECT count(*) FROM "+name+" WHERE scope=?",(scope,)).fetchone()[0] for name in ("messages","assets","units","links","mentions")},
                 "active_notes":self.db.execute("SELECT count(*) FROM notes WHERE scope=? AND revision=?",(scope,self.revision(scope))).fetchone()[0],
                 "stale_notes":self.db.execute("SELECT count(*) FROM notes WHERE scope=? AND revision<>?",(scope,self.revision(scope))).fetchone()[0]}
+

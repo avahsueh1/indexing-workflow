@@ -1,0 +1,8 @@
+[
+  {"id":"report","subject":"Project Vesper report","participants":{"from":"Mira Talven <mira.talven@zentrova-holdings.example>"},"body_text":"I delivered the inspection report for Project Vesper."},
+  {"id":"review","subject":"Project Solace review","participants":{"from":"Mira Talven <mira.talven@other.example>"},"body_text":"I approved the Project Solace review."},
+  {"id":"recording","subject":"Project Vesper delivered transcript","participants":{"from":"Neri Valden <neri.valden@zentrova-holdings.example>"},"body_text":"The delivered transcript is attached. The original recording is not supplied.","attachments":[{"path":"delivery.vtt","mime":"text/vtt"}]},
+  {"id":"receipt","subject":"Mailbox receipt","participants":{"from":"Support Team <support@zentrova-holdings.example>"},"body_text":"The receipt is available."},
+  {"id":"unknown-a","subject":"Plan Alpha","body_text":"[REDACTED-NAME] selected Alpha."},
+  {"id":"unknown-b","subject":"Plan Beta","body_text":"[REDACTED-NAME] selected Beta."}
+]

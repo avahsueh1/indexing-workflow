@@ -1,5 +1,6 @@
 {
-  "revision": 2,
+  "revision": 3,
+  "request_timeout_seconds": 600,
   "source_base": "40207395a8942274673e1e4291bb69eb70bbc5f7",
   "model": "Qwen/Qwen3-1.7B-GGUF",
   "model_revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",

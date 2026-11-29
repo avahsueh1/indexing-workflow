@@ -14,7 +14,9 @@ Persistent parsed-mail/media caches, indexed search, bounded context, query cach
 
 ## Answering agent evaluation
 
-A [bounded answering agent](docs/AGENT_EVALUATION.md) now connects a local language model to the email harness. It can request follow-up evidence, answer with source citations, and reuse notes after reopening their sources. The [model evaluation](reports/agent_eval/RESULTS.md) compares full-context answers, retrieval and warm memory, with backend-reported tokens for every model call. These are authored development cases, not validation on real deidentified mail. Lindo section 5 compatibility is still unverified.
+A [bounded answering agent](docs/AGENT_EVALUATION.md) now connects a local language model to the email harness. It can request follow-up evidence, answer with source citations, and reuse notes after reopening their sources. The [model evaluation](reports/agent_eval/RESULTS.md) compares full-context answers, retrieval and warm memory, with backend-reported tokens for every model call. These are authored development cases, not validation on real deidentified mail.
+
+The opt-in [Lindo delivery profile](docs/LINDO_COMPATIBILITY.md) follows the reviewed section 5 requirements: scoped synthetic contact names/addresses, explicit date interpretation, and delivered transcripts with cue timestamps. Try the generated [Lindo-style example](data/lindo_demo); an actual export is still needed to validate compatibility and answer quality.
 
 ## Event-aware checker experiment
 

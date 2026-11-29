@@ -62,7 +62,7 @@ def main():
     model_hash=download("https://huggingface.co/"+cfg["model"]+"/resolve/"+cfg["model_revision"]+"/"+cfg["model_file"],model)
     env=dict(os.environ)
     env["LD_LIBRARY_PATH"]=str(binary.parent)+":"+env.get("LD_LIBRARY_PATH","")
-    threads=min(4,os.cpu_count() or 1)
+    threads=min(2,os.cpu_count() or 1)
     command=[str(binary),"-m",str(model.resolve()),"--host","127.0.0.1","--port","8765",
              "-c","16384","-np","1","-t",str(threads),"-tb",str(threads),"-ngl","0","--jinja",
              "--chat-template-kwargs",json.dumps({"enable_thinking":False}),"--alias","mail-agent","--no-context-shift"]

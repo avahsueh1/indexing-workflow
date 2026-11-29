@@ -212,6 +212,12 @@ class MediaExtractor:
                 elif has_audio:
                     result["status"]="partial"
                     result["errors"].append("transcription disabled or audio starts outside the processed interval")
+            elif mime in {"text/vtt","application/x-subrip","application/x-srt"}:
+                from .transcripts import parse
+                if Path(path).stat().st_size>10*1024*1024:
+                    raise ValueError("Transcript exceeds 10 MB limit")
+                result["units"]=parse(Path(path).read_text(encoding="utf-8-sig"))
+                result["coverage"]={"delivered_cues":len(result["units"]),"original_media_verified":False}
             elif mime.startswith("text/"):
                 result["units"]=[{"kind":"attachment_text","text":Path(path).read_text(encoding="utf-8",errors="replace"),
                                   "extraction":"decoded_text","verified":False}]
@@ -228,3 +234,4 @@ class MediaExtractor:
             temporary.write_text(json.dumps(result,ensure_ascii=False),encoding="utf-8")
             temporary.replace(record)
         return result
+

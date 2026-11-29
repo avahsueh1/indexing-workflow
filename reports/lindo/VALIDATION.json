@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "fixture": "data/lindo_demo",
+  "messages": 6,
+  "named_contact_messages": 2,
+  "retrieved_required_message_ids": [
+    "report",
+    "review"
+  ],
+  "transcript_cue_seconds": [
+    5,
+    8
+  ],
+  "checks": [
+    "exact name/address lookup",
+    "name query retrieves both tasks",
+    "role mailbox stays a mailbox",
+    "generic redactions rejected",
+    "transcript citation hash",
+    "date-policy change stales notes"
+  ],
+  "limits": "Generated fixture; no real export, original recording or LLM answer was evaluated by this check."
+}

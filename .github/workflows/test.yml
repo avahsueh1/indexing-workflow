@@ -16,8 +16,10 @@ jobs:
       - run: python -m pip install -e .
       - run: python -m compileall -q indexing_workflow benchmarks
       - run: python -m unittest discover -s tests -v
+      - run: python -m benchmarks.validate_lindo
       - run: python -m indexing_workflow evaluate --out artifacts/ci-results
       - run: python -m benchmarks.smoke_connection_demo
       - name: Recompute event benchmark metrics
         if: hashFiles('reports/events/evaluation/predictions.jsonl.gz') != ''
         run: python -m benchmarks.validate_events
+

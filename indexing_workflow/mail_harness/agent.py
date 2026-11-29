@@ -151,6 +151,8 @@ class AgentEvidence:
             loc=value["locator"]
             result={"ref":ref,"message":self.message_ref[value["message_id"]],"kind":value["kind"],
                     "subject":value["subject"],"date":value["sent_at"],"participants":value.get("participants",{}),"text":value["text"]}
+            if value.get("delivery_context"):
+                result["delivery_context"]=value["delivery_context"]
             if "asset_id" in loc:
                 asset=self.store.asset(loc["asset_id"],self.scope)
                 result["attachment"]={"name":asset["name"],"mime":asset["mime"],"extraction":loc.get("extraction"),

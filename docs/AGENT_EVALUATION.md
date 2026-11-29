@@ -86,9 +86,7 @@ The model has a maximum output length per call and a bounded call count. These c
 
 ## Lindo and real-data status
 
-The user-provided conversation confirms that Lindo uses consistent identifiers. Its section 5 has not yet been verified, so exact placeholder syntax, realistic-name substitution behavior and consistency scope remain open. The current parser recognizes explicit stable IDs such as PERSON_12 within a configured collection. Do not infer that every Lindo export matches that format.
+Section 5 was successfully fetched and reviewed. Lindo uses consistent synthetic names and contact addresses; continuity across generations depends on the engagement, and delivered raw audio/video is replaced by transcripts. The opt-in [Lindo profile](LINDO_COMPATIBILITY.md) adds scoped contact aliases, explicit date interpretation and VTT/SRT cue ingestion. The generic PERSON_12 answering benchmark is separate from these compatibility tests.
 
-The launcher records an ordinary attempt to read https://lindo.petrarch.co/data-standard in reports/agent_eval/lindo_access.json. A successful download still needs review before any claim of compatibility.
-
-Real deidentified email validation is pending an approved sample and the actual export rules. The synthetic corpus and local text-model results do not establish production reliability. A real-data review should separately assess answer correctness, source support, appropriate uncertainty, placeholder collisions, lost thread headers and media recognition errors.
+Real deidentified email validation is pending an approved sample and the delivery manifest/report. The synthetic corpus and local text-model results do not establish production reliability. A real-data review should separately assess answer correctness, source support, appropriate uncertainty, alias collisions, lost thread headers and media recognition errors.
 

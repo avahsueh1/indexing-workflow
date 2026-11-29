@@ -128,7 +128,7 @@ def main():
         cases=cases[:args.limit]
     Path("artifacts").mkdir(exist_ok=True)
     store,setup=prepare_store(tempfile.mkdtemp(prefix="agent-eval-",dir="artifacts"))
-    backend=ChatBackend(args.endpoint,args.model)
+    backend=ChatBackend(args.endpoint,args.model,timeout=600)
     records=[]
     notes=[]
     started=time.perf_counter()
