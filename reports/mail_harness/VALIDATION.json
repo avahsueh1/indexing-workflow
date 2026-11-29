@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "units": 260,
+  "messages": 196,
+  "attachments": 13,
+  "retrieval_settings": 48,
+  "agent_tool_sessions": 48,
+  "cited_excerpt_occurrences_checked": 653,
+  "checks": [
+    "source body offsets and hashes",
+    "attachment owner and byte hashes",
+    "frame and audio timestamps",
+    "serialized context bounds",
+    "saved evidence coverage",
+    "saved token counts",
+    "session excerpt suppression",
+    "warm parse/extraction cache",
+    "new message attachment reuse",
+    "caption provenance"
+  ],
+  "limits": "Integrity and authored evidence coverage only; not human/LLM answer accuracy, real-email recall or recognition accuracy."
+}
