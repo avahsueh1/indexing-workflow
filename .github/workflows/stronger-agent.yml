@@ -1,0 +1,66 @@
+name: stronger answering agent comparison
+on:
+  push:
+    branches: ['experiment/stronger-agent']
+    paths: ['benchmarks/stronger_agent_run.json', '.github/workflows/stronger-agent.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [full-0, full-1, full-2, full-3, retrieval-memory]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - run: python -m compileall -q indexing_workflow benchmarks
+      - run: python -m benchmarks.start_stronger_agent --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stronger-${{ matrix.shard }}
+          path: reports/stronger_agent/${{ matrix.shard }}/
+          if-no-files-found: error
+  collect:
+    needs: evaluate
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stronger-*
+          path: artifacts/stronger-results
+      - name: Arrange controlled results
+        run: |
+          mkdir -p reports/stronger_agent
+          for shard in full-0 full-1 full-2 full-3 retrieval-memory; do
+            if [ -d "artifacts/stronger-results/stronger-$shard" ]; then
+              cp -R "artifacts/stronger-results/stronger-$shard" "reports/stronger_agent/$shard"
+            fi
+          done
+      - run: python -m benchmarks.merge_stronger_agent
+      - name: Preserve generated-fixture results
+        if: always()
+        env:
+          RESULT_BRANCH: results/stronger-agent-${{ github.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$RESULT_BRANCH"
+          git add reports/stronger_agent/
+          git diff --cached --quiet || git commit -m 'Record larger-model comparison on generated fixtures'
+          git push origin "HEAD:refs/heads/$RESULT_BRANCH"

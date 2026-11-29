@@ -1,0 +1,31 @@
+{
+  "revision": 1,
+  "request_timeout_seconds": 1800,
+  "source_base": "4f00da6ac60948f9cf08b688c67e8f9b1613565d",
+  "model": "Qwen/Qwen3-8B-GGUF",
+  "model_revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+  "model_file": "Qwen3-8B-Q4_K_M.gguf",
+  "server_release": "b12843",
+  "server_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12843/llama-b12843-bin-ubuntu-x64.tar.gz",
+  "server_sha256": "742c6c06c363a6f58812d3bef9862a98d3c204ee167cc22edfaa9b1b9e9d386f",
+  "seed": 42,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "thinking": false,
+  "max_model_calls": 4,
+  "max_output_tokens_per_call": 384,
+  "questions": 12,
+  "conditions": [
+    "full_context",
+    "retrieval",
+    "memory"
+  ],
+  "prompt_cache": false,
+  "measurement": "actual backend usage including conversation replay",
+  "lindo_status": "Section 5 reviewed: consistent synthetic names and addresses; continuity depends on engagement; raw audio/video replaced by transcripts. This benchmark remains a generic token fixture.",
+  "model_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+  "memory_policy": "Unreviewed candidate notes, explicitly experimental, matching the original baseline. Reviewed memory is a separate follow-up condition.",
+  "ordering": "Full context split over four independent shards; retrieval and warm memory sequential in a fifth shard. Warm notes are seeded only after all 12 cold retrieval questions.",
+  "comparison_limit": "Different model size and quantization; not an isolated parameter-count ablation. Model capability must be assessed from results.",
+  "data": "Generated fixtures only; never a real Lindo export"
+}
