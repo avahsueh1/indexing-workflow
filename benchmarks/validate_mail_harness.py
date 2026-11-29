@@ -52,10 +52,13 @@ def main():
         nonlocal quote_count
         unit=units[excerpt["id"]]
         cite=excerpt["citation"]
-        assert unit["scope"]==scope and unit["kind"]==excerpt["kind"]
+        assert unit["scope"]==scope
+        if "kind" in excerpt:
+            assert unit["kind"]==excerpt["kind"]
         assert unit["kind"] not in {"quoted","signature"}
         assert excerpt["message_id"]==unit["message_id"]
-        assert excerpt["locator"]==json.loads(unit["locator"])
+        if "locator" in excerpt:
+            assert excerpt["locator"]==json.loads(unit["locator"])
         assert cite["unit_id"]==unit["id"] and cite["unit_sha256"]==unit["sha"]
         a,b=cite["quote_start"],cite["quote_end"]
         assert 0<=a<b<=len(unit["text"])

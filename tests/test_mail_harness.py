@@ -200,6 +200,7 @@ class MailHarnessTests(unittest.TestCase):
         self.assertTrue(first["evidence"][0]["text"])
         self.assertNotIn("text",second["evidence"][0])
         self.assertIn("text_omitted",second["evidence"][0])
+        self.assertLess(len(json.dumps(second)),len(json.dumps(first)))
         reopened=session.call("open_evidence",{"unit_id":first["evidence"][0]["id"],"repeat_text":True})
         self.assertIn("text",reopened)
 

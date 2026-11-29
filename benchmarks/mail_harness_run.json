@@ -9,11 +9,12 @@
   ],
   "query_chars": 8000,
   "seed": 42,
-  "revision": 3,
+  "revision": 4,
   "changes": [
     "Preserve HTML quote structure and supplied participant fields",
     "Normalize JSON message-ID brackets",
     "Validate source citations, budgets, coverage and tokens from saved artifacts",
-    "Measure delivered excerpts with and without session deduplication"
+    "Measure delivered excerpts with and without session deduplication",
+    "Use compact citation references for already-delivered excerpts; initial omission notices added tokens for short messages"
   ]
 }
