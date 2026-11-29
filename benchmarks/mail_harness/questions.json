@@ -1,0 +1,96 @@
+{
+  "status": "controlled_authored_integration_cases",
+  "questions": [
+    {
+      "id": "choice-context",
+      "query": "PROJECT_42 shipping label choice",
+      "groups": [
+        {
+          "mid": "choice-1"
+        },
+        {
+          "mid": "choice-2"
+        }
+      ]
+    },
+    {
+      "id": "changed-decision",
+      "query": "PROJECT_42 superseded green shipping label",
+      "groups": [
+        {
+          "mid": "choice-2"
+        },
+        {
+          "mid": "choice-3"
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "query": "PROJECT_91 Cedar Room booking",
+      "groups": [
+        {
+          "mid": "contact-1",
+          "text": "Cedar Room"
+        },
+        {
+          "mid": "contact-2",
+          "text": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "image-evidence",
+      "query": "PROJECT_42 delivery GATE C FRIDAY",
+      "groups": [
+        {
+          "kind": "ocr",
+          "text": "GATE C",
+          "mime": "image/"
+        }
+      ]
+    },
+    {
+      "id": "video-speech",
+      "query": "delivery gate Charlie shipment Friday",
+      "groups": [
+        {
+          "kind": "transcript",
+          "text": "Friday"
+        }
+      ]
+    },
+    {
+      "id": "video-visual",
+      "query": "ORDER 73 DELAYED UNTIL FRIDAY",
+      "groups": [
+        {
+          "kind": "ocr",
+          "text": "DELAYED",
+          "mime": "video/",
+          "min_seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "mbox",
+      "query": "PROJECT_77 cabinet Delta storage",
+      "groups": [
+        {
+          "mid": "mbox-1@fixture",
+          "text": "cabinet Delta"
+        }
+      ]
+    },
+    {
+      "id": "generic-plan",
+      "query": "plan Alpha selected",
+      "groups": [
+        {
+          "mid": "orphan-1",
+          "text": "Alpha"
+        }
+      ]
+    }
+  ]
+}

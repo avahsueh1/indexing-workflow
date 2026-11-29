@@ -1,0 +1,518 @@
+[
+  {
+    "id": "34042825c940ca8674761d54",
+    "message_id": "9a526953d4a709a20715d25b",
+    "name": "silent.mp4",
+    "mime": "video/mp4",
+    "sha256": "4ce00277ae08b1dc570aee13f62624702c85eea5bad4cceb98eec6d8fce50ff8",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/4ce00277ae08b1dc570aee13f62624702c85eea5bad4cceb98eec6d8fce50ff8",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "audio_present": false,
+      "audio_start_seconds": 0,
+      "complete_visual_coverage": false,
+      "duration_seconds": 8.0,
+      "processed_until_seconds": 8.0,
+      "sample_interval_seconds": 1,
+      "video_sampling": "original decoded frame timestamps, sampled at configured minimum interval",
+      "video_start_seconds": 0
+    },
+    "frames": [
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0001.png",
+        "seconds": 0.0,
+        "sha256": "a9ddbd5667318b3b945b134e0edbfd34223342eedd23f17aa057bdff5e7ac737"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0002.png",
+        "seconds": 1.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0003.png",
+        "seconds": 2.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0004.png",
+        "seconds": 3.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0005.png",
+        "seconds": 4.0,
+        "sha256": "6f6ac72e6373e7eb706b3fb86204a6f585d5c7e2894f6345c177cba91d73ded9"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0006.png",
+        "seconds": 5.0,
+        "sha256": "1e63ac8a23bf767e28a3ec03aabdc2d1965d76add7b7f30c37c22c0337f1f416"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0007.png",
+        "seconds": 6.0,
+        "sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0008.png",
+        "seconds": 7.0,
+        "sha256": "c5d82cdadcc7eb58e8fcaacb9695e23470412111abaede423071845938c579d6"
+      }
+    ],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "generic"
+  },
+  {
+    "id": "68b13860dd902d42f2b76615",
+    "message_id": "44bf4bf9b7c5989bf2980455",
+    "name": "diagram.png",
+    "mime": "image/png",
+    "sha256": "48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "captions": false,
+      "ocr": true
+    },
+    "frames": [],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "generic"
+  },
+  {
+    "id": "ababc0547381332be97f5603",
+    "message_id": "ae47ecb975ff3138d7b80693",
+    "name": "diagram.png",
+    "mime": "image/png",
+    "sha256": "48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "captions": false,
+      "ocr": true
+    },
+    "frames": [],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "generic"
+  },
+  {
+    "id": "fc42418518b4cd45a4da07b1",
+    "message_id": "47d4fdc37a4d96ba209bfe1b",
+    "name": "update.mp4",
+    "mime": "video/mp4",
+    "sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "audio_present": true,
+      "audio_start_seconds": 0,
+      "complete_visual_coverage": false,
+      "duration_seconds": 8.0,
+      "processed_until_seconds": 8.0,
+      "sample_interval_seconds": 1,
+      "video_sampling": "original decoded frame timestamps, sampled at configured minimum interval",
+      "video_start_seconds": 0
+    },
+    "frames": [
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0001.png",
+        "seconds": 0.0,
+        "sha256": "a9ddbd5667318b3b945b134e0edbfd34223342eedd23f17aa057bdff5e7ac737"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0002.png",
+        "seconds": 1.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0003.png",
+        "seconds": 2.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0004.png",
+        "seconds": 3.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0005.png",
+        "seconds": 4.0,
+        "sha256": "6f6ac72e6373e7eb706b3fb86204a6f585d5c7e2894f6345c177cba91d73ded9"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0006.png",
+        "seconds": 5.0,
+        "sha256": "1e63ac8a23bf767e28a3ec03aabdc2d1965d76add7b7f30c37c22c0337f1f416"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0007.png",
+        "seconds": 6.0,
+        "sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0008.png",
+        "seconds": 7.0,
+        "sha256": "c5d82cdadcc7eb58e8fcaacb9695e23470412111abaede423071845938c579d6"
+      }
+    ],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "generic"
+  },
+  {
+    "id": "21901ba10fc442ae1fbca825",
+    "message_id": "f0d03055b363f2bbbf50a2cd",
+    "name": "diagram.png",
+    "mime": "image/png",
+    "sha256": "48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "captions": false,
+      "ocr": true
+    },
+    "frames": [],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "named"
+  },
+  {
+    "id": "cf338c4f06ea88716998043e",
+    "message_id": "026dbf4b6bfb00e03cb00903",
+    "name": "silent.mp4",
+    "mime": "video/mp4",
+    "sha256": "4ce00277ae08b1dc570aee13f62624702c85eea5bad4cceb98eec6d8fce50ff8",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/4ce00277ae08b1dc570aee13f62624702c85eea5bad4cceb98eec6d8fce50ff8",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "audio_present": false,
+      "audio_start_seconds": 0,
+      "complete_visual_coverage": false,
+      "duration_seconds": 8.0,
+      "processed_until_seconds": 8.0,
+      "sample_interval_seconds": 1,
+      "video_sampling": "original decoded frame timestamps, sampled at configured minimum interval",
+      "video_start_seconds": 0
+    },
+    "frames": [
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0001.png",
+        "seconds": 0.0,
+        "sha256": "a9ddbd5667318b3b945b134e0edbfd34223342eedd23f17aa057bdff5e7ac737"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0002.png",
+        "seconds": 1.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0003.png",
+        "seconds": 2.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0004.png",
+        "seconds": 3.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0005.png",
+        "seconds": 4.0,
+        "sha256": "6f6ac72e6373e7eb706b3fb86204a6f585d5c7e2894f6345c177cba91d73ded9"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0006.png",
+        "seconds": 5.0,
+        "sha256": "1e63ac8a23bf767e28a3ec03aabdc2d1965d76add7b7f30c37c22c0337f1f416"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0007.png",
+        "seconds": 6.0,
+        "sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0008.png",
+        "seconds": 7.0,
+        "sha256": "c5d82cdadcc7eb58e8fcaacb9695e23470412111abaede423071845938c579d6"
+      }
+    ],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "named"
+  },
+  {
+    "id": "da2033dc419ebbc83317b09f",
+    "message_id": "0251b9f7fa98964d2e3eb653",
+    "name": "diagram.png",
+    "mime": "image/png",
+    "sha256": "48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "captions": false,
+      "ocr": true
+    },
+    "frames": [],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "named"
+  },
+  {
+    "id": "f1a8de92a25990f5bc698356",
+    "message_id": "cd576c118970a74428c45838",
+    "name": "update.mp4",
+    "mime": "video/mp4",
+    "sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "audio_present": true,
+      "audio_start_seconds": 0,
+      "complete_visual_coverage": false,
+      "duration_seconds": 8.0,
+      "processed_until_seconds": 8.0,
+      "sample_interval_seconds": 1,
+      "video_sampling": "original decoded frame timestamps, sampled at configured minimum interval",
+      "video_start_seconds": 0
+    },
+    "frames": [
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0001.png",
+        "seconds": 0.0,
+        "sha256": "a9ddbd5667318b3b945b134e0edbfd34223342eedd23f17aa057bdff5e7ac737"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0002.png",
+        "seconds": 1.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0003.png",
+        "seconds": 2.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0004.png",
+        "seconds": 3.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0005.png",
+        "seconds": 4.0,
+        "sha256": "6f6ac72e6373e7eb706b3fb86204a6f585d5c7e2894f6345c177cba91d73ded9"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0006.png",
+        "seconds": 5.0,
+        "sha256": "1e63ac8a23bf767e28a3ec03aabdc2d1965d76add7b7f30c37c22c0337f1f416"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0007.png",
+        "seconds": 6.0,
+        "sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0008.png",
+        "seconds": 7.0,
+        "sha256": "c5d82cdadcc7eb58e8fcaacb9695e23470412111abaede423071845938c579d6"
+      }
+    ],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "named"
+  },
+  {
+    "id": "1b6ce37bc3be2666c55d3fb2",
+    "message_id": "ad28ab8717de51b2e75ebc3f",
+    "name": "diagram.png",
+    "mime": "image/png",
+    "sha256": "48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "captions": false,
+      "ocr": true
+    },
+    "frames": [],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "pseudonym"
+  },
+  {
+    "id": "8e91b72dcf3d9c54d6a67fe3",
+    "message_id": "684e0553d8f14a40cf16b3bb",
+    "name": "diagram.png",
+    "mime": "image/png",
+    "sha256": "48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "captions": false,
+      "ocr": true
+    },
+    "frames": [],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "pseudonym"
+  },
+  {
+    "id": "8f6ee58e20a5aa1603e9f8df",
+    "message_id": "ff431f6965a7ef855e9289e4",
+    "name": "silent.mp4",
+    "mime": "video/mp4",
+    "sha256": "4ce00277ae08b1dc570aee13f62624702c85eea5bad4cceb98eec6d8fce50ff8",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/4ce00277ae08b1dc570aee13f62624702c85eea5bad4cceb98eec6d8fce50ff8",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "audio_present": false,
+      "audio_start_seconds": 0,
+      "complete_visual_coverage": false,
+      "duration_seconds": 8.0,
+      "processed_until_seconds": 8.0,
+      "sample_interval_seconds": 1,
+      "video_sampling": "original decoded frame timestamps, sampled at configured minimum interval",
+      "video_start_seconds": 0
+    },
+    "frames": [
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0001.png",
+        "seconds": 0.0,
+        "sha256": "a9ddbd5667318b3b945b134e0edbfd34223342eedd23f17aa057bdff5e7ac737"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0002.png",
+        "seconds": 1.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0003.png",
+        "seconds": 2.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0004.png",
+        "seconds": 3.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0005.png",
+        "seconds": 4.0,
+        "sha256": "6f6ac72e6373e7eb706b3fb86204a6f585d5c7e2894f6345c177cba91d73ded9"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0006.png",
+        "seconds": 5.0,
+        "sha256": "1e63ac8a23bf767e28a3ec03aabdc2d1965d76add7b7f30c37c22c0337f1f416"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0007.png",
+        "seconds": 6.0,
+        "sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/46bf885153345967cc10500e1d31e61fab177aee7cccb344c88bd8eedcc17011/frame-0008.png",
+        "seconds": 7.0,
+        "sha256": "c5d82cdadcc7eb58e8fcaacb9695e23470412111abaede423071845938c579d6"
+      }
+    ],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "pseudonym"
+  },
+  {
+    "id": "a5ce573de08bf013347be22c",
+    "message_id": "6770a88e43894505cb477331",
+    "name": "update.mp4",
+    "mime": "video/mp4",
+    "sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "audio_present": true,
+      "audio_start_seconds": 0,
+      "complete_visual_coverage": false,
+      "duration_seconds": 8.0,
+      "processed_until_seconds": 8.0,
+      "sample_interval_seconds": 1,
+      "video_sampling": "original decoded frame timestamps, sampled at configured minimum interval",
+      "video_start_seconds": 0
+    },
+    "frames": [
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0001.png",
+        "seconds": 0.0,
+        "sha256": "a9ddbd5667318b3b945b134e0edbfd34223342eedd23f17aa057bdff5e7ac737"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0002.png",
+        "seconds": 1.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0003.png",
+        "seconds": 2.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0004.png",
+        "seconds": 3.0,
+        "sha256": "f031fde7725d9046f1f0cccf3e1b25246581387460c21c3d1a8b5134a646ed5d"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0005.png",
+        "seconds": 4.0,
+        "sha256": "6f6ac72e6373e7eb706b3fb86204a6f585d5c7e2894f6345c177cba91d73ded9"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0006.png",
+        "seconds": 5.0,
+        "sha256": "1e63ac8a23bf767e28a3ec03aabdc2d1965d76add7b7f30c37c22c0337f1f416"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0007.png",
+        "seconds": 6.0,
+        "sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261"
+      },
+      {
+        "path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/media-cache/7c939fce62de538968e6f130f7ebba6d2d3172ae2aad2cdb5bf89e4801418495/frame-0008.png",
+        "seconds": 7.0,
+        "sha256": "c5d82cdadcc7eb58e8fcaacb9695e23470412111abaede423071845938c579d6"
+      }
+    ],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "pseudonym"
+  },
+  {
+    "id": "cd0b8307d75f71797fa84edc",
+    "message_id": "d910eef2457ff14910d3e6cf",
+    "name": "diagram.png",
+    "mime": "image/png",
+    "sha256": "48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "local_path": "/home/runner/work/indexing-workflow/indexing-workflow/artifacts/mail-harness-evaluation-mg37gwou/blobs/48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+    "content_id": "",
+    "status": "complete",
+    "coverage": {
+      "captions": false,
+      "ocr": true
+    },
+    "frames": [],
+    "errors": [],
+    "description_status": "OCR/transcripts/captions are machine extractions, not verified facts.",
+    "scope": "pseudonym"
+  }
+]
