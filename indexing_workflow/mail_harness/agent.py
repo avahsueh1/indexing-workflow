@@ -223,7 +223,7 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
     if mode not in {"full_context","retrieval","memory"} or not 1<=max_model_calls<=8:
         raise ValueError("Invalid agent mode or call limit")
     if not question.strip() or len(question)>2000:
-        raise ValueError("Use a question of 1-2000 characters")
+        raise ValueError("Use a question of 1–2000 characters")
     started=time.perf_counter()
     source_revision=store.revision(scope)
     bridge=AgentEvidence(store,scope,memory_enabled=mode=='memory',allow_unreviewed_memory=allow_unreviewed_memory)
@@ -285,6 +285,7 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
            "cached_prompt_tokens":sum(t["response"]["usage"].get("prompt_tokens_details",{}).get("cached_tokens",0) for t in trace)}
     costs=[t["response"]["estimated_api_cost_usd"] for t in trace]
     result={"mode":mode,"question":question,"answer":final,"error":None if final else error or "No valid answer",
+            "memory_policy":("experimental_pending" if allow_unreviewed_memory else "approved_only") if mode=="memory" else "disabled",
             "usage":usage,"estimated_api_cost_usd":sum(costs) if costs and all(c is not None for c in costs) else None,
             "seconds":time.perf_counter()-started,"model_calls":len(trace),"tool_calls":len(bridge.tool_events),
             "trace":trace,"tools":bridge.tool_events,"visible_refs":sorted(bridge.seen),

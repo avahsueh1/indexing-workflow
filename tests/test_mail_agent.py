@@ -56,6 +56,15 @@ class AgentTests(unittest.TestCase):
         answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]),save_note=True)
         packet=AgentEvidence(self.store,"demo",memory_enabled=False).search("PROJECT_42")
         self.assertEqual(packet.get("memory_notes"),[])
+
+    def test_default_memory_excludes_pending_notes_and_experiment_is_explicit(self):
+        answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]),save_note=True)
+        normal=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]),mode="memory")
+        experimental=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]),mode="memory",allow_unreviewed_memory=True)
+        self.assertEqual(normal["memory_policy"],"approved_only")
+        self.assertFalse(any(t["name"]=="open_evidence" for t in normal["tools"]))
+        self.assertEqual(experimental["memory_policy"],"experimental_pending")
+        self.assertTrue(any(t["name"]=="open_evidence" for t in experimental["tools"]))
     def test_full_context_is_complete_and_one_model_call(self):
         result=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]),mode="full_context")
         self.assertEqual(len(result["visible_refs"]),2)

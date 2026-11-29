@@ -92,6 +92,23 @@ class MemoryReviewTests(unittest.TestCase):
         self.assertEqual(self.store.memory("PROJECT_42", "demo"), [])
         self.assertEqual(self.store.search("PROJECT_42", "demo")["memory_notes"], [])
 
+    def test_benchmark_receipt_is_bound_to_exact_note_and_sources(self):
+        from benchmarks.reviewed_memory_eval import apply_reviews
+        from indexing_workflow.mail_harness.mail import digest
+        note={"question":"PROJECT_42 label?","note":"The label is green.","citations":[self.cite]}
+        decision={"question":note["question"],"note_sha256":digest(note["question"]+"\n"+note["note"]),
+                  "citations":note["citations"],"decision":"approved","rationale":"The sole source explicitly states the label color."}
+        value={"reviewer":"test reviewer","reviewer_kind":"assistant","decisions":[decision]}
+        receipt=self.root/"reviews.json"
+        receipt.write_text(json.dumps(value))
+        changed={**note,"note":"The label is orange."}
+        with self.assertRaises(ValueError):
+            apply_reviews(self.store,[changed],receipt)
+        audit=apply_reviews(self.store,[note],receipt)
+        self.assertEqual(audit[0]["result"]["review"]["decision"],"approved")
+        self.assertEqual(audit[0]["result"]["review"]["reviewer_kind"],"assistant")
+        self.assertEqual(self.store.memory("PROJECT_42","demo")[0]["note"],note["question"]+"\n"+note["note"])
+
 
 if __name__ == "__main__":
     unittest.main()
