@@ -9,6 +9,10 @@ This workflow indexes email conversations and attachment extractions locally, th
 - Your existing agent decides what to retrieve and reasons over evidence. The harness exposes MCP tools or a CLI. No autonomous LLM or paid model API is automatically invoked.
 - [Agent instructions](../agents/email_researcher.md) define evidence inspection, uncertainty and memory behavior. [AGENTS.md](../AGENTS.md) makes these instructions discoverable to repository-aware agents.
 
+Parsing, hashing, indexing and traversal are ordinary code. A fixed store and query configuration produce repeatable retrieval; media models use fixed revisions and decoding settings, but their numerical outputs are not guaranteed identical across hardware/library builds. An attached LLM agent may also vary. Persisted extraction results let repeat queries reuse the same recorded evidence.
+
+This is a workflow: Python runs the ingestion/retrieval steps, the MCP server supplies the agent's tools, and Markdown defines how the agent investigates and cites a result. The email graph uses explicit reply/reference/attachment links; it does not run Graphify's semantic graph extractor.
+
 ## Install and ingest
 
 Use Python 3.11. From the repository root:
@@ -112,11 +116,40 @@ For now, exact keyword search is the inexpensive default. Semantic reranking, ad
 ~~~sh
 python -m unittest discover -s tests -v
 python -m benchmarks.mail_harness_experiment --captions
+python -m benchmarks.validate_mail_harness
 python -m benchmarks.smoke_mail_mcp
 ~~~
 
 The media experiment additionally needs espeak-ng and DejaVu fonts to generate controlled synthetic audio/images, plus tiktoken for illustrative token counts and the official mcp Python client for the protocol smoke test. It is designed for the Linux CI environment. The core email/store tests also run on Windows.
 
-See reports/mail_harness for measured results. Integration fixtures test mechanics with authored emails and generated media. They are not independent proof of extraction accuracy, agent answer correctness, or performance on an unknown real deidentified corpus.
+See [measured results](../reports/mail_harness/RESULTS.md) and [artifact validation](../reports/mail_harness/VALIDATION.json). Integration fixtures test mechanics with authored emails and generated media. They are not independent proof of extraction accuracy, agent answer correctness, or performance on an unknown real deidentified corpus.
 
 A vision-capable agent can request inspect_image for an original picture or one sampled video frame. The server sends an actual MCP image content block plus source metadata, with at most two bounded previews per session. These visual inputs have model-specific token costs outside the text-character budget. Transcription timestamps account for an audio stream that starts later than the video.
+
+## Try the committed example
+
+The repository includes generated email/media fixtures, not anyone's mailbox. After installing the media dependencies, run:
+
+~~~sh
+python -m indexing_workflow.mail_harness --store artifacts/mail-demo --scope sample ingest data/mail_harness/pseudonym --strict
+python -m indexing_workflow.mail_harness --store artifacts/mail-demo --scope sample query "PROJECT_42 shipping label" --max-chars 8000
+~~~
+
+For a real collection, use a separate store and a scope that corresponds to one consistent deidentification mapping. Preserve Message-ID, In-Reply-To, References, available dates and attachment ownership during export whenever the data-sharing rules allow it. If the deidentification method is unknown, do not assume placeholders from separate exports share an identity mapping.
+
+## Next optimization experiments
+
+1. Measure evidence recall and answer support on a small representative deidentified mailbox before scaling. Include removed headers, ambiguous replies, duplicate forwards and missing attachments.
+2. Compare the inexpensive lexical index with the existing repository's neural retrieval approach on paraphrases and vocabulary mismatches. They are separate implementations today; semantic fallback is not wired into this mail harness.
+3. Select video frames around scene changes or a retrieved time interval, then compare missed evidence against fixed sampling. Sampling more often increases OCR and visual-token work.
+4. Consider thread summaries with source dependencies. The current memory invalidation is conservative: any collection update makes all old notes stale. A narrower invalidation policy must still catch new replies that contradict an earlier conclusion.
+5. Measure the connected agent's actual input/output and image tokens, latency and billed cost. Local text-token estimates do not measure that bill, and provider prompt caching has separate rules.
+
+## Primary implementation references
+
+- [Python email message parsing](https://docs.python.org/3/library/email.message.html)
+- [SQLite FTS5](https://www.sqlite.org/fts5.html)
+- [Tesseract command-line use](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html)
+- [FFmpeg filters and timestamps](https://ffmpeg.org/ffmpeg-filters.html)
+- [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper)
+- [MCP stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) and [tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)

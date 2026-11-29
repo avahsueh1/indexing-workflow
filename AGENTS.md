@@ -1,6 +1,6 @@
 # Working on this repository
 
-This project is a research prototype for cited cross-document retrieval. Preserve prior benchmark results and distinguish controlled integration tests from real-corpus validation.
+This repository participates in the wider petrarch project. It is a research prototype for cited cross-document retrieval. Preserve prior benchmark results and distinguish controlled integration tests from real-corpus validation.
 
 For email/media research, read [agents/email_researcher.md](agents/email_researcher.md) and [docs/MAIL_HARNESS.md](docs/MAIL_HARNESS.md). Use the harness tools to obtain bounded evidence. Markdown instructions guide the connected agent; Python executes parsing, storage, extraction and retrieval.
 

@@ -6,6 +6,12 @@ A runnable experiment for finding and explaining connections across document col
 
 Start with the [pretrained experiment findings](reports/neural/RESULTS.md), [neural workflow and commands](docs/NEURAL_WORKFLOW.md), [original benchmark findings](reports/benchmarks/RESULTS.md), [Graphify source review](docs/GRAPHIFY_REVIEW.md), and [architecture](docs/ARCHITECTURE.md).
 
+## Email, media and agent memory harness
+
+The [email harness](docs/MAIL_HARNESS.md) imports EML, mbox and JSON mail, preserves explicit threads and attachments, handles stable pseudonyms without merging generic redactions, and extracts image text, video frames and timestamped speech. An existing agent can use eight bounded MCP tools and [research instructions](agents/email_researcher.md) to search, inspect sources and save cited notes.
+
+Persistent parsed-mail/media caches, indexed search, bounded context, query caching and compact references for previously delivered excerpts reduce repeated work. Notes are marked unverified and become stale when the collection changes. The harness does not automatically run an answering LLM. Read the [controlled test results and token measurements](reports/mail_harness/RESULTS.md) before relying on it for real deidentified mail.
+
 ## Event-aware checker experiment
 
 An optional [event checker](docs/EVENT_CHECKER.md) extracts participants, actions, targets and dates and checks exact source sentences. The [new full-document evaluation](reports/events/RESULTS.md) covers 18 public documents and 36 provisional questions, plus the 50 prior regression cases. It removes all eight previously reviewed misleading links but retains only four of 17 useful ones. On the new held-out cases it accepts only one of 12 supported/refuted statements, so it remains experimental. Independent human review is pending; the [review packet](reports/events/evaluation/review/CONNECTIONS.md) and blank judgments are ready.
