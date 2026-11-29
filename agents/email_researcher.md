@@ -35,7 +35,10 @@ Keep notes short. Do not duplicate full email threads in memory. A correct narro
 - thread_context(message_id, limit=6, max_chars=8000)
 - participant_messages(identity, limit=10)
 - attachment_info(asset_id)
+- inspect_image(asset_id, frame_index=0, max_side=1024)
 - find_memory(query, limit=5)
 - save_memory(note, citations)
 
 The MCP server defaults to 20 tool calls and 48,000 tool-output characters per session. This bounds tool context, not total LLM tokens or the agent's spending outside the harness. A cached search response still costs input tokens if the agent rereads it.
+
+Repeated identical excerpts are omitted within a tool session. Their citations remain available. Use open_evidence with repeat_text=true if the text must be shown again. Visual inspection is limited to two image/frame previews per session and requires a vision-capable agent; its token cost is separate from the text-output budget.

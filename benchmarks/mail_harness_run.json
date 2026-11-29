@@ -9,5 +9,6 @@
   ],
   "query_chars": 8000,
   "seed": 42,
-  "revision": 1
+  "revision": 2,
+  "changes": "Add parser-cache invalidation, empty-import removal, scoped image inspection, delayed-audio timestamps, repeated-excerpt suppression and fresh-run isolation."
 }

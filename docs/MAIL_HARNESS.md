@@ -91,7 +91,7 @@ Install the package in that Python environment first. On Windows, use the absolu
 
 Ask your agent: “Follow agents/email_researcher.md. Use the mail-evidence tools to investigate PROJECT_42 and cite the source messages and attachments.”
 
-The seven tools support search, precise excerpts, bounded thread context, stable participant lookup, attachment inspection, current memory lookup and cited-note storage. There is no send-email, arbitrary shell or network-fetch tool. Default session limits are 20 tool calls and 48,000 output characters. These are tool-context limits, not a guarantee of total LLM token usage or cost.
+The eight tools support search, precise excerpts, bounded thread context, stable participant lookup, attachment inspection, bounded image/frame previews, current memory lookup and cited-note storage. There is no send-email, arbitrary shell or network-fetch tool. Default session limits are 20 tool calls and 48,000 output characters. These are tool-context limits, not a guarantee of total LLM token usage or cost.
 
 ## Memory and optimization
 
@@ -101,7 +101,7 @@ The persistent store has three distinct layers:
 2. Derived extraction/index caches, keyed by content and extractor/model configuration.
 3. Short unverified notes with source citations and a collection revision.
 
-Unchanged messages skip reindexing. Identical media reuses extraction. Search uses an indexed BM25 query rather than sending the mailbox to an LLM. Results deduplicate exact text and cap per-message excerpts. Context expansion follows only nearby explicit links. Query results are cached against collection revision and retrieval settings. Notes become stale when any source changes, including new replies that could change an earlier conclusion.
+Unchanged input files reuse parsed messages; content/dependency hashes are still checked. Unchanged messages skip reindexing. Identical media reuses extraction. Search uses an indexed BM25 query rather than sending the mailbox to an LLM. Results deduplicate exact text and cap per-message excerpts. Context expansion follows only nearby explicit links. Query results are cached against collection revision and retrieval settings. Repeated identical excerpts are omitted within an MCP session; their citations remain, and open_evidence(repeat_text=true) can request the text again. Notes become stale when any source changes, including new replies that could change an earlier conclusion.
 
 A cache saves processing; rereading cached text still consumes agent input tokens. Targeted retrieval and short packets reduce context size. Memory is useful only when reopening its evidence costs less than rediscovering it. Do not replace citations with an unverified rolling summary.
 
@@ -118,3 +118,5 @@ python -m benchmarks.smoke_mail_mcp
 The media experiment additionally needs espeak-ng and DejaVu fonts to generate controlled synthetic audio/images, plus tiktoken for illustrative token counts and the official mcp Python client for the protocol smoke test. It is designed for the Linux CI environment. The core email/store tests also run on Windows.
 
 See reports/mail_harness for measured results. Integration fixtures test mechanics with authored emails and generated media. They are not independent proof of extraction accuracy, agent answer correctness, or performance on an unknown real deidentified corpus.
+
+A vision-capable agent can request inspect_image for an original picture or one sampled video frame. The server sends an actual MCP image content block plus source metadata, with at most two bounded previews per session. These visual inputs have model-specific token costs outside the text-character budget. Transcription timestamps account for an audio stream that starts later than the video.

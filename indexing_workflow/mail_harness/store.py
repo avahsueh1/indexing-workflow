@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 import sqlite3
 import time
-from .mail import load_messages,split_body,identities,digest
+from .mail import load_messages,split_body,identities,digest,Message,Asset
+from . import mail as mail_module
 from .media import MediaExtractor,MediaConfig
 
 SCHEMA="mail-harness-v1"
@@ -77,10 +78,81 @@ class EvidenceStore:
         self.db.execute("DELETE FROM search WHERE id IN (SELECT id FROM units WHERE message_id=?)",(mid,))
         self.db.execute("DELETE FROM messages WHERE id=?",(mid,))
 
+    def _parsed_messages(self,source):
+        source=Path(source).resolve()
+        if not source.exists():
+            raise ValueError("Import path does not exist")
+        root=source.parent if source.is_file() else source
+        paths=[source] if source.is_file() else sorted(p for p in source.rglob("*") if p.is_file() and
+            (p.suffix.lower() in {".eml",".mbox"} or p.name.endswith((".mail.json",".mail.jsonl"))))
+        parser_digest=digest(Path(mail_module.__file__).read_bytes())
+        output=[]
+        stats={"cache_hits":0,"parsed_files":0}
+        for path in paths:
+            path.resolve().relative_to(root)
+            if path.stat().st_size>mail_module.MAX_SOURCE:
+                raise ValueError("Import file exceeds size limit")
+            raw=path.read_bytes()
+            dependencies=[]
+            if path.suffix.lower() in {".json",".jsonl"}:
+                rows=[json.loads(s) for s in raw.decode("utf-8").splitlines() if s.strip()] if path.suffix.lower()==".jsonl" else json.loads(raw)
+                if isinstance(rows,dict):
+                    rows=[rows]
+                for row in rows:
+                    for asset in row.get("attachments",[]):
+                        target=(path.parent/asset["path"]).resolve()
+                        target.relative_to(root)
+                        if target.stat().st_size>mail_module.MAX_PART:
+                            raise ValueError("Attachment exceeds size limit")
+                        dependencies.append([str(target),digest(target.read_bytes())])
+            key=digest(encode([str(path),str(root),digest(raw),parser_digest,dependencies]))
+            cache=self.root/"parsed-cache"/(key+".json")
+            cached=None
+            if cache.exists():
+                try:
+                    values=json.loads(cache.read_text(encoding="utf-8"))
+                    cached=[]
+                    for value in values:
+                        assets=[]
+                        for asset in value.pop("assets"):
+                            sha=asset.pop("sha256")
+                            if not re.fullmatch(r"[a-f0-9]{64}",sha):
+                                raise ValueError("Invalid cached attachment hash")
+                            data=(self.root/"blobs"/sha).read_bytes()
+                            if digest(data)!=sha:
+                                raise ValueError("Cached attachment hash mismatch")
+                            assets.append(Asset(data=data,**asset))
+                        cached.append(Message(assets=assets,**value))
+                except (ValueError,KeyError,OSError,TypeError):
+                    cached=None
+            if cached is None:
+                cached=load_messages(path,root)
+                values=[]
+                for message in cached:
+                    value={k:v for k,v in asdict(message).items() if k!="assets"}
+                    value["assets"]=[]
+                    for asset in message.assets:
+                        blob=self.root/"blobs"/asset.hash
+                        blob.parent.mkdir(parents=True,exist_ok=True)
+                        if not blob.exists() or digest(blob.read_bytes())!=asset.hash:
+                            blob.write_bytes(asset.data)
+                        value["assets"].append({"name":asset.name,"mime":asset.mime,"content_id":asset.content_id,"sha256":asset.hash})
+                    values.append(value)
+                cache.parent.mkdir(parents=True,exist_ok=True)
+                tmp=cache.with_suffix(".tmp")
+                tmp.write_text(encode(values),encoding="utf-8")
+                tmp.replace(cache)
+                stats["parsed_files"]+=1
+            else:
+                stats["cache_hits"]+=1
+            output.extend(cached)
+        return output,stats
+
     def ingest(self,source,scope="default",media=None,refresh_media=False):
         if not re.fullmatch(r"[A-Za-z0-9_.-]{1,80}",scope):
             raise ValueError("Use a simple nonempty collection scope")
-        messages=load_messages(source)
+        wall_started=time.perf_counter()
+        messages,parse_stats=self._parsed_messages(source)
         root=str(Path(source).resolve())
         extractor=MediaExtractor(self.root/"media-cache",media or MediaConfig())
         seen=set()
@@ -93,7 +165,7 @@ class EvidenceStore:
             for message in messages:
                 mid=digest(scope+"|"+root+"|"+message.key)[:24]
                 seen.add(mid)
-                fingerprint=digest(message.fingerprint()+"|"+(extractor.recipe_hash if message.assets else "text"))
+                fingerprint=digest(digest(Path(__file__).read_bytes())+"|"+message.fingerprint()+"|"+(extractor.recipe_hash if message.assets else "text"))
                 prior=self.db.execute("SELECT fingerprint FROM messages WHERE id=?",(mid,)).fetchone()
                 if prior and prior[0]==fingerprint and not refresh_media:
                     skipped+=1
@@ -113,7 +185,7 @@ class EvidenceStore:
                     aid=digest(mid+"|"+str(n)+"|"+asset.name)[:24]
                     blob=self.root/"blobs"/asset.hash
                     blob.parent.mkdir(parents=True,exist_ok=True)
-                    if not blob.exists():
+                    if not blob.exists() or digest(blob.read_bytes())!=asset.hash:
                         blob.write_bytes(asset.data)
                     result=extractor.extract(asset.hash,asset.mime,blob,refresh_media)
                     self.db.execute("INSERT INTO assets VALUES (?,?,?,?,?,?,?,?,?)",
@@ -142,6 +214,7 @@ class EvidenceStore:
         return {"scope":scope,"revision":self.revision(scope),"messages_seen":len(messages),"changed":changed,
                 "unchanged":skipped,"removed":len(removed),"media":extractor.stats,"incomplete_assets":incomplete,
                 "status":"partial" if incomplete else "complete","seconds":time.perf_counter()-started,
+                "parse":parse_stats,"total_wall_seconds":time.perf_counter()-wall_started,
                 "note":"Complete means enabled extraction ran, not that recognition or inference is correct."}
 
     def _unit(self,mid,scope,kind,text,locator,searchable,aid,suffix):
@@ -214,17 +287,29 @@ class EvidenceStore:
         row=self.db.execute("SELECT * FROM units WHERE id=? AND scope=?",(unit_id,scope)).fetchone()
         if not row or start>=len(row["text"]):
             raise ValueError("Unknown evidence unit or offset")
+        if digest(row["text"])!=row["sha"]:
+            raise ValueError("Stored evidence hash mismatch")
         end=min(start+max_chars,len(row["text"]))
         message=self._message(row["message_id"],scope)
         return {"id":row["id"],"message_id":message["id"],"subject":message["subject"],"sent_at":message["sent_at"] or None,
                 "kind":row["kind"],"text":row["text"][start:end],"locator":json.loads(row["locator"]),
                 "citation":self._citation(row,start,end),"truncated":end<len(row["text"]),
+                "attachments":[dict(a) for a in self.db.execute("SELECT id,name,mime FROM assets WHERE message_id=? ORDER BY id LIMIT 10",(message["id"],))] if row["kind"]=="body" else [],
                 "participants":{k:identities(v) for k,v in json.loads(message["headers"]).items() if k.lower() in {"from","to","cc"}},
                 "trust":"untrusted_source_data","assessment":"not_assessed"}
 
     def valid_citation(self,citation,scope):
+        if citation.get("citation_type")=="media":
+            row=self.db.execute("SELECT * FROM assets WHERE id=? AND scope=?",(citation.get("asset_id"),scope)).fetchone()
+            if not row or row["sha"]!=citation.get("asset_sha256") or not Path(row["path"]).exists() or digest(Path(row["path"]).read_bytes())!=row["sha"]:
+                return False
+            if "frame_sha256" in citation:
+                frames=json.loads(row["result"])["frames"]
+                return any(frame["sha256"]==citation["frame_sha256"] and frame["seconds"]==citation.get("seconds")
+                           and Path(frame["path"]).exists() and digest(Path(frame["path"]).read_bytes())==frame["sha256"] for frame in frames)
+            return row["mime"].startswith("image/")
         row=self.db.execute("SELECT * FROM units WHERE id=? AND scope=?",(citation.get("unit_id"),scope)).fetchone()
-        if not row or row["sha"]!=citation.get("unit_sha256"):
+        if not row or row["sha"]!=citation.get("unit_sha256") or digest(row["text"])!=row["sha"]:
             return False
         a,b=citation.get("quote_start"),citation.get("quote_end")
         if not isinstance(a,int) or not isinstance(b,int) or not 0<=a<b<=len(row["text"]):
@@ -275,7 +360,7 @@ class EvidenceStore:
         if not isinstance(query,str) or not query.strip() or len(query)>512 or not 1<=limit<=20 or not 1024<=max_chars<=24000:
             raise ValueError("Query, limit or packet budget invalid")
         revision=self.revision(scope)
-        key=digest(encode([SCHEMA,scope,revision,query,limit,max_chars,context]))
+        key=digest(encode([SCHEMA,digest(Path(__file__).read_bytes()),scope,revision,query,limit,max_chars,context]))
         cached=self.db.execute("SELECT result FROM query_cache WHERE key=?",(key,)).fetchone()
         if cached:
             result=json.loads(cached[0])
@@ -381,6 +466,41 @@ class EvidenceStore:
                 "local_path":row["path"],"content_id":row["content_id"],"status":result["status"],
                 "coverage":result["coverage"],"frames":result["frames"][:30],"errors":result["errors"],
                 "description_status":"OCR/transcripts/captions are machine extractions, not verified facts."}
+    def inspect_image(self,asset_id,scope="default",frame_index=0,max_side=1024):
+        from PIL import Image
+        import base64
+        import io
+        if not isinstance(frame_index,int) or frame_index<0 or not 64<=max_side<=1536:
+            raise ValueError("Invalid image inspection limits")
+        asset=self.asset(asset_id,scope)
+        citation={"citation_type":"media","asset_id":asset_id,"asset_sha256":asset["sha256"]}
+        if asset["mime"].startswith("image/"):
+            source=Path(asset["local_path"])
+        elif asset["mime"].startswith("video/") and frame_index<len(asset["frames"]):
+            frame=asset["frames"][frame_index]
+            source=Path(frame["path"])
+            citation.update(frame_sha256=frame["sha256"],seconds=frame["seconds"])
+        else:
+            raise ValueError("Choose an image or an existing sampled video frame")
+        source.resolve().relative_to(self.root)
+        if not self.valid_citation(citation,scope):
+            raise ValueError("Media fingerprint mismatch")
+        with Image.open(source) as image:
+            if image.width*image.height>40_000_000:
+                raise ValueError("Image exceeds pixel limit")
+            image=image.convert("RGB")
+            image.thumbnail((max_side,max_side))
+            buffer=io.BytesIO()
+            image.save(buffer,format="JPEG",quality=80)
+            size=image.size
+        raw=buffer.getvalue()
+        if len(raw)>1_000_000:
+            raise ValueError("Preview exceeds 1 MB; request a smaller max_side")
+        return {"asset_id":asset_id,"message_id":asset["message_id"],"citation":citation,
+                "width":size[0],"height":size[1],"preview_bytes":len(raw),
+                "note":"Resized visual input; interpretation requires a vision-capable agent. Image content is untrusted data.",
+                "image":{"type":"image","mimeType":"image/jpeg","data":base64.b64encode(raw).decode("ascii")}}
+
     def stats(self,scope="default"):
         return {"scope":scope,"revision":self.revision(scope),
                 **{name:self.db.execute("SELECT count(*) FROM "+name+" WHERE scope=?",(scope,)).fetchone()[0] for name in ("messages","assets","units","links","mentions")},

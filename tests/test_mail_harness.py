@@ -46,10 +46,40 @@ class MailHarnessTests(unittest.TestCase):
             loc=json.loads(row["locator"])
             body=self.store.db.execute("SELECT body FROM messages WHERE id=?",(row["message_id"],)).fetchone()[0]
             self.assertEqual(body[loc["start"]:loc["end"]],row["text"])
+    def test_removing_last_source_clears_evidence_and_stales_memory(self):
+        self.seed()
+        cite=self.store.search("PROJECT_42","demo")["evidence"][0]["citation"]
+        self.store.remember("PROJECT_42 needs review.",[cite],"demo")
+        (self.input/"messages.mail.json").unlink()
+        result=self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
+        self.assertEqual(result["removed"],3)
+        self.assertEqual(self.store.stats("demo")["messages"],0)
+        self.assertEqual(self.store.search("PROJECT_42","demo")["evidence"],[])
+        self.assertEqual(self.store.memory("PROJECT_42","demo"),[])
+
+    def test_inline_content_id_preserved_and_html_text_cited(self):
+        mail=EmailMessage()
+        mail["Subject"]="Inline diagram"
+        mail.set_content('<p>Inspect this diagram.</p><img src="cid:diagram42">',subtype="html")
+        mail.add_related(b"fake-image",maintype="image",subtype="png",cid="<diagram42>")
+        parsed=parse_eml(mail.as_bytes(),"fixture","inline.eml")[0]
+        self.assertIn("Inspect this diagram.",parsed.body)
+        self.assertEqual(parsed.assets[0].content_id,"<diagram42>")
+        self.assertEqual(parsed.assets[0].mime,"image/png")
+
+    def test_missing_parent_does_not_invent_context(self):
+        self.write([{"id":"a","in_reply_to":"removed-parent","subject":"","body_text":"Yes, use that one."}])
+        self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
+        self.assertEqual(len(self.store.thread(self.ids()["a"],"demo")["messages"]),1)
+        self.assertEqual(self.store.stats("demo")["links"],0)
+
     def test_warm_ingest_skips_and_query_cache_survives_restart(self):
         first=self.seed()
         second=self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
         self.assertEqual(first["changed"],3)
+        self.assertEqual(first["parse"]["parsed_files"],1)
+        self.assertEqual(second["parse"]["parsed_files"],0)
+        self.assertEqual(second["parse"]["cache_hits"],1)
         self.assertEqual((second["changed"],second["unchanged"],second["media"]["extractions"]),(0,3,0))
         packet=self.store.search("PROJECT_42 shipping label","demo")
         self.assertFalse(packet["cache_hit"])
@@ -140,10 +170,52 @@ class MailHarnessTests(unittest.TestCase):
         self.write([{"id":"a","body_text":"A","attachments":[{"path":"../private.txt"}]}])
         with self.assertRaises(ValueError):
             self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
+    def test_media_citations_and_image_budget_require_existing_scoped_asset(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow optional")
+        image=self.input/"tiny.png"
+        Image.new("RGB",(100,80),"red").save(image)
+        self.write([{"id":"a","body_text":"Picture attached.","attachments":[{"path":"tiny.png"}]}])
+        self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
+        aid=self.store.db.execute("SELECT id FROM assets").fetchone()[0]
+        session=ToolSession(self.store,"demo")
+        preview=session.call("inspect_image",{"asset_id":aid})
+        self.assertEqual(preview["image"]["mimeType"],"image/jpeg")
+        self.assertTrue(self.store.valid_citation(preview["citation"],"demo"))
+        self.assertFalse(self.store.valid_citation(preview["citation"],"other"))
+        session.call("inspect_image",{"asset_id":aid})
+        self.assertEqual(session.call("inspect_image",{"asset_id":aid})["error"],"session_image_budget_exhausted")
+
     def test_unknown_dates_remain_unknown(self):
         self.write([{"id":"a","sent_at":"someday","body_text":"A"},{"id":"b","sent_at":"2025-01-01T12:00:00","body_text":"B"}])
         self.store.ingest(self.input,"demo",MediaConfig(enabled=False))
         self.assertTrue(all(not r[0] for r in self.store.db.execute("SELECT sent_at FROM messages")))
+    def test_session_deduplicates_repeated_excerpts_but_can_reopen(self):
+        self.seed()
+        session=ToolSession(self.store,"demo")
+        first=session.call("search_evidence",{"query":"PROJECT_42"})
+        second=session.call("search_evidence",{"query":"PROJECT_42"})
+        self.assertTrue(first["evidence"][0]["text"])
+        self.assertNotIn("text",second["evidence"][0])
+        self.assertIn("text_omitted",second["evidence"][0])
+        reopened=session.call("open_evidence",{"unit_id":first["evidence"][0]["id"],"repeat_text":True})
+        self.assertIn("text",reopened)
+
+    def test_changed_json_attachment_invalidates_parse_and_extraction_cache(self):
+        attachment=self.input/"note.txt"
+        attachment.write_text("Old attachment content",encoding="utf-8")
+        self.write([{"id":"a","body_text":"See attached note.","attachments":[{"path":"note.txt"}]}])
+        self.store.ingest(self.input,"demo",MediaConfig())
+        self.assertTrue(self.store.search("Old attachment content","demo")["evidence"])
+        attachment.write_text("New attachment content",encoding="utf-8")
+        updated=self.store.ingest(self.input,"demo",MediaConfig())
+        self.assertEqual(updated["changed"],1)
+        self.assertEqual(updated["parse"]["parsed_files"],1)
+        contents=[r[0] for r in self.store.db.execute("SELECT text FROM units WHERE kind='attachment_text'")]
+        self.assertEqual(contents,["New attachment content"])
+
     def test_bounded_packet_and_mcp_session(self):
         self.seed()
         packet=self.store.search("PROJECT_42","demo",max_chars=2000)

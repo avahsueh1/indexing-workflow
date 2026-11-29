@@ -11,6 +11,7 @@ import shutil
 import statistics
 import subprocess
 import time
+import tempfile
 from indexing_workflow.mail_harness.mail import digest
 from indexing_workflow.mail_harness.media import MediaConfig,MediaExtractor,run
 from indexing_workflow.mail_harness.store import EvidenceStore,encode
@@ -142,7 +143,8 @@ def main():
     make_media(media_root)
     qs=questions()
     dump("benchmarks/mail_harness/questions.json",{"status":"controlled_authored_integration_cases","questions":qs})
-    store=EvidenceStore("artifacts/mail-harness-evaluation")
+    Path("artifacts").mkdir(exist_ok=True)
+    store=EvidenceStore(tempfile.mkdtemp(prefix="mail-harness-evaluation-",dir="artifacts"))
     config=MediaConfig(frame_interval=1,max_frames=12,max_seconds=12)
     try:
         import tiktoken
@@ -154,6 +156,7 @@ def main():
         token_method="characters (tiktoken unavailable)"
     rows=[]
     packets=[]
+    agent_sessions=[]
     imports=[]
     for mode in ("named","pseudonym","generic"):
         source=Path("data/mail_harness")/mode
@@ -185,6 +188,21 @@ def main():
                     "packet_tokens":token_count(encode(packet)),"expanded_tool_tokens":token_count(encode(packet))+token_count(encode(context)),
                     "full_extracted_corpus_tokens":token_count(full),"query_seconds":elapsed,"repeat_query_cache_hit":repeated["cache_hit"]})
                 packets.append({"mode":mode,"id":q["id"],"budget_chars":budget,"packet":packet,"thread_context":context})
+        # Same fixed search -> first-hit thread -> repeat-search policy, with and
+        # without per-session repeated-excerpt suppression. Never consult gold to act.
+        for q in qs:
+            for deduplicate in (False,True):
+                session=ToolSession(store,mode,deduplicate=deduplicate)
+                delivered=[]
+                first=session.call("search_evidence",{"query":q["query"],"max_chars":2000})
+                delivered.append(first)
+                if first["evidence"]:
+                    delivered.append(session.call("thread_context",{"message_id":first["evidence"][0]["message_id"]}))
+                delivered.append(session.call("search_evidence",{"query":q["query"],"max_chars":2000}))
+                agent_sessions.append({"mode":mode,"id":q["id"],"deduplicate":deduplicate,
+                    "tool_calls":session.calls,"tool_output_chars":session.output_chars,
+                    "delivered_text_tokens":sum(token_count(encode(d)) for d in delivered),
+                    "full_corpus_tokens":token_count(full)})
         # Generic labels cannot become participant keys or thread links.
         orphans=list(store.db.execute("SELECT id FROM messages WHERE scope=? AND mid IN ('orphan-1','orphan-2')",(mode,)))
         assert all(len(store.thread(o["id"],mode)["messages"])==1 for o in orphans)
@@ -211,6 +229,16 @@ def main():
         raw=(media_root/"diagram.png").read_bytes()
         caption=extractor.extract(digest(raw),"image/png",media_root/"diagram.png")
         assert any(u["kind"]=="caption" and u["text"] for u in caption["units"]),caption
+    # A separate real media test checks delayed audio alignment to video time.
+    offset_file=media_root/"delayed-audio.mp4"
+    run(["ffmpeg","-nostdin","-y","-v","error","-i",media_root/"silent.mp4","-itsoffset","1.5",
+         "-i",media_root/"narration.wav","-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-t","8",offset_file],120)
+    offset_extractor=MediaExtractor(store.root/"offset-check",config)
+    offset_check=offset_extractor.extract(digest(offset_file.read_bytes()),"video/mp4",offset_file)
+    offset_speech=[u for u in offset_check["units"] if u["kind"]=="transcript"]
+    assert offset_check["status"]=="complete" and offset_speech,offset_check
+    assert offset_check["coverage"]["audio_start_seconds"]>1
+    assert all(u["start_seconds"]>=offset_check["coverage"]["audio_start_seconds"] for u in offset_speech)
     assets=[]
     for row in store.db.execute("SELECT id,scope FROM assets ORDER BY scope,id"):
         assets.append({**store.asset(row["id"],row["scope"]),"scope":row["scope"]})
@@ -227,7 +255,8 @@ def main():
                 "mean_query_seconds":statistics.mean(r["query_seconds"] for r in selected)}
     dump(root/"metrics.json",{"scope":"Controlled integration and retrieval experiment, no automatic answer accuracy claim",
          "protocol":json.loads(Path("benchmarks/mail_harness_run.json").read_text()),"token_method":token_method,"summaries":summaries,
-         "imports":imports,"new_message_asset_cache_reuse":reuse,"caption_smoke":caption,"rows":rows,
+         "imports":imports,"new_message_asset_cache_reuse":reuse,"caption_smoke":caption,"offset_audio_check":offset_check,"rows":rows,
+         "store_path":str(store.root),"agent_sessions":agent_sessions,
          "environment":{"python":platform.python_version(),"platform":platform.platform(),
                         "packages":{n:importlib.metadata.version(n) for n in ("Pillow","faster-whisper","tiktoken")}},
          "paid_model_api_calls":0,"cost_usd":None,"cost_note":"Local model inference on GitHub Actions CPU; compute and host-agent costs not measured."})

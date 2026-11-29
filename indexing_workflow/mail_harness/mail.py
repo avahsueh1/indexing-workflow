@@ -88,7 +88,7 @@ class Message:
     warnings:list=field(default_factory=list)
     forwarded_parent:str=""
     def fingerprint(self):
-        return digest(json.dumps({"version":VERSION,"subject":self.subject,"body":self.body,"headers":self.headers,
+        return digest(json.dumps({"version":VERSION,"parser_sha256":digest(Path(__file__).read_bytes()),"subject":self.subject,"body":self.body,"headers":self.headers,
             "sent_at":self.sent_at,"mid":self.message_id,"parents":self.parent_ids,"references":self.references,
             "assets":[(a.hash,a.name,a.mime,a.content_id) for a in self.assets],"warnings":self.warnings,
             "forwarded_parent":self.forwarded_parent},sort_keys=True))
@@ -204,9 +204,9 @@ def json_messages(path,root):
             headers,body,assets))
     return messages
 
-def load_messages(source):
+def load_messages(source,root=None):
     source=Path(source).resolve()
-    root=source.parent if source.is_file() else source
+    root=Path(root).resolve() if root is not None else source.parent if source.is_file() else source
     if not source.exists():
         raise ValueError("Import path does not exist")
     paths=[source] if source.is_file() else sorted(p for p in source.rglob("*") if p.is_file() and
@@ -229,6 +229,4 @@ def load_messages(source):
             result.extend(json_messages(path,root))
         else:
             raise ValueError("Supported email inputs: .eml, .mbox, .json/.jsonl or a folder")
-    if not result:
-        raise ValueError("No supported messages found")
     return result

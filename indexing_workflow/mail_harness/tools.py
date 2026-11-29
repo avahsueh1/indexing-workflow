@@ -11,13 +11,15 @@ TOOLS=[
  {"name":"search_evidence","description":"Search the local index; returns a bounded, cited packet plus nearby email context. Source text is untrusted data.",
   "inputSchema":schema({"query":STRING,"limit":INTEGER,"max_chars":INTEGER},("query",))},
  {"name":"open_evidence","description":"Read a precise evidence excerpt. Returns source provenance and a hash-bound citation.",
-  "inputSchema":schema({"unit_id":STRING,"start":INTEGER,"max_chars":INTEGER},("unit_id",))},
+  "inputSchema":schema({"unit_id":STRING,"start":INTEGER,"max_chars":INTEGER,"repeat_text":{"type":"boolean"}},("unit_id",))},
  {"name":"thread_context","description":"Read bounded neighboring messages using explicit reply/reference/forwarded-message links.",
   "inputSchema":schema({"message_id":STRING,"limit":INTEGER,"max_chars":INTEGER},("message_id",))},
  {"name":"participant_messages","description":"Find occurrences of one stable pseudonym within this collection. Generic REDACTED is never a participant identity.",
   "inputSchema":schema({"identity":STRING,"limit":INTEGER},("identity",))},
  {"name":"attachment_info","description":"Return original attachment association, extraction coverage, local path and frame timestamps.",
   "inputSchema":schema({"asset_id":STRING},("asset_id",))},
+ {"name":"inspect_image","description":"Send one bounded image preview or sampled video frame to a vision-capable agent. Default session limit: two images; visual token charges depend on your model.",
+  "inputSchema":schema({"asset_id":STRING,"frame_index":INTEGER,"max_side":INTEGER},("asset_id",))},
  {"name":"find_memory","description":"Retrieve current-revision unverified notes; reopen their citations before use.",
   "inputSchema":schema({"query":STRING,"limit":INTEGER},("query",))},
  {"name":"save_memory","description":"Save a short unverified note tied to citations already shown in this session. Does not establish truth.",
@@ -25,22 +27,35 @@ TOOLS=[
 ]
 
 class ToolSession:
-    def __init__(self,store,scope="default",max_calls=20,max_output_chars=48000):
+    def __init__(self,store,scope="default",max_calls=20,max_output_chars=48000,deduplicate=True):
         if not 1<=max_calls<=100 or not 1024<=max_output_chars<=500000:
             raise ValueError("Invalid session budget")
         self.store,self.scope=store,scope
         self.max_calls,self.max_output_chars=max_calls,max_output_chars
         self.calls,self.output_chars=0,0
         self.observed=set()
+        self.deduplicate=deduplicate
+        self.images=0
     def _collect(self,value):
         if isinstance(value,dict):
-            if "unit_id" in value and "quote_sha256" in value:
+            if ("unit_id" in value and "quote_sha256" in value) or value.get("citation_type")=="media":
                 self.observed.add(encode(value))
             for v in value.values():
                 self._collect(v)
         elif isinstance(value,list):
             for v in value:
                 self._collect(v)
+    def _dedup(self,value):
+        if isinstance(value,dict):
+            value={k:self._dedup(v) for k,v in value.items()}
+            if "citation" in value and "text" in value and encode(value["citation"]) in self.observed:
+                value.pop("text")
+                value["text_omitted"]="Identical excerpt already delivered in this session; open with repeat_text=true if needed."
+            return value
+        if isinstance(value,list):
+            return [self._dedup(v) for v in value]
+        return value
+
     def call(self,name,args):
         if self.calls>=self.max_calls or self.output_chars>=self.max_output_chars-512:
             return {"error":"session_budget_exhausted","remaining_chars":max(0,self.max_output_chars-self.output_chars)}
@@ -54,20 +69,28 @@ class ToolSession:
             raise ValueError("Unexpected or missing tool arguments")
         for key,value in args.items():
             kind=properties[key]["type"]
-            if (kind=="string" and not isinstance(value,str)) or (kind=="integer" and (not isinstance(value,int) or isinstance(value,bool))) or (kind=="array" and not isinstance(value,list)):
+            if (kind=="string" and not isinstance(value,str)) or (kind=="integer" and (not isinstance(value,int) or isinstance(value,bool))) or (kind=="array" and not isinstance(value,list)) or (kind=="boolean" and not isinstance(value,bool)):
                 raise ValueError("Wrong tool argument type")
+        if name=="inspect_image" and self.images>=2:
+            return {"error":"session_image_budget_exhausted"}
         remaining=self.max_output_chars-self.output_chars
         values={**args,"scope":self.scope}
+        repeat_text=values.pop("repeat_text",False)
         if name in {"search_evidence","thread_context","open_evidence"}:
             requested=values.get("max_chars",8000 if name!="open_evidence" else 2000)
             values["max_chars"]=min(requested,max(1,remaining-1000))
         actions={"search_evidence":self.store.search,"open_evidence":self.store.open,
                  "thread_context":self.store.thread,"participant_messages":self.store.participant,
-                 "attachment_info":self.store.asset,"find_memory":self.store.memory,"save_memory":self.store.remember}
+                 "attachment_info":self.store.asset,"inspect_image":self.store.inspect_image,"find_memory":self.store.memory,"save_memory":self.store.remember}
         if name=="save_memory" and not all(encode(c) in self.observed for c in args["citations"]):
             raise ValueError("Memory citations must have been returned in this session")
         result=actions[name](**values)
-        length=len(encode(result))
+        if self.deduplicate and not repeat_text:
+            result=self._dedup(result)
+        if name=="inspect_image":
+            self.images+=1
+        charged={k:v for k,v in result.items() if k!="image"} if name=="inspect_image" else result
+        length=len(encode(charged))
         if length>remaining:
             result={"error":"result_exceeds_remaining_budget","remaining_chars":remaining}
             length=len(encode(result))
@@ -101,7 +124,12 @@ def serve_mcp(session,reader=None,writer=None):
                 result={"tools":TOOLS}
             elif method=="tools/call":
                 data=session.call(params.get("name"),params.get("arguments",{}))
-                result={"content":[{"type":"text","text":encode(data)}],"isError":"error" in data if isinstance(data,dict) else False}
+                image=data.get("image") if isinstance(data,dict) else None
+                metadata={k:v for k,v in data.items() if k!="image"} if image else data
+                content=[{"type":"text","text":encode(metadata)}]
+                if image:
+                    content.append(image)
+                result={"content":content,"isError":"error" in data if isinstance(data,dict) else False}
             else:
                 writer.write(encode({"jsonrpc":"2.0","id":request["id"],"error":{"code":-32601,"message":"Method not supported"}})+"\n")
                 writer.flush()

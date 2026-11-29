@@ -62,7 +62,7 @@ class MediaExtractor:
                     versions[name]="unavailable"
             else:
                 versions[name]=None
-        self.recipe={"schema":"media-v1","config":asdict(self.config),"executables":versions,
+        self.recipe={"schema":"media-v1","code_sha256":digest(Path(__file__).read_bytes()),"config":asdict(self.config),"executables":versions,
                      "packages":{n:package_version(n) for n in ("Pillow","faster-whisper","ctranslate2","transformers","torch")},
                      "asr_model":ASR_MODEL,"asr_revision":ASR_REVISION,"caption_model":CAPTION_MODEL,"caption_revision":CAPTION_REVISION}
         self.recipe_hash=digest(json.dumps(self.recipe,sort_keys=True))
@@ -161,22 +161,34 @@ class MediaExtractor:
                 if not math.isfinite(duration) or duration<=0:
                     raise ValueError("Media duration unavailable")
                 bound=min(duration,self.config.max_seconds)
+                def start_seconds(stream):
+                    try:
+                        return float(stream.get("start_time",0))
+                    except (TypeError,ValueError):
+                        return 0.0
+                origin=start_seconds(meta.get("format",{}))
+                video_stream=next((s for s in streams if s.get("codec_type")=="video"),{})
+                audio_stream=next((s for s in streams if s.get("codec_type")=="audio"),{})
+                video_offset=max(0,start_seconds(video_stream)-origin)
+                audio_offset=max(0,start_seconds(audio_stream)-origin)
                 result["coverage"]={"duration_seconds":duration,"processed_until_seconds":bound,
                     "video_sampling":"original decoded frame timestamps, sampled at configured minimum interval",
-                    "sample_interval_seconds":self.config.frame_interval,"complete_visual_coverage":False}
+                    "sample_interval_seconds":self.config.frame_interval,"complete_visual_coverage":False,
+                    "video_start_seconds":video_offset,"audio_start_seconds":audio_offset}
                 if bound<duration:
                     result["status"]="partial"
                 if mime.startswith("video/"):
                     # showinfo runs after select; its pts_time refers to the selected source frame.
                     filt="setpts=PTS-STARTPTS,select='isnan(prev_selected_t)+gte(t-prev_selected_t,"+str(self.config.frame_interval)+")',showinfo"
                     completed=run([self.executable("ffmpeg"),"-nostdin","-y","-v","info","-protocol_whitelist","file,pipe",
-                        "-i",path,"-t",str(bound),"-vf",filt,"-fps_mode","vfr","-frames:v",str(self.config.max_frames),
+                        "-i",path,"-t",str(max(.001,bound-video_offset)),"-vf",filt,"-fps_mode","vfr","-frames:v",str(self.config.max_frames),
                         directory/"frame-%04d.png"],240)
                     stamps=[float(x) for x in re.findall(r"\bn:\s*\d+.*?pts_time:([0-9.eE+-]+)",completed.stderr.decode("utf-8","replace"))]
                     frames=sorted(directory.glob("frame-*.png"))[:self.config.max_frames]
                     if len(stamps)<len(frames):
                         raise ValueError("Frame timestamp extraction failed")
                     for file,stamp in zip(frames,stamps):
+                        stamp+=video_offset
                         frame={"path":str(file.resolve()),"seconds":stamp,"sha256":digest(file.read_bytes())}
                         result["frames"].append(frame)
                         for unit in self.image_units(file,stamp):
@@ -188,14 +200,18 @@ class MediaExtractor:
                         result["coverage"]["frame_cap_reached"]=True
                 has_audio=any(s.get("codec_type")=="audio" for s in streams)
                 result["coverage"]["audio_present"]=has_audio
-                if has_audio and self.config.transcribe:
+                if has_audio and self.config.transcribe and audio_offset<bound:
                     audio=directory/"audio.wav"
                     run([self.executable("ffmpeg"),"-nostdin","-y","-v","error","-protocol_whitelist","file,pipe","-i",path,
-                         "-t",str(bound),"-vn","-ac","1","-ar","16000",audio],180)
-                    result["units"].extend(self.speech(audio))
+                         "-t",str(bound-audio_offset),"-vn","-af","asetpts=PTS-STARTPTS","-ac","1","-ar","16000",audio],180)
+                    speech=self.speech(audio)
+                    for segment in speech:
+                        segment["start_seconds"]+=audio_offset
+                        segment["end_seconds"]+=audio_offset
+                    result["units"].extend(speech)
                 elif has_audio:
                     result["status"]="partial"
-                    result["errors"].append("transcription disabled")
+                    result["errors"].append("transcription disabled or audio starts outside the processed interval")
             elif mime.startswith("text/"):
                 result["units"]=[{"kind":"attachment_text","text":Path(path).read_text(encoding="utf-8",errors="replace"),
                                   "extraction":"decoded_text","verified":False}]
