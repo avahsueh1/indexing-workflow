@@ -1,0 +1,53 @@
+{
+  "condition": "reviewed_memory",
+  "attempts": 12,
+  "summary": {
+    "attempts": 12,
+    "automatic_pass": 9,
+    "answerable_cases": 8,
+    "answerable_automatic_pass": 5,
+    "unsupported_cases": 4,
+    "correct_declines": 4,
+    "all_required_citations": 5,
+    "mean_prompt_tokens": 912.25,
+    "mean_completion_tokens": 96.16666666666667,
+    "mean_total_tokens": 1008.4166666666666,
+    "mean_seconds": 54.18844857925,
+    "total_model_calls": 12,
+    "total_cached_prompt_tokens": 0
+  },
+  "approved_notes": 9,
+  "rejected_notes": 2,
+  "initial_memory_hits": 12,
+  "initial_retrieval_fallbacks": 0,
+  "memory_before_update": {
+    "scope": "demo",
+    "revision": 3,
+    "messages": 71,
+    "assets": 5,
+    "units": 93,
+    "links": 7,
+    "mentions": 77,
+    "active_notes": 11,
+    "stale_notes": 0
+  },
+  "memory_after_update": {
+    "scope": "demo",
+    "revision": 4,
+    "messages": 72,
+    "assets": 5,
+    "units": 94,
+    "links": 7,
+    "mentions": 77,
+    "active_notes": 0,
+    "stale_notes": 11
+  },
+  "source_commit": "90960bb1986569db5140d7e2e3d57115e6062ce4",
+  "cold_source_commit": "35b90121bdc0361f339ddf536f63a2fe7fe327e3",
+  "reviewer_kind": "assistant",
+  "review_cost_tokens": null,
+  "review_cost_usd": null,
+  "cost_usd": null,
+  "paid_model_api_calls": 0,
+  "limits": "Separate review-policy follow-up, not a model-only ablation. Review effort/tokens are unmetered; do not treat review as free or independent human ground truth."
+}

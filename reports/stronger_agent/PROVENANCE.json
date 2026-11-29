@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "generated_messages_per_condition": 71,
+  "asset_associations": 5,
+  "reference_source": "reports/agent_eval/PROVENANCE.json",
+  "checks": [
+    "message bodies equal the committed generated corpus",
+    "media asset hashes equal generated slides/videos",
+    "all indexed text equals previously recorded generated-fixture units"
+  ],
+  "real_lindo_sample": false,
+  "private_mail_used": false
+}

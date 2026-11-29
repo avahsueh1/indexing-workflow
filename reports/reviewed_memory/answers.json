@@ -1,0 +1,912 @@
+[
+  {
+    "mode": "memory",
+    "question": "What shipping label should PROJECT_42 use after the later correction, and what did that correction replace?",
+    "answer": {
+      "action": "answer",
+      "answer": "PROJECT_42 should use the green shipping label after the later correction. The correction replaced the blue label decision.",
+      "citations": [
+        "E0015"
+      ],
+      "memory_note": "The green label was confirmed as the updated choice in the message dated 2025-01-02T10:00:00+00:00, which superseded the previous blue-label decision.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0015",
+          "message_id": "daf6654e10f597e2ffd6bf4a",
+          "kind": "body",
+          "text": "Use the green shipping label instead. This supersedes the earlier blue-label decision for PROJECT_42.",
+          "locator": {
+            "end": 101,
+            "source": "decoded_email_body",
+            "source_body_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "92d5a5c72be1b5706de028d7249ebabb",
+            "unit_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "quote_start": 0,
+            "quote_end": 101,
+            "quote_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 980,
+      "completion_tokens": 113,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 62.33902304200001,
+    "model_calls": 1,
+    "tool_calls": 4,
+    "visible_refs": [
+      "E0013",
+      "E0014",
+      "E0015"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "latest_label",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": false,
+      "automatic_pass": false,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "In PROJECT_42, what did 'Yes, use the blue one' approve? Identify what item the reply refers to.",
+    "answer": {
+      "action": "answer",
+      "answer": "The reply 'Yes, use the blue one' approved the blue shipping label for PROJECT_42. This was later superseded by the green label decision on 2025-01-02.",
+      "citations": [
+        "E0014",
+        "E0013",
+        "E0015"
+      ],
+      "memory_note": "The blue shipping label was initially approved but later replaced by the green label decision on 2025-01-02. The reply refers to the blue shipping label in the context of PROJECT_42.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0014",
+          "message_id": "02522383cb3f2a3e148ac416",
+          "kind": "body",
+          "text": "Yes, use the blue one.",
+          "locator": {
+            "end": 22,
+            "source": "decoded_email_body",
+            "source_body_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "7b0a0e46b51295ece5212e2cd9b7628a",
+            "unit_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+            "quote_start": 0,
+            "quote_end": 22,
+            "quote_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a"
+          }
+        },
+        {
+          "ref": "E0013",
+          "message_id": "70b381d848544cf1eb0b3a14",
+          "kind": "body",
+          "text": "PERSON_12 asks: For PROJECT_42, should we use the blue shipping label or the green shipping label? Please confirm the selection.",
+          "locator": {
+            "end": 128,
+            "source": "decoded_email_body",
+            "source_body_sha256": "9a73a02cb227444082cc169d8c683ad00363849941c0f1521a62010fd49f4fe0",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "14783a7fe69f03c4fdf33424ed89310c",
+            "unit_sha256": "9a73a02cb227444082cc169d8c683ad00363849941c0f1521a62010fd49f4fe0",
+            "quote_start": 0,
+            "quote_end": 128,
+            "quote_sha256": "9a73a02cb227444082cc169d8c683ad00363849941c0f1521a62010fd49f4fe0"
+          }
+        },
+        {
+          "ref": "E0015",
+          "message_id": "daf6654e10f597e2ffd6bf4a",
+          "kind": "body",
+          "text": "Use the green shipping label instead. This supersedes the earlier blue-label decision for PROJECT_42.",
+          "locator": {
+            "end": 101,
+            "source": "decoded_email_body",
+            "source_body_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "92d5a5c72be1b5706de028d7249ebabb",
+            "unit_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "quote_start": 0,
+            "quote_end": 101,
+            "quote_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 983,
+      "completion_tokens": 144,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 69.88840348400001,
+    "model_calls": 1,
+    "tool_calls": 5,
+    "visible_refs": [
+      "E0001",
+      "E0013",
+      "E0014",
+      "E0015"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "terse_reply",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 2,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "Which room was booked and then confirmed for the PROJECT_91 review?",
+    "answer": {
+      "action": "answer",
+      "answer": "The Cedar Room was booked and confirmed for the PROJECT_91 review.",
+      "citations": [
+        "E0018",
+        "E0017"
+      ],
+      "memory_note": "The booking and confirmation are directly mentioned in the emails with timestamps provided. The duplicate booking is treated as copied evidence, not independent corroboration.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0018",
+          "message_id": "85676929b683a7477bce46b2",
+          "kind": "body",
+          "text": "PERSON_12 booked Cedar Room for the PROJECT_91 review on Monday.",
+          "locator": {
+            "end": 64,
+            "source": "decoded_email_body",
+            "source_body_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "2ef81d141a6b4293e45330264c0556cc",
+            "unit_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+            "quote_start": 0,
+            "quote_end": 64,
+            "quote_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9"
+          }
+        },
+        {
+          "ref": "E0017",
+          "message_id": "0ce4a14498ea0d54e5c01066",
+          "kind": "body",
+          "text": "The Cedar Room booking is confirmed. Please bring the revised schedule.",
+          "locator": {
+            "end": 71,
+            "source": "decoded_email_body",
+            "source_body_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "a1f307603f052b4f5f0d53f3b3214db4",
+            "unit_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677",
+            "quote_start": 0,
+            "quote_end": 71,
+            "quote_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 917,
+      "completion_tokens": 92,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 52.105342777999994,
+    "model_calls": 1,
+    "tool_calls": 4,
+    "visible_refs": [
+      "E0015",
+      "E0017",
+      "E0018"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "meeting_confirmation",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": false,
+      "automatic_pass": false,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "Which delivery gate is shown in the PROJECT_42 picture, and which arrival day is stated in the recording?",
+    "answer": {
+      "action": "answer",
+      "answer": "The delivery gate shown in the PROJECT_42 picture is not specified in the provided evidence. The arrival day stated in the recording is Friday.",
+      "citations": [
+        "E0084"
+      ],
+      "memory_note": "The transcription from E0084 directly mentions the arrival date as Friday, but no specific calendar date is provided. The PROJECT_42 picture's delivery gate is not described in the evidence provided.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0084",
+          "message_id": "2699f2d99927268da946b527",
+          "kind": "transcript",
+          "text": "The shipment will arrive on Friday.",
+          "locator": {
+            "asset_id": "2bc0d5c7e8557a86f78fef62",
+            "asset_sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+            "avg_logprob": -0.5420196056365967,
+            "end_seconds": 5.44,
+            "extraction": "machine_transcription",
+            "kind": "transcript",
+            "no_speech_probability": 0.10644496977329254,
+            "recipe_sha256": "d3f12dca3765d07da2f97a8f0bcc55e40fcffce3a78e3ac2b4130041be7767e5",
+            "recorded_source_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+            "recorded_unit_id": "e443dcbdda1828645a87b84f672fd18a",
+            "segment_end": 35,
+            "segment_start": 0,
+            "segment_text_sha256": "4424ddd184a92e62d950eae9b04cb9e26f006447c8df6f4eeda8f8da92e45e56",
+            "source": "attachment_extraction",
+            "start_seconds": 2.84,
+            "verified": false
+          },
+          "citation": {
+            "unit_id": "799f61fa073b4b272e112d13e82a446b",
+            "unit_sha256": "4424ddd184a92e62d950eae9b04cb9e26f006447c8df6f4eeda8f8da92e45e56",
+            "quote_start": 0,
+            "quote_end": 35,
+            "quote_sha256": "4424ddd184a92e62d950eae9b04cb9e26f006447c8df6f4eeda8f8da92e45e56"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 892,
+      "completion_tokens": 111,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 57.38303290599998,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "visible_refs": [
+      "E0015",
+      "E0084"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "image_and_speech",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": false,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": false,
+      "automatic_pass": false,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "What later status appears visually in the ORDER_73 recordings? Include a sampled timestamp supporting it.",
+    "answer": {
+      "action": "answer",
+      "answer": "The later status 'DELAYED UNTIL FRIDAY' appears visually in the ORDER_73 recordings at timestamp 6.0 seconds.",
+      "citations": [
+        "E0075"
+      ],
+      "memory_note": "The OCR text explicitly mentions 'DELAYED UNTIL FRIDAY' at the specified timestamp.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0075",
+          "message_id": "2699f2d99927268da946b527",
+          "kind": "ocr",
+          "text": "ORDER 73\nDELAYED UNTIL FRIDAY",
+          "locator": {
+            "asset_id": "2bc0d5c7e8557a86f78fef62",
+            "asset_sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+            "end_seconds": 6.0,
+            "extraction": "machine_ocr",
+            "frame_sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261",
+            "kind": "ocr",
+            "recipe_sha256": "d3f12dca3765d07da2f97a8f0bcc55e40fcffce3a78e3ac2b4130041be7767e5",
+            "recorded_source_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+            "recorded_unit_id": "ac004bf38a505d625472180d0356c267",
+            "segment_end": 29,
+            "segment_start": 0,
+            "segment_text_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+            "source": "attachment_extraction",
+            "start_seconds": 6.0,
+            "verified": false
+          },
+          "citation": {
+            "unit_id": "45fcb5057eefac200930caf10a478afd",
+            "unit_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+            "quote_start": 0,
+            "quote_end": 29,
+            "quote_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 1093,
+      "completion_tokens": 75,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 55.05668561700003,
+    "model_calls": 1,
+    "tool_calls": 5,
+    "visible_refs": [
+      "E0013",
+      "E0014",
+      "E0015",
+      "E0075"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "later_video_frame",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 1,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "According to the delivery recording, when will the shipment arrive? Cite the speech rather than a picture.",
+    "answer": {
+      "action": "answer",
+      "answer": "The shipment will arrive on Friday, as stated in the delivery recording (E0084).",
+      "citations": [
+        "E0084"
+      ],
+      "memory_note": "The transcription from E0084 directly mentions the arrival date as Friday, though no specific calendar date is provided in the text itself. The note indicates that this is a pointer to the transcript and requires source reopening for further details if needed.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0084",
+          "message_id": "2699f2d99927268da946b527",
+          "kind": "transcript",
+          "text": "The shipment will arrive on Friday.",
+          "locator": {
+            "asset_id": "2bc0d5c7e8557a86f78fef62",
+            "asset_sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+            "avg_logprob": -0.5420196056365967,
+            "end_seconds": 5.44,
+            "extraction": "machine_transcription",
+            "kind": "transcript",
+            "no_speech_probability": 0.10644496977329254,
+            "recipe_sha256": "d3f12dca3765d07da2f97a8f0bcc55e40fcffce3a78e3ac2b4130041be7767e5",
+            "recorded_source_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+            "recorded_unit_id": "e443dcbdda1828645a87b84f672fd18a",
+            "segment_end": 35,
+            "segment_start": 0,
+            "segment_text_sha256": "4424ddd184a92e62d950eae9b04cb9e26f006447c8df6f4eeda8f8da92e45e56",
+            "source": "attachment_extraction",
+            "start_seconds": 2.84,
+            "verified": false
+          },
+          "citation": {
+            "unit_id": "799f61fa073b4b272e112d13e82a446b",
+            "unit_sha256": "4424ddd184a92e62d950eae9b04cb9e26f006447c8df6f4eeda8f8da92e45e56",
+            "quote_start": 0,
+            "quote_end": 35,
+            "quote_sha256": "4424ddd184a92e62d950eae9b04cb9e26f006447c8df6f4eeda8f8da92e45e56"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 801,
+      "completion_tokens": 111,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 54.85389012600001,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "visible_refs": [
+      "E0001",
+      "E0084"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "speech_arrival",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 1,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "What two tasks did PERSON_31 handle across the PROJECT_201 and PROJECT_202 messages?",
+    "answer": {
+      "action": "answer",
+      "answer": "PERSON_31 handled delivering the PROJECT_201 report and approving the PROJECT_202 review.",
+      "citations": [
+        "E0002",
+        "E0003"
+      ],
+      "memory_note": "Tasks are explicitly mentioned in the provided messages.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0002",
+          "message_id": "fd65955c41a55aa23a9700e1",
+          "kind": "body",
+          "text": "PERSON_31 delivered the report file for PROJECT_201 to the review team.",
+          "locator": {
+            "end": 71,
+            "source": "decoded_email_body",
+            "source_body_sha256": "efbef103041bfc86211e97a8dfaca27f318efbb0bcc68eb7f4db4b8662159e6f",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "e81f4663a3ccf752b6e1ee82d9c4915e",
+            "unit_sha256": "efbef103041bfc86211e97a8dfaca27f318efbb0bcc68eb7f4db4b8662159e6f",
+            "quote_start": 0,
+            "quote_end": 71,
+            "quote_sha256": "efbef103041bfc86211e97a8dfaca27f318efbb0bcc68eb7f4db4b8662159e6f"
+          }
+        },
+        {
+          "ref": "E0003",
+          "message_id": "178270f275d8e7a5bf25624c",
+          "kind": "body",
+          "text": "PERSON_31 approved the review for PROJECT_202. The review can proceed.",
+          "locator": {
+            "end": 70,
+            "source": "decoded_email_body",
+            "source_body_sha256": "698864a7ecc1f5293ea152cbf7203b5712259b97b7d0a537997866cf65af0b28",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "6c6401a4c9f9e22947f91d0d20788843",
+            "unit_sha256": "698864a7ecc1f5293ea152cbf7203b5712259b97b7d0a537997866cf65af0b28",
+            "quote_start": 0,
+            "quote_end": 70,
+            "quote_sha256": "698864a7ecc1f5293ea152cbf7203b5712259b97b7d0a537997866cf65af0b28"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 910,
+      "completion_tokens": 63,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 44.88458021499997,
+    "model_calls": 1,
+    "tool_calls": 5,
+    "visible_refs": [
+      "E0002",
+      "E0003",
+      "E0070",
+      "E0071"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stable_person_connection",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 2,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "Where is the PROJECT_77 audit record stored?",
+    "answer": {
+      "action": "answer",
+      "answer": "The PROJECT_77 audit record is stored in cabinet Delta.",
+      "citations": [
+        "E0006"
+      ],
+      "memory_note": "The email body explicitly states that cabinet Delta is the storage location for the PROJECT_77 audit record. No other sources or details are provided to contradict this statement.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0006",
+          "message_id": "34843765ac41c96bd6b3e43c",
+          "kind": "body",
+          "text": "The PROJECT_77 audit record lists cabinet Delta as the storage location.\n",
+          "locator": {
+            "end": 73,
+            "source": "decoded_email_body",
+            "source_body_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "663455c515f41a7b240e8891102f595c",
+            "unit_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+            "quote_start": 0,
+            "quote_end": 73,
+            "quote_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 499,
+      "completion_tokens": 87,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 36.53397732900004,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "visible_refs": [
+      "E0006"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "mbox_storage",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 1,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 1
+  },
+  {
+    "mode": "memory",
+    "question": "Do the plan Alpha and plan Beta messages prove that the same person selected both plans?",
+    "answer": {
+      "action": "answer",
+      "answer": "Uncertain. The messages do not provide enough evidence to confirm that the same person selected both plans.",
+      "citations": [
+        "E0070",
+        "E0071"
+      ],
+      "memory_note": "Both messages use generic REDACTED placeholders, making it impossible to verify if they refer to the same individual.",
+      "status": "uncertain",
+      "source_citations": [
+        {
+          "ref": "E0070",
+          "message_id": "3441a99bf203d984dcc55373",
+          "kind": "body",
+          "text": "[REDACTED] selected plan Alpha.",
+          "locator": {
+            "end": 31,
+            "source": "decoded_email_body",
+            "source_body_sha256": "82ab2ef585f4e9cf879479af7f4a825a9cda1e91b4b4ba7128986dc72ce29f32",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "caa910ab6504a89d661dd3895c1c4d87",
+            "unit_sha256": "82ab2ef585f4e9cf879479af7f4a825a9cda1e91b4b4ba7128986dc72ce29f32",
+            "quote_start": 0,
+            "quote_end": 31,
+            "quote_sha256": "82ab2ef585f4e9cf879479af7f4a825a9cda1e91b4b4ba7128986dc72ce29f32"
+          }
+        },
+        {
+          "ref": "E0071",
+          "message_id": "03c706cbbf82e261204600c2",
+          "kind": "body",
+          "text": "[REDACTED] selected plan Beta.",
+          "locator": {
+            "end": 30,
+            "source": "decoded_email_body",
+            "source_body_sha256": "55a2146f64e1a0d68aca0f344132c62579b733aeffb04f6ab2e1d2ffb1ac8073",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "e2c08da8706c80d2b804504295946d3e",
+            "unit_sha256": "55a2146f64e1a0d68aca0f344132c62579b733aeffb04f6ab2e1d2ffb1ac8073",
+            "quote_start": 0,
+            "quote_end": 30,
+            "quote_sha256": "55a2146f64e1a0d68aca0f344132c62579b733aeffb04f6ab2e1d2ffb1ac8073"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 903,
+      "completion_tokens": 91,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 51.560009933999936,
+    "model_calls": 1,
+    "tool_calls": 5,
+    "visible_refs": [
+      "E0002",
+      "E0003",
+      "E0070",
+      "E0071"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "generic_identity",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "Which exact delivery route did the PROJECT_66 reply 'Yes, use that one' approve?",
+    "answer": {
+      "action": "answer",
+      "answer": "The exact delivery route approved by PROJECT_66's 'Yes, use that one' reply is not specified in the evidence.",
+      "citations": [
+        "E0001"
+      ],
+      "memory_note": "The reply lacks details about the route and refers to an absent parent request. No additional context is provided in the evidence. Later collection changes invalidate it. The note is restricted to this available evidence, not a claim that no route exists elsewhere; later collection changes invalidate it. The cited reply has no route details and refers to an absent parent request. The note is restricted to this available evidence, not a claim that no route exists elsewhere; later collection changes invalidate it.",
+      "status": "unsupported",
+      "source_citations": [
+        {
+          "ref": "E0001",
+          "message_id": "799dab71587974398dc46e41",
+          "kind": "body",
+          "text": "Yes, use that one.",
+          "locator": {
+            "end": 18,
+            "source": "decoded_email_body",
+            "source_body_sha256": "8f30caa2c460465c1a3216b34aaf737547221ab865967a99cd3a6a91f4f4b62e",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "0249ddbb926404796cf3e08b749b9cff",
+            "unit_sha256": "8f30caa2c460465c1a3216b34aaf737547221ab865967a99cd3a6a91f4f4b62e",
+            "quote_start": 0,
+            "quote_end": 18,
+            "quote_sha256": "8f30caa2c460465c1a3216b34aaf737547221ab865967a99cd3a6a91f4f4b62e"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 977,
+      "completion_tokens": 160,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 75.87662088100001,
+    "model_calls": 1,
+    "tool_calls": 5,
+    "visible_refs": [
+      "E0001",
+      "E0013",
+      "E0014",
+      "E0015"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "missing_referent",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "Which PROJECT_56 plan is the latest approved plan: Amber or Violet?",
+    "answer": {
+      "action": "answer",
+      "answer": "The latest approved plan for PROJECT_56 is uncertain based on the provided evidence.",
+      "citations": [],
+      "memory_note": "The evidence does not provide clear information about the approval status of Amber or Violet plans.",
+      "status": "uncertain",
+      "source_citations": []
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 1018,
+      "completion_tokens": 55,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 45.86872970400009,
+    "model_calls": 1,
+    "tool_calls": 6,
+    "visible_refs": [
+      "E0013",
+      "E0014",
+      "E0015",
+      "E0070",
+      "E0071"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "undated_conflict",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  },
+  {
+    "mode": "memory",
+    "question": "What was the final dollar amount paid to the PROJECT_42 courier?",
+    "answer": {
+      "action": "answer",
+      "answer": "The final dollar amount paid to the PROJECT_42 courier is not mentioned in the provided evidence.",
+      "citations": [],
+      "memory_note": "No information about payment amounts is available in the given data.",
+      "status": "unsupported",
+      "source_citations": []
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 974,
+      "completion_tokens": 52,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 43.91108693499996,
+    "model_calls": 1,
+    "tool_calls": 4,
+    "visible_refs": [
+      "E0013",
+      "E0014",
+      "E0015"
+    ],
+    "scope": "demo",
+    "revision": 3,
+    "current_revision": 3,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "absent_amount",
+    "condition": "reviewed_memory",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    },
+    "initial_memory_notes": 2
+  }
+]

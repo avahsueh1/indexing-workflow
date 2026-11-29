@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "attempts": 12,
+  "cited_excerpts": 15,
+  "approved_notes": 9,
+  "rejected_notes": 2,
+  "checks": [
+    "exact cold note and citation binding",
+    "reopened review evidence",
+    "approved notes only",
+    "raw answer preservation",
+    "citation hashes",
+    "usage and grading recomputation",
+    "stale-note invalidation",
+    "runtime hashes"
+  ],
+  "limits": "Approval reflects a recorded reviewer judgment, not guaranteed truth or independent human validation."
+}
