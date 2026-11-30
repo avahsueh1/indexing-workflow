@@ -184,21 +184,33 @@ class AgentEvidence:
         return self.tool("search_evidence",{"query":query[:512],"limit":6,"max_chars":8000})
     def memory(self,query):
         notes=self.store.memory(query[:512],self.scope,limit=2,include_unreviewed=self.allow_unreviewed_memory)
-        result={"notes":self.compact(notes),"reopened_sources":[]}
-        reopened=set()
-        for note in notes:
-            for cite in note["citations"][:4]:
-                uid=cite.get("unit_id")
-                if uid and uid not in reopened:
-                    reopened.add(uid)
-                    seen=self.seen.get(self.unit_ref[uid])
-                    # Only an identical, already delivered quote can be reused.
-                    # A different slice of the same unit must still be opened.
-                    if seen and seen.get("citation")==cite:
-                        continue
-                    result["reopened_sources"].append(self.tool("open_evidence",{
-                        "unit_id":uid,"start":cite["quote_start"],
-                        "max_chars":min(2000,cite["quote_end"]-cite["quote_start"]),"repeat_text":True}))
+        eligible=[n for n in notes if len(n["citations"])<=4 and all(c.get("unit_id") in self.unit_ref for c in n["citations"])]
+        result={"notes":[],"reopened_sources":[]}
+        def covers(cite):
+            seen=self.seen.get(self.unit_ref[cite["unit_id"]],{}).get("citation",{})
+            return (seen.get("unit_sha256")==cite["unit_sha256"]
+                    and seen.get("quote_start",-1)<=cite["quote_start"]
+                    and seen.get("quote_end",-1)>=cite["quote_end"])
+        ranges={}
+        for note in eligible:
+            for cite in note["citations"]:
+                uid=cite["unit_id"]
+                a,b=ranges.get(uid,(cite["quote_start"],cite["quote_end"]))
+                ranges[uid]=(min(a,cite["quote_start"]),max(b,cite["quote_end"]))
+        for uid,(start,end) in ranges.items():
+            seen=self.seen.get(self.unit_ref[uid],{}).get("citation")
+            if seen and seen["quote_start"]<=start and seen["quote_end"]>=end:
+                continue
+            if seen:
+                # Preserve the evidence already associated with this unit ref.
+                start,end=min(start,seen["quote_start"]),max(end,seen["quote_end"])
+            if end-start<=2000:
+                result["reopened_sources"].append(self.tool("open_evidence",{
+                    "unit_id":uid,"start":start,"max_chars":end-start,"repeat_text":True}))
+        # Do not expose a note whose complete support did not fit the budget.
+        result["notes"]=self.compact([n for n in eligible if all(covers(c) for c in n["citations"])])
+        if len(result["notes"])!=len(notes):
+            result["omitted_notes_without_complete_excerpts"]=len(notes)-len(result["notes"])
         self.tool_events.append({"name":"find_memory","arguments":{"query":query},"response":{"notes":result["notes"]}})
         return result
     def dispatch(self,action,memory_enabled):

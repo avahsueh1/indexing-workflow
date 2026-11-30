@@ -35,10 +35,12 @@ python -m indexing_workflow.mail_harness --store artifacts/lindo --scope deliver
 python -m indexing_workflow.mail_harness.agent --store artifacts/lindo --scope delivery-a --mode memory --output artifacts/answer.json "Your question"
 ```
 
-The runner reopens approved notes' source citations. With no matching approved note it falls back to search. Resaving a note resets its review. A source change makes both old approvals and unfinished review tickets stale. Approval/rejection clears cached packets; the local audit table retains decision history. Reopen the note to reconsider a prior decision.
+The runner always performs a bounded source search, then adds approved notes and opens any cited excerpt not already delivered by that search. A memory hit cannot suppress initial retrieval. MCP and model packets retain the approval decision, note and citations; detailed reviewer identities, timestamps and rationales remain in the operator audit. Resaving a note resets its review. A source change makes both old approvals and unfinished review tickets stale. Approval/rejection clears cached packets; the local audit table retains decision history. Reopen the note to reconsider a prior decision.
 
 ## Explicit experiments
 
 The CLI's --allow-unreviewed-memory exposes pending notes as unverified hints. The lower-level memory command has --include-unreviewed. Neither includes rejected or stale notes. The original model benchmark explicitly opts into candidate memory to preserve its experimental condition. Do not report that condition as reviewed memory.
 
 The larger-model repeat is frozen at its recorded commit. Its three original conditions isolate the larger model comparison as far as practical. A follow-up using reviewed notes must be reported separately, including the cold pass, review effort, reviewer type, and fallback searches. Human/host-assistant review tokens and labor are not measured by the local model's token counter.
+
+The answering agent omits notes when all their supporting excerpts cannot be delivered within its bounded excerpt budget. Distinct slices of one source are combined without dropping previously visible text; this is a provenance check, not a guarantee that the note is true.

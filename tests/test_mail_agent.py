@@ -105,6 +105,22 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(packet["reopened_sources"][0]["text"],"green")
         self.assertEqual(bridge.seen[self.ref]["citation"],cite)
 
+    def test_two_notes_on_distinct_slices_keep_both_supporting_quotes(self):
+        bridge=AgentEvidence(self.store,"demo")
+        uid=bridge.ref_unit[self.ref]
+        for label,start,length in [("color",8,5),("replacement",20,7)]:
+            cite=self.store.open(uid,"demo",start=start,max_chars=length)["citation"]
+            saved=self.store.remember("PROJECT_42 "+label,[cite],"demo")
+            opened=self.store.note_for_review(saved["id"],"demo")
+            self.store.review_note(saved["id"],"approved","test reviewer","human",
+                "The cited slice supports this narrow test note.",opened["review_token"],"demo")
+        packet=bridge.memory("PROJECT_42")
+        self.assertEqual(len(packet["notes"]),2)
+        self.assertEqual(len(packet["reopened_sources"]),1)
+        text=packet["reopened_sources"][0]["text"]
+        self.assertIn("green",text)
+        self.assertIn("instead",text)
+
     def test_mcp_omits_review_audit_but_keeps_decision_and_citations(self):
         from indexing_workflow.mail_harness.tools import ToolSession
         bridge=AgentEvidence(self.store,"demo")

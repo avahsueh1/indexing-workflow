@@ -1,15 +1,21 @@
 """Recompute the complete before/after run without rewriting any model answer."""
+import argparse
+import tempfile
 import gzip
 import json
 from collections import Counter
 from pathlib import Path
 from benchmarks.agent_eval import read, dump, evaluate_attempt, summarize
 from benchmarks.validate_agent_eval import SavedSources
-from benchmarks.memory_coverage_eval import BASELINE, VARIANTS
+from benchmarks.memory_coverage_eval import BASELINE, VARIANTS, prepare
+from indexing_workflow.mail_harness.agent import answer_question
 from indexing_workflow.mail_harness.mail import digest, split_body
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-current-prompts",action="store_true",help="Python 3.12: rebuild initial prompts without model calls")
+    args=parser.parse_args()
     root = Path("reports/memory_coverage")
     cases = read("benchmarks/memory_coverage_cases.json")["questions"]
     case_map = {c["id"]: c for c in cases}
@@ -90,6 +96,23 @@ def main():
         records.extend(rows)
     assert len(commits) == 1 and None not in commits
     assert Counter((r["variant"], r["case_id"]) for r in records) == Counter((v, c["id"]) for v in VARIANTS for c in cases)
+    if args.check_current_prompts:
+        class NoModel:
+            def complete(self,messages,max_tokens=384):
+                return {"text":json.dumps({"action":"answer","status":"unsupported",
+                    "answer":"Prompt check only.","citations":[],"memory_note":""}),
+                    "usage":{"prompt_tokens":0,"completion_tokens":0},"seconds":0,
+                    "estimated_api_cost_usd":None,"finish_reason":"stop","model":"no-model-prompt-check"}
+        with tempfile.TemporaryDirectory(prefix="coverage-prompt-check-") as directory:
+            current,_,_=prepare(directory)
+            try:
+                for saved in records:
+                    if saved["variant"]=="revised_memory":
+                        check=answer_question(current,"demo",saved["question"],NoModel(),"memory",4)
+                        assert check["trace"][0]["messages"]==saved["trace"][0]["messages"], "Current initial prompt differs: "+saved["case_id"]
+            finally:
+                current.close()
+        print("Current revised initial prompts match all 21 frozen requests; no model called.")
     result = {"attempts": len(records), "questions": len(cases), "new_questions": 20, "known_regressions": 1,
               "source_commit": next(iter(commits)), "baseline_commit": BASELINE, "summaries": {}, "new_question_summaries": {},
               "paid_model_api_calls": 0, "cost_usd": None, "review_cost_tokens": None,

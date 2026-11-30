@@ -99,7 +99,7 @@ The eight tools support search, precise excerpts, bounded thread context, stable
 
 ## Memory and optimization
 
-Saved notes now enter a pending review queue. Default search and find_memory expose only approved current notes. Use the separate [operator review commands](MEMORY_REVIEW.md) to reopen exact citations and record a decision. Approval is a reviewer judgment, not guaranteed truth. Rejecting or resaving a note clears its cached use; a source update invalidates prior reviews. The answering agent cannot approve its own notes through MCP.
+Saved notes now enter a pending review queue. Default search and find_memory expose only approved current notes. Use the separate [operator review commands](MEMORY_REVIEW.md) to reopen exact citations and record a decision. Approval is a reviewer judgment, not guaranteed truth. Rejecting or resaving a note clears its cached use; a source update invalidates prior reviews. The answering agent cannot approve its own notes through MCP. Agent/MCP packets include the note, approval decision and citations without the full reviewer audit. The optional answering runner searches sources even when notes match, and avoids resending identical excerpts already present. This prevents a memory hit from suppressing search; it does not prove that the retrieved packet covers every part of a question.
 
 The persistent store has three distinct layers:
 
