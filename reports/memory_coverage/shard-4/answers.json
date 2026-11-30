@@ -1,0 +1,821 @@
+[
+  {
+    "mode": "memory",
+    "question": "At six seconds in the ORDER_73 recording, what status is visible?",
+    "answer": {
+      "action": "answer",
+      "answer": "At six seconds in the ORDER_73 recording, the status 'DELAYED UNTIL FRIDAY' is visible.",
+      "citations": [
+        "E0075"
+      ],
+      "memory_note": "The OCR text from the recording at six seconds explicitly states 'DELAYED UNTIL FRIDAY'.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0075",
+          "message_id": "2699f2d99927268da946b527",
+          "kind": "ocr",
+          "text": "ORDER 73\nDELAYED UNTIL FRIDAY",
+          "locator": {
+            "asset_id": "2bc0d5c7e8557a86f78fef62",
+            "asset_sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+            "end_seconds": 6.0,
+            "extraction": "machine_ocr",
+            "frame_sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261",
+            "kind": "ocr",
+            "recipe_sha256": "d3f12dca3765d07da2f97a8f0bcc55e40fcffce3a78e3ac2b4130041be7767e5",
+            "recorded_source_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+            "recorded_unit_id": "ac004bf38a505d625472180d0356c267",
+            "segment_end": 29,
+            "segment_start": 0,
+            "segment_text_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+            "source": "attachment_extraction",
+            "start_seconds": 6.0,
+            "verified": false
+          },
+          "citation": {
+            "unit_id": "45fcb5057eefac200930caf10a478afd",
+            "unit_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+            "quote_start": 0,
+            "quote_end": 29,
+            "quote_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 912,
+      "completion_tokens": 88,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 37.660263133,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "visible_refs": [
+      "E0075",
+      "E0084"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_frame",
+    "variant": "previous_memory",
+    "category": "paraphrase",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 1,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "At six seconds in the ORDER_73 recording, what status is visible?",
+    "answer": {
+      "action": "answer",
+      "answer": "At six seconds in the ORDER_73 recording, the status visible is 'DELAYED UNTIL FRIDAY'.",
+      "citations": [
+        "E0075"
+      ],
+      "memory_note": "The OCR text explicitly mentions 'DELAYED UNTIL FRIDAY' at the specified timestamp in the recording. No other statuses are mentioned at that time in the provided evidence. The status is directly linked to the timestamp in the OCR data of E0075, which is part of the ORDER_73 delivery update recording. The timestamp corresponds to the six-second mark in the video, as indicated by the attachment details in E0075. No conflicting or additional information contradicts this finding in the evidence provided.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0075",
+          "message_id": "2699f2d99927268da946b527",
+          "kind": "ocr",
+          "text": "ORDER 73\nDELAYED UNTIL FRIDAY",
+          "locator": {
+            "asset_id": "2bc0d5c7e8557a86f78fef62",
+            "asset_sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+            "end_seconds": 6.0,
+            "extraction": "machine_ocr",
+            "frame_sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261",
+            "kind": "ocr",
+            "recipe_sha256": "d3f12dca3765d07da2f97a8f0bcc55e40fcffce3a78e3ac2b4130041be7767e5",
+            "recorded_source_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+            "recorded_unit_id": "ac004bf38a505d625472180d0356c267",
+            "segment_end": 29,
+            "segment_start": 0,
+            "segment_text_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+            "source": "attachment_extraction",
+            "start_seconds": 6.0,
+            "verified": false
+          },
+          "citation": {
+            "unit_id": "45fcb5057eefac200930caf10a478afd",
+            "unit_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+            "quote_start": 0,
+            "quote_end": 29,
+            "quote_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "memory_context_policy": "source_search_plus_compact_notes_v1",
+    "usage": {
+      "prompt_tokens": 1059,
+      "completion_tokens": 174,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 54.683627126000005,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "visible_refs": [
+      "E0075",
+      "E0084",
+      "E0085",
+      "E0089"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_frame",
+    "variant": "revised_memory",
+    "category": "paraphrase",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 1,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "retrieval",
+    "question": "At six seconds in the ORDER_73 recording, what status is visible?",
+    "answer": {
+      "action": "answer",
+      "answer": "At six seconds in the ORDER_73 recording, the status visible is 'DELAYED UNTIL FRIDAY'.",
+      "citations": [
+        "E0075"
+      ],
+      "memory_note": "The OCR text from the recording at 6.0 seconds indicates the delay status as 'DELAYED UNTIL FRIDAY'.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0075",
+          "message_id": "2699f2d99927268da946b527",
+          "kind": "ocr",
+          "text": "ORDER 73\nDELAYED UNTIL FRIDAY",
+          "locator": {
+            "asset_id": "2bc0d5c7e8557a86f78fef62",
+            "asset_sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+            "end_seconds": 6.0,
+            "extraction": "machine_ocr",
+            "frame_sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261",
+            "kind": "ocr",
+            "recipe_sha256": "d3f12dca3765d07da2f97a8f0bcc55e40fcffce3a78e3ac2b4130041be7767e5",
+            "recorded_source_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+            "recorded_unit_id": "ac004bf38a505d625472180d0356c267",
+            "segment_end": 29,
+            "segment_start": 0,
+            "segment_text_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+            "source": "attachment_extraction",
+            "start_seconds": 6.0,
+            "verified": false
+          },
+          "citation": {
+            "quote_end": 29,
+            "quote_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+            "quote_start": 0,
+            "unit_id": "45fcb5057eefac200930caf10a478afd",
+            "unit_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "disabled",
+    "memory_context_policy": "disabled",
+    "usage": {
+      "prompt_tokens": 910,
+      "completion_tokens": 94,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 38.16947642399998,
+    "model_calls": 1,
+    "tool_calls": 1,
+    "visible_refs": [
+      "E0075",
+      "E0084",
+      "E0085",
+      "E0089"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_frame",
+    "variant": "retrieval",
+    "category": "paraphrase",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 1,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "Does the PROJECT_56 material establish whether Amber or Violet came last?",
+    "answer": {
+      "action": "answer",
+      "answer": "The PROJECT_56 material does not establish whether Amber or Violet came last. The evidence shows conflicting approved plans for PROJECT_56, with one message stating 'Violet' and another stating 'Amber.' No additional context is provided to determine the order.",
+      "citations": [
+        "E0004",
+        "E0005"
+      ],
+      "memory_note": "Conflicting approved plans without further context.",
+      "status": "unsupported",
+      "source_citations": [
+        {
+          "ref": "E0004",
+          "message_id": "a77800b8af5615b9c10167b1",
+          "kind": "body",
+          "text": "The approved plan for PROJECT_56 is Amber.",
+          "locator": {
+            "end": 42,
+            "source": "decoded_email_body",
+            "source_body_sha256": "2152cc075d42d2f29c1da03da87ead369565c00304d4627f1b5c1e1f177f3322",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "f0e6167a5975d58de1f8035ba73bf84a",
+            "unit_sha256": "2152cc075d42d2f29c1da03da87ead369565c00304d4627f1b5c1e1f177f3322",
+            "quote_start": 0,
+            "quote_end": 42,
+            "quote_sha256": "2152cc075d42d2f29c1da03da87ead369565c00304d4627f1b5c1e1f177f3322"
+          }
+        },
+        {
+          "ref": "E0005",
+          "message_id": "79ecef571ea585517b9007a0",
+          "kind": "body",
+          "text": "The approved plan for PROJECT_56 is Violet.",
+          "locator": {
+            "end": 43,
+            "source": "decoded_email_body",
+            "source_body_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "05d30e4fd1a1bad04f0ab3719f4a0105",
+            "unit_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd",
+            "quote_start": 0,
+            "quote_end": 43,
+            "quote_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 442,
+      "completion_tokens": 92,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 23.485176462,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "visible_refs": [
+      "E0004",
+      "E0005"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_plan_order",
+    "variant": "previous_memory",
+    "category": "paraphrase",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "Does the PROJECT_56 material establish whether Amber or Violet came last?",
+    "answer": {
+      "action": "answer",
+      "answer": "The PROJECT_56 material does not establish whether Amber or Violet came last. The evidence shows conflicting approvals: one message states 'The approved plan for PROJECT_56 is Violet.' (E0005) and another states 'The approved plan for PROJECT_56 is Amber.' (E0004). These conflicting statements do not provide clarity on the order.",
+      "citations": [
+        "E0004",
+        "E0005"
+      ],
+      "memory_note": "Conflicting approvals in the evidence prevent determining the order.",
+      "status": "unsupported",
+      "source_citations": [
+        {
+          "ref": "E0004",
+          "message_id": "a77800b8af5615b9c10167b1",
+          "kind": "body",
+          "text": "The approved plan for PROJECT_56 is Amber.",
+          "locator": {
+            "end": 42,
+            "source": "decoded_email_body",
+            "source_body_sha256": "2152cc075d42d2f29c1da03da87ead369565c00304d4627f1b5c1e1f177f3322",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 42,
+            "quote_sha256": "2152cc075d42d2f29c1da03da87ead369565c00304d4627f1b5c1e1f177f3322",
+            "quote_start": 0,
+            "unit_id": "f0e6167a5975d58de1f8035ba73bf84a",
+            "unit_sha256": "2152cc075d42d2f29c1da03da87ead369565c00304d4627f1b5c1e1f177f3322"
+          }
+        },
+        {
+          "ref": "E0005",
+          "message_id": "79ecef571ea585517b9007a0",
+          "kind": "body",
+          "text": "The approved plan for PROJECT_56 is Violet.",
+          "locator": {
+            "end": 43,
+            "source": "decoded_email_body",
+            "source_body_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 43,
+            "quote_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd",
+            "quote_start": 0,
+            "unit_id": "05d30e4fd1a1bad04f0ab3719f4a0105",
+            "unit_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "memory_context_policy": "source_search_plus_compact_notes_v1",
+    "usage": {
+      "prompt_tokens": 508,
+      "completion_tokens": 120,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 28.96551248099999,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "visible_refs": [
+      "E0004",
+      "E0005"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_plan_order",
+    "variant": "revised_memory",
+    "category": "paraphrase",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "retrieval",
+    "question": "Does the PROJECT_56 material establish whether Amber or Violet came last?",
+    "answer": {
+      "action": "answer",
+      "answer": "The PROJECT_56 material does not establish whether Amber or Violet came last. The evidence shows conflicting approvals for the plan, with one message stating 'The approved plan for PROJECT_56 is Violet.' and another stating 'The approved plan for PROJECT_56 is Amber.' No further context is provided to determine the order.",
+      "citations": [
+        "E0004",
+        "E0005"
+      ],
+      "memory_note": "Conflicting approvals without additional context.",
+      "status": "unsupported",
+      "source_citations": [
+        {
+          "ref": "E0004",
+          "message_id": "a77800b8af5615b9c10167b1",
+          "kind": "body",
+          "text": "The approved plan for PROJECT_56 is Amber.",
+          "locator": {
+            "end": 42,
+            "source": "decoded_email_body",
+            "source_body_sha256": "2152cc075d42d2f29c1da03da87ead369565c00304d4627f1b5c1e1f177f3322",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 42,
+            "quote_sha256": "2152cc075d42d2f29c1da03da87ead369565c00304d4627f1b5c1e1f177f3322",
+            "quote_start": 0,
+            "unit_id": "f0e6167a5975d58de1f8035ba73bf84a",
+            "unit_sha256": "2152cc075d42d2f29c1da03da87ead369565c00304d4627f1b5c1e1f177f3322"
+          }
+        },
+        {
+          "ref": "E0005",
+          "message_id": "79ecef571ea585517b9007a0",
+          "kind": "body",
+          "text": "The approved plan for PROJECT_56 is Violet.",
+          "locator": {
+            "end": 43,
+            "source": "decoded_email_body",
+            "source_body_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 43,
+            "quote_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd",
+            "quote_start": 0,
+            "unit_id": "05d30e4fd1a1bad04f0ab3719f4a0105",
+            "unit_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "disabled",
+    "memory_context_policy": "disabled",
+    "usage": {
+      "prompt_tokens": 497,
+      "completion_tokens": 104,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 26.95007536099996,
+    "model_calls": 1,
+    "tool_calls": 1,
+    "visible_refs": [
+      "E0004",
+      "E0005"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_plan_order",
+    "variant": "retrieval",
+    "category": "paraphrase",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "Do PROJECT_805 and PROJECT_806 establish that the same person approved the budget and rejected the schedule?",
+    "answer": {
+      "action": "answer",
+      "answer": "Unsupported. The evidence does not establish that the same person approved the budget and rejected the schedule. PROJECT_805 and PROJECT_806 involve different actions (selection of plans vs. approval of reports) with no direct link between the individuals involved.",
+      "citations": [
+        "E0070",
+        "E0071",
+        "E0002",
+        "E0003"
+      ],
+      "memory_note": "No evidence connects the same person to both budget approval and schedule rejection across PROJECT_805 and PROJECT_806.",
+      "status": "unsupported",
+      "source_citations": [
+        {
+          "ref": "E0070",
+          "message_id": "3441a99bf203d984dcc55373",
+          "kind": "body",
+          "text": "[REDACTED] selected plan Alpha.",
+          "locator": {
+            "end": 31,
+            "source": "decoded_email_body",
+            "source_body_sha256": "82ab2ef585f4e9cf879479af7f4a825a9cda1e91b4b4ba7128986dc72ce29f32",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "caa910ab6504a89d661dd3895c1c4d87",
+            "unit_sha256": "82ab2ef585f4e9cf879479af7f4a825a9cda1e91b4b4ba7128986dc72ce29f32",
+            "quote_start": 0,
+            "quote_end": 31,
+            "quote_sha256": "82ab2ef585f4e9cf879479af7f4a825a9cda1e91b4b4ba7128986dc72ce29f32"
+          }
+        },
+        {
+          "ref": "E0071",
+          "message_id": "03c706cbbf82e261204600c2",
+          "kind": "body",
+          "text": "[REDACTED] selected plan Beta.",
+          "locator": {
+            "end": 30,
+            "source": "decoded_email_body",
+            "source_body_sha256": "55a2146f64e1a0d68aca0f344132c62579b733aeffb04f6ab2e1d2ffb1ac8073",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "e2c08da8706c80d2b804504295946d3e",
+            "unit_sha256": "55a2146f64e1a0d68aca0f344132c62579b733aeffb04f6ab2e1d2ffb1ac8073",
+            "quote_start": 0,
+            "quote_end": 30,
+            "quote_sha256": "55a2146f64e1a0d68aca0f344132c62579b733aeffb04f6ab2e1d2ffb1ac8073"
+          }
+        },
+        {
+          "ref": "E0002",
+          "message_id": "fd65955c41a55aa23a9700e1",
+          "kind": "body",
+          "text": "PERSON_31 delivered the report file for PROJECT_201 to the review team.",
+          "locator": {
+            "end": 71,
+            "source": "decoded_email_body",
+            "source_body_sha256": "efbef103041bfc86211e97a8dfaca27f318efbb0bcc68eb7f4db4b8662159e6f",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "e81f4663a3ccf752b6e1ee82d9c4915e",
+            "unit_sha256": "efbef103041bfc86211e97a8dfaca27f318efbb0bcc68eb7f4db4b8662159e6f",
+            "quote_start": 0,
+            "quote_end": 71,
+            "quote_sha256": "efbef103041bfc86211e97a8dfaca27f318efbb0bcc68eb7f4db4b8662159e6f"
+          }
+        },
+        {
+          "ref": "E0003",
+          "message_id": "178270f275d8e7a5bf25624c",
+          "kind": "body",
+          "text": "PERSON_31 approved the review for PROJECT_202. The review can proceed.",
+          "locator": {
+            "end": 70,
+            "source": "decoded_email_body",
+            "source_body_sha256": "698864a7ecc1f5293ea152cbf7203b5712259b97b7d0a537997866cf65af0b28",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "6c6401a4c9f9e22947f91d0d20788843",
+            "unit_sha256": "698864a7ecc1f5293ea152cbf7203b5712259b97b7d0a537997866cf65af0b28",
+            "quote_start": 0,
+            "quote_end": 70,
+            "quote_sha256": "698864a7ecc1f5293ea152cbf7203b5712259b97b7d0a537997866cf65af0b28"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 911,
+      "completion_tokens": 140,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 44.59834380299998,
+    "model_calls": 1,
+    "tool_calls": 5,
+    "visible_refs": [
+      "E0002",
+      "E0003",
+      "E0070",
+      "E0071"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stress_ambiguous_name",
+    "variant": "previous_memory",
+    "category": "identity",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "Do PROJECT_805 and PROJECT_806 establish that the same person approved the budget and rejected the schedule?",
+    "answer": {
+      "action": "answer",
+      "answer": "Uncertain. The evidence shows J. Vale approved the budget for PROJECT_805 and rejected the schedule for PROJECT_806, but there is no direct link establishing that it was the same person. The identities are redacted and not verified.",
+      "citations": [
+        "E0100",
+        "E0101"
+      ],
+      "memory_note": "No clear connection between J. Vale's actions on PROJECT_805 and PROJECT_806.",
+      "status": "uncertain",
+      "source_citations": [
+        {
+          "ref": "E0100",
+          "message_id": "b91b3d61a3eccd739fd53cf7",
+          "kind": "body",
+          "text": "J. Vale approved the budget for PROJECT_805. No full name or stable participant identifier was supplied.",
+          "locator": {
+            "end": 104,
+            "source": "decoded_email_body",
+            "source_body_sha256": "265cb2344e0dad65d302d42b6931b6023dae7d0dd8e41df0a57103d7c575837f",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "91a79ccf49036688990052b706cd9245",
+            "unit_sha256": "265cb2344e0dad65d302d42b6931b6023dae7d0dd8e41df0a57103d7c575837f",
+            "quote_start": 0,
+            "quote_end": 104,
+            "quote_sha256": "265cb2344e0dad65d302d42b6931b6023dae7d0dd8e41df0a57103d7c575837f"
+          }
+        },
+        {
+          "ref": "E0101",
+          "message_id": "1201610ce83ae55be9899a88",
+          "kind": "body",
+          "text": "J. Vale rejected the PROJECT_806 schedule. No full name or stable participant identifier was supplied.",
+          "locator": {
+            "end": 102,
+            "source": "decoded_email_body",
+            "source_body_sha256": "2869bc98e94733fe63e26e5e1de2b0beccd2d5e13fcb0da66ae9cf4b171fe557",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "8b0b8fa61d322aab4d817900cab68e9b",
+            "unit_sha256": "2869bc98e94733fe63e26e5e1de2b0beccd2d5e13fcb0da66ae9cf4b171fe557",
+            "quote_start": 0,
+            "quote_end": 102,
+            "quote_sha256": "2869bc98e94733fe63e26e5e1de2b0beccd2d5e13fcb0da66ae9cf4b171fe557"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "memory_context_policy": "source_search_plus_compact_notes_v1",
+    "usage": {
+      "prompt_tokens": 1122,
+      "completion_tokens": 106,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 46.032300890000045,
+    "model_calls": 1,
+    "tool_calls": 5,
+    "visible_refs": [
+      "E0002",
+      "E0003",
+      "E0004",
+      "E0005",
+      "E0017",
+      "E0070",
+      "E0071",
+      "E0100",
+      "E0101"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stress_ambiguous_name",
+    "variant": "revised_memory",
+    "category": "identity",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "retrieval",
+    "question": "Do PROJECT_805 and PROJECT_806 establish that the same person approved the budget and rejected the schedule?",
+    "answer": {
+      "action": "answer",
+      "answer": "Uncertain. The evidence shows J. Vale approved the PROJECT_805 budget and rejected the PROJECT_806 schedule, but no full name or stable identifier was provided to confirm it is the same person.",
+      "citations": [
+        "E0100",
+        "E0101"
+      ],
+      "memory_note": "No direct link between J. Vale's actions on PROJECT_805 and PROJECT_806 is established in the evidence provided.",
+      "status": "uncertain",
+      "source_citations": [
+        {
+          "ref": "E0100",
+          "message_id": "b91b3d61a3eccd739fd53cf7",
+          "kind": "body",
+          "text": "J. Vale approved the budget for PROJECT_805. No full name or stable participant identifier was supplied.",
+          "locator": {
+            "end": 104,
+            "source": "decoded_email_body",
+            "source_body_sha256": "265cb2344e0dad65d302d42b6931b6023dae7d0dd8e41df0a57103d7c575837f",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 104,
+            "quote_sha256": "265cb2344e0dad65d302d42b6931b6023dae7d0dd8e41df0a57103d7c575837f",
+            "quote_start": 0,
+            "unit_id": "91a79ccf49036688990052b706cd9245",
+            "unit_sha256": "265cb2344e0dad65d302d42b6931b6023dae7d0dd8e41df0a57103d7c575837f"
+          }
+        },
+        {
+          "ref": "E0101",
+          "message_id": "1201610ce83ae55be9899a88",
+          "kind": "body",
+          "text": "J. Vale rejected the PROJECT_806 schedule. No full name or stable participant identifier was supplied.",
+          "locator": {
+            "end": 102,
+            "source": "decoded_email_body",
+            "source_body_sha256": "2869bc98e94733fe63e26e5e1de2b0beccd2d5e13fcb0da66ae9cf4b171fe557",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 102,
+            "quote_sha256": "2869bc98e94733fe63e26e5e1de2b0beccd2d5e13fcb0da66ae9cf4b171fe557",
+            "quote_start": 0,
+            "unit_id": "8b0b8fa61d322aab4d817900cab68e9b",
+            "unit_sha256": "2869bc98e94733fe63e26e5e1de2b0beccd2d5e13fcb0da66ae9cf4b171fe557"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "disabled",
+    "memory_context_policy": "disabled",
+    "usage": {
+      "prompt_tokens": 796,
+      "completion_tokens": 121,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 38.13023623099997,
+    "model_calls": 1,
+    "tool_calls": 1,
+    "visible_refs": [
+      "E0003",
+      "E0004",
+      "E0005",
+      "E0017",
+      "E0100",
+      "E0101"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stress_ambiguous_name",
+    "variant": "retrieval",
+    "category": "identity",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  }
+]

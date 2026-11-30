@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "attempts": 63,
+  "cited_excerpts": 101,
+  "checks": [
+    "all cases and three conditions",
+    "frozen note texts, reviews and quote hashes",
+    "generated corpus provenance",
+    "model/server hashes",
+    "unchanged answers",
+    "citation integrity",
+    "usage and grading recomputation",
+    "revised memory always searches",
+    "compact review metadata"
+  ],
+  "limits": "Mechanical validation does not prove semantic correctness or coverage of every question part."
+}

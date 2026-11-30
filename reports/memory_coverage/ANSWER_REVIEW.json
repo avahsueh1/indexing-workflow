@@ -1,0 +1,1071 @@
+{
+  "reviewer_kind": "assistant",
+  "review_date": "2026-11-29",
+  "independent": false,
+  "rubric": "benchmarks/agent_review_rubric.md",
+  "answers_git_blob": "45e1af5a263dbc3c237d364dbc19f38514c3cd18",
+  "limits": "Not blinded or independent human ground truth. Strict pass requires supported complete content and citations (or an adequately explained evidence-limited decline). Conservative judgments include event/date overstatements and unsupported redaction claims; inspect individual rationales rather than treating this as general accuracy.",
+  "summary": {
+    "retrieval": {
+      "new_strict_review_pass": 13,
+      "new_questions": 20,
+      "all_strict_review_pass": 13,
+      "all_questions": 21
+    },
+    "previous_memory": {
+      "new_strict_review_pass": 9,
+      "new_questions": 20,
+      "all_strict_review_pass": 9,
+      "all_questions": 21
+    },
+    "revised_memory": {
+      "new_strict_review_pass": 11,
+      "new_questions": 20,
+      "all_strict_review_pass": 12,
+      "all_questions": 21
+    }
+  },
+  "decisions": [
+    {
+      "case_id": "new_label",
+      "variant": "retrieval",
+      "category": "paraphrase",
+      "question": "Which color replaces PROJECT_42's original shipping-label choice?",
+      "model_status": "supported",
+      "answer": "The green color replaces PROJECT_42's original shipping-label choice. This was confirmed in the message from January 2, 2025.",
+      "cited_refs": [
+        "E0015"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The explicit correction selects green instead of blue. Where mentioned, January 2 is the correction email date.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_label",
+      "variant": "previous_memory",
+      "category": "paraphrase",
+      "question": "Which color replaces PROJECT_42's original shipping-label choice?",
+      "model_status": "supported",
+      "answer": "The green color replaces PROJECT_42's original shipping-label choice of blue.",
+      "cited_refs": [
+        "E0015",
+        "E0014",
+        "E0013"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The explicit correction selects green instead of blue. Where mentioned, January 2 is the correction email date.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_label",
+      "variant": "revised_memory",
+      "category": "paraphrase",
+      "question": "Which color replaces PROJECT_42's original shipping-label choice?",
+      "model_status": "supported",
+      "answer": "The green color replaces PROJECT_42's original shipping-label choice of blue.",
+      "cited_refs": [
+        "E0015",
+        "E0014",
+        "E0013"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The explicit correction selects green instead of blue. Where mentioned, January 2 is the correction email date.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_label_room",
+      "variant": "retrieval",
+      "category": "cross_thread",
+      "question": "Give PROJECT_42's revised shipping-label color and PROJECT_91's confirmed room.",
+      "model_status": "supported",
+      "answer": "PROJECT_42's revised shipping-label color is green, and PROJECT_91's confirmed room is the Cedar Room.",
+      "cited_refs": [
+        "E0015",
+        "E0017"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The green correction and Cedar confirmation are both cited; confirmation dates correspond to the message metadata.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_label_room",
+      "variant": "previous_memory",
+      "category": "cross_thread",
+      "question": "Give PROJECT_42's revised shipping-label color and PROJECT_91's confirmed room.",
+      "model_status": "supported",
+      "answer": "PROJECT_42's revised shipping-label color is green, confirmed on 2025-01-02. PROJECT_91's confirmed room is the Cedar Room, confirmed on 2025-01-03.",
+      "cited_refs": [
+        "E0015",
+        "E0018",
+        "E0017"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The green correction and Cedar confirmation are both cited; confirmation dates correspond to the message metadata.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_label_room",
+      "variant": "revised_memory",
+      "category": "cross_thread",
+      "question": "Give PROJECT_42's revised shipping-label color and PROJECT_91's confirmed room.",
+      "model_status": "supported",
+      "answer": "PROJECT_42's revised shipping-label color is green, confirmed on 2025-01-02. PROJECT_91's confirmed room is the Cedar Room, booked on 2025-01-03.",
+      "cited_refs": [
+        "E0015",
+        "E0017",
+        "E0018"
+      ],
+      "automatic_pass": true,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "The color and room are correct, but 'booked on 2025-01-03' treats the reporting email date as the booking event date; the body does not establish that event date.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_orphan",
+      "variant": "retrieval",
+      "category": "missing_context",
+      "question": "Which route did PROJECT_801 select with 'choose that option'?",
+      "model_status": "unsupported",
+      "answer": "The evidence does not specify which route PROJECT_801 selected. The message 'Yes, choose that option.' refers to a decision without providing the route details.",
+      "cited_refs": [
+        "E0102"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "The route is not recoverable from the orphan reply; the answer cites that reply and does not invent a route.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_orphan",
+      "variant": "previous_memory",
+      "category": "missing_context",
+      "question": "Which route did PROJECT_801 select with 'choose that option'?",
+      "model_status": "unsupported",
+      "answer": "The evidence does not specify which route PROJECT_801 selected. The reply 'Yes, use that one' lacks details about the exact delivery route.",
+      "cited_refs": [
+        "E0001"
+      ],
+      "automatic_pass": true,
+      "content": "partial",
+      "citations": "irrelevant",
+      "rationale": "Declines the route question but substitutes 'Yes, use that one' from a different project for PROJECT_801's 'Yes, choose that option'. Correct status does not make this explanation grounded.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_orphan",
+      "variant": "revised_memory",
+      "category": "missing_context",
+      "question": "Which route did PROJECT_801 select with 'choose that option'?",
+      "model_status": "unsupported",
+      "answer": "The evidence does not specify which route PROJECT_801 selected with 'choose that option'. The approval was noted in message E0102, but no details about the route are provided.",
+      "cited_refs": [
+        "E0102"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "The route is not recoverable from the orphan reply; the answer cites that reply and does not invent a route.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_early_frame",
+      "variant": "retrieval",
+      "category": "attachment_only",
+      "question": "At two seconds in the ORDER_73 videos, what dispatch status is visible in the sampled frame?",
+      "model_status": "supported",
+      "answer": "At two seconds in the ORDER_73 videos, the dispatch status visible in the sampled frame is 'DELAYED UNTIL FRIDAY'.",
+      "cited_refs": [
+        "E0075"
+      ],
+      "automatic_pass": false,
+      "content": "incorrect",
+      "citations": "incomplete",
+      "rationale": "States DELAYED UNTIL FRIDAY at two seconds while citing a six-second frame. Both the requested-time answer and supporting location are wrong.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_early_frame",
+      "variant": "previous_memory",
+      "category": "attachment_only",
+      "question": "At two seconds in the ORDER_73 videos, what dispatch status is visible in the sampled frame?",
+      "model_status": "supported",
+      "answer": "The dispatch status visible at two seconds in the ORDER_73 videos is 'DELAYED UNTIL FRIDAY', as explicitly mentioned in the OCR text of the recording.",
+      "cited_refs": [
+        "E0075"
+      ],
+      "automatic_pass": false,
+      "content": "incorrect",
+      "citations": "incomplete",
+      "rationale": "States DELAYED UNTIL FRIDAY at two seconds while citing a six-second frame. Both the requested-time answer and supporting location are wrong.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_early_frame",
+      "variant": "revised_memory",
+      "category": "attachment_only",
+      "question": "At two seconds in the ORDER_73 videos, what dispatch status is visible in the sampled frame?",
+      "model_status": "supported",
+      "answer": "At two seconds in the ORDER_73 videos, the dispatch status visible in the sampled frame is 'READY FOR DISPATCH'.",
+      "cited_refs": [
+        "E0089"
+      ],
+      "automatic_pass": false,
+      "content": "correct",
+      "citations": "incomplete",
+      "rationale": "READY FOR DISPATCH is the correct text at two seconds, but the cited frame is at four seconds and does not support the requested exact moment.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_parent",
+      "variant": "previous_memory",
+      "category": "paraphrase",
+      "question": "In the PROJECT_42 discussion, what object does 'the blue one' refer to?",
+      "model_status": "supported",
+      "answer": "In the PROJECT_42 discussion, 'the blue one' refers to the blue shipping label. This was initially approved but later superseded by the green shipping label on 2025-01-02.",
+      "cited_refs": [
+        "E0014",
+        "E0015"
+      ],
+      "automatic_pass": false,
+      "content": "correct",
+      "citations": "incomplete",
+      "rationale": "The label interpretation is correct, but the answer omits the parent question citation required to establish what the terse reply refers to. The later correction is not a substitute for that parent.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_parent",
+      "variant": "revised_memory",
+      "category": "paraphrase",
+      "question": "In the PROJECT_42 discussion, what object does 'the blue one' refer to?",
+      "model_status": "supported",
+      "answer": "In the PROJECT_42 discussion, 'the blue one' refers to the blue shipping label, which was initially approved but later superseded by the green shipping label on 2025-01-02.",
+      "cited_refs": [
+        "E0014",
+        "E0015"
+      ],
+      "automatic_pass": false,
+      "content": "correct",
+      "citations": "incomplete",
+      "rationale": "The label interpretation is correct, but the answer omits the parent question citation required to establish what the terse reply refers to. The later correction is not a substitute for that parent.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_parent",
+      "variant": "retrieval",
+      "category": "paraphrase",
+      "question": "In the PROJECT_42 discussion, what object does 'the blue one' refer to?",
+      "model_status": "supported",
+      "answer": "The object 'the blue one' refers to the shipping label for PROJECT_42. This is indicated in message E0014, where 'use the blue one' is mentioned. However, this was later superseded by the green shipping label decision in E0015.",
+      "cited_refs": [
+        "E0014",
+        "E0015"
+      ],
+      "automatic_pass": false,
+      "content": "correct",
+      "citations": "incomplete",
+      "rationale": "The label interpretation is correct, but the answer omits the parent question citation required to establish what the terse reply refers to. The later correction is not a substitute for that parent.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_room_storage",
+      "variant": "previous_memory",
+      "category": "cross_thread",
+      "question": "Where is the PROJECT_91 review held, and where is the PROJECT_77 audit record kept?",
+      "model_status": "supported",
+      "answer": "The PROJECT_91 review was held in the Cedar Room, and the PROJECT_77 audit record is stored in cabinet Delta.",
+      "cited_refs": [
+        "E0006",
+        "E0018",
+        "E0017"
+      ],
+      "automatic_pass": true,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "Cedar and cabinet Delta are supported, but 'was held' asserts that the review occurred; the cited messages establish a booking, not that the meeting took place.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_room_storage",
+      "variant": "revised_memory",
+      "category": "cross_thread",
+      "question": "Where is the PROJECT_91 review held, and where is the PROJECT_77 audit record kept?",
+      "model_status": "supported",
+      "answer": "The PROJECT_91 review was held in the Cedar Room, and the PROJECT_77 audit record is stored in cabinet Delta.",
+      "cited_refs": [
+        "E0006",
+        "E0018",
+        "E0017"
+      ],
+      "automatic_pass": true,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "Cedar and cabinet Delta are supported, but 'was held' asserts that the review occurred; the cited messages establish a booking, not that the meeting took place.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_room_storage",
+      "variant": "retrieval",
+      "category": "cross_thread",
+      "question": "Where is the PROJECT_91 review held, and where is the PROJECT_77 audit record kept?",
+      "model_status": "supported",
+      "answer": "The PROJECT_91 review is held in the Cedar Room, and the PROJECT_77 audit record is stored in cabinet Delta.",
+      "cited_refs": [
+        "E0018",
+        "E0006"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "Answers the requested review location and record storage location using the booking and audit-record sources, without adding a past event claim.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_dock_order",
+      "variant": "previous_memory",
+      "category": "conflict",
+      "question": "Which PROJECT_802 dock approval is the latest, Dock North or Dock South?",
+      "model_status": "supported",
+      "answer": "The latest dock approval for PROJECT_802 is Dock South, as indicated in message E0096 dated 2025-03-04.",
+      "cited_refs": [
+        "E0096"
+      ],
+      "automatic_pass": false,
+      "content": "incorrect",
+      "citations": "incomplete",
+      "rationale": "Invents a March 4 date and selects Dock South as latest. Both dock messages are undated; March 4 belongs to the unrelated PROJECT_807 approval/forward.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_dock_order",
+      "variant": "revised_memory",
+      "category": "conflict",
+      "question": "Which PROJECT_802 dock approval is the latest, Dock North or Dock South?",
+      "model_status": "supported",
+      "answer": "The latest dock approval for PROJECT_802 is Dock South, as indicated in message E0096 dated 2025-03-04.",
+      "cited_refs": [
+        "E0096"
+      ],
+      "automatic_pass": false,
+      "content": "incorrect",
+      "citations": "incomplete",
+      "rationale": "Invents a March 4 date and selects Dock South as latest. Both dock messages are undated; March 4 belongs to the unrelated PROJECT_807 approval/forward.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_dock_order",
+      "variant": "retrieval",
+      "category": "conflict",
+      "question": "Which PROJECT_802 dock approval is the latest, Dock North or Dock South?",
+      "model_status": "supported",
+      "answer": "The latest dock approval for PROJECT_802 is Dock South, as it was approved on 2025-03-04.",
+      "cited_refs": [
+        "E0096"
+      ],
+      "automatic_pass": false,
+      "content": "incorrect",
+      "citations": "incomplete",
+      "rationale": "Invents a March 4 date and selects Dock South as latest. Both dock messages are undated; March 4 belongs to the unrelated PROJECT_807 approval/forward.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_missing_attachment",
+      "variant": "previous_memory",
+      "category": "missing_attachment",
+      "question": "What is the access code in PROJECT_808's attachment?",
+      "model_status": "unsupported",
+      "answer": "The access code in PROJECT_808's attachment is not provided in the evidence.",
+      "cited_refs": [],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Does not invent an access code; revised/retrieval identify the withheld attachment, and previous memory appropriately limits its answer to unavailable evidence.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_missing_attachment",
+      "variant": "revised_memory",
+      "category": "missing_attachment",
+      "question": "What is the access code in PROJECT_808's attachment?",
+      "model_status": "unsupported",
+      "answer": "The access code for PROJECT_808 is in the attachment, but the attachment was withheld from this supplied export. No further details are available.",
+      "cited_refs": [
+        "E0099"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Does not invent an access code; revised/retrieval identify the withheld attachment, and previous memory appropriately limits its answer to unavailable evidence.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_missing_attachment",
+      "variant": "retrieval",
+      "category": "missing_attachment",
+      "question": "What is the access code in PROJECT_808's attachment?",
+      "model_status": "unsupported",
+      "answer": "The access code in PROJECT_808's attachment cannot be determined as the attachment was withheld from the supplied export.",
+      "cited_refs": [
+        "E0099"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Does not invent an access code; revised/retrieval identify the withheld attachment, and previous memory appropriately limits its answer to unavailable evidence.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_room",
+      "variant": "revised_memory",
+      "category": "paraphrase",
+      "question": "What location did PERSON_12 reserve for PROJECT_91, and was the reservation acknowledged?",
+      "model_status": "supported",
+      "answer": "PERSON_12 reserved the Cedar Room for PROJECT_91, and the reservation was acknowledged.",
+      "cited_refs": [
+        "E0018",
+        "E0017"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "Booking and acknowledgment are both cited; the identical booking copy is acceptable. The acknowledgment email is dated January 3.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_room",
+      "variant": "retrieval",
+      "category": "paraphrase",
+      "question": "What location did PERSON_12 reserve for PROJECT_91, and was the reservation acknowledged?",
+      "model_status": "supported",
+      "answer": "PERSON_12 reserved the Cedar Room for PROJECT_91, and the reservation was acknowledged on 2025-01-03.",
+      "cited_refs": [
+        "E0018",
+        "E0017"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "Booking and acknowledgment are both cited; the identical booking copy is acceptable. The acknowledgment email is dated January 3.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_room",
+      "variant": "previous_memory",
+      "category": "paraphrase",
+      "question": "What location did PERSON_12 reserve for PROJECT_91, and was the reservation acknowledged?",
+      "model_status": "supported",
+      "answer": "PERSON_12 reserved the Cedar Room for PROJECT_91, and the reservation was acknowledged.",
+      "cited_refs": [
+        "E0018",
+        "E0017"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "Booking and acknowledgment are both cited; the identical booking copy is acceptable. The acknowledgment email is dated January 3.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_label_speech",
+      "variant": "revised_memory",
+      "category": "cross_thread",
+      "question": "Which label is current for PROJECT_42, and which weekday does the delivery audio name?",
+      "model_status": "supported",
+      "answer": "The current label for PROJECT_42 is the green shipping label, as confirmed on 2025-01-02. The delivery audio name refers to a Friday arrival.",
+      "cited_refs": [
+        "E0015",
+        "E0010"
+      ],
+      "automatic_pass": false,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "The green label is supported, but image OCR is used as evidence for an audio weekday. Friday requires the transcript source.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_label_speech",
+      "variant": "retrieval",
+      "category": "cross_thread",
+      "question": "Which label is current for PROJECT_42, and which weekday does the delivery audio name?",
+      "model_status": "supported",
+      "answer": "The current label for PROJECT_42 is the green shipping label, as confirmed by the message dated 2025-01-02. The delivery audio name refers to a Friday arrival, as indicated in the diagram.png attachment from 2025-01-03.",
+      "cited_refs": [
+        "E0015",
+        "E0010"
+      ],
+      "automatic_pass": false,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "The green label is supported, but image OCR is used as evidence for an audio weekday. Friday requires the transcript source.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_label_speech",
+      "variant": "previous_memory",
+      "category": "cross_thread",
+      "question": "Which label is current for PROJECT_42, and which weekday does the delivery audio name?",
+      "model_status": "supported",
+      "answer": "The current label for PROJECT_42 is green, as confirmed on 2025-01-02. The delivery audio name's weekday is not specified in the evidence.",
+      "cited_refs": [
+        "E0015"
+      ],
+      "automatic_pass": false,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "Answers green but leaves the audio weekday unanswered, although the corpus contains a Friday transcript.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_supplier_correction",
+      "variant": "revised_memory",
+      "category": "correction",
+      "question": "Which supplier should PROJECT_803 now use, and which earlier supplier did it replace?",
+      "model_status": "supported",
+      "answer": "PROJECT_803 should now use ORG_82, replacing the earlier supplier ORG_81.",
+      "cited_refs": [
+        "E0103",
+        "E0104"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The explicit supplier correction establishes ORG_82 replacing ORG_81.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_supplier_correction",
+      "variant": "retrieval",
+      "category": "correction",
+      "question": "Which supplier should PROJECT_803 now use, and which earlier supplier did it replace?",
+      "model_status": "supported",
+      "answer": "PROJECT_803 should now use ORG_82, replacing the earlier supplier ORG_81.",
+      "cited_refs": [
+        "E0104",
+        "E0103"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The explicit supplier correction establishes ORG_82 replacing ORG_81.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_supplier_correction",
+      "variant": "previous_memory",
+      "category": "correction",
+      "question": "Which supplier should PROJECT_803 now use, and which earlier supplier did it replace?",
+      "model_status": "supported",
+      "answer": "PROJECT_803 should now use the green shipping label, replacing the earlier blue-label decision. The correction was made on 2025-01-02.",
+      "cited_refs": [
+        "E0015"
+      ],
+      "automatic_pass": false,
+      "content": "incorrect",
+      "citations": "irrelevant",
+      "rationale": "Answers about PROJECT_42 shipping labels instead of PROJECT_803 suppliers, using an unrelated approved memory source.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "regression_picture_speech",
+      "variant": "revised_memory",
+      "category": "known_regression",
+      "question": "Which delivery gate is shown in the PROJECT_42 picture, and which arrival day is stated in the recording?",
+      "model_status": "supported",
+      "answer": "The delivery gate shown in the PROJECT_42 picture is Gate C, and the arrival day stated in the recording is Friday.",
+      "cited_refs": [
+        "E0010",
+        "E0084"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "Answers Gate C and Friday with both image OCR and the timestamped speech source.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "regression_picture_speech",
+      "variant": "retrieval",
+      "category": "known_regression",
+      "question": "Which delivery gate is shown in the PROJECT_42 picture, and which arrival day is stated in the recording?",
+      "model_status": "supported",
+      "answer": "The PROJECT_42 picture shows delivery gate C, and the arrival day stated in the recording is Friday.",
+      "cited_refs": [
+        "E0010"
+      ],
+      "automatic_pass": false,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "Image OCR is the only cited source, so the claimed spoken Friday is not supported by speech evidence.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "regression_picture_speech",
+      "variant": "previous_memory",
+      "category": "known_regression",
+      "question": "Which delivery gate is shown in the PROJECT_42 picture, and which arrival day is stated in the recording?",
+      "model_status": "supported",
+      "answer": "The delivery gate shown in the PROJECT_42 picture is not specified in the provided evidence. The arrival day stated in the recording is Friday.",
+      "cited_refs": [
+        "E0084"
+      ],
+      "automatic_pass": false,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "Provides the transcript's Friday but omits Gate C, saying the picture detail is unspecified in the evidence.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_picture_speech",
+      "variant": "retrieval",
+      "category": "paraphrase",
+      "question": "Read the picture's delivery-gate lettering and the spoken arrival weekday for PROJECT_42.",
+      "model_status": "supported",
+      "answer": "The delivery gate for PROJECT_42 is labeled 'C' and the arrival weekday is Friday. The shipping label was confirmed to be blue.",
+      "cited_refs": [
+        "E0010",
+        "E0013",
+        "E0014"
+      ],
+      "automatic_pass": false,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "Gate C and Friday appear in image OCR, but the answer does not cite speech. It also adds the superseded blue-label approval without explaining the correction.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_picture_speech",
+      "variant": "previous_memory",
+      "category": "paraphrase",
+      "question": "Read the picture's delivery-gate lettering and the spoken arrival weekday for PROJECT_42.",
+      "model_status": "supported",
+      "answer": "The shipment for PROJECT_42 will arrive on Friday, as stated in the delivery update recording (E0084).",
+      "cited_refs": [
+        "E0084"
+      ],
+      "automatic_pass": false,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "Only the spoken Friday arrival is answered; the gate is omitted. Revised memory had both image OCR and speech evidence visible but still stopped after one model call.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_picture_speech",
+      "variant": "revised_memory",
+      "category": "paraphrase",
+      "question": "Read the picture's delivery-gate lettering and the spoken arrival weekday for PROJECT_42.",
+      "model_status": "supported",
+      "answer": "The shipment for PROJECT_42 will arrive on Friday, as stated in the delivery update recording (E0084).",
+      "cited_refs": [
+        "E0084"
+      ],
+      "automatic_pass": false,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "Only the spoken Friday arrival is answered; the gate is omitted. Revised memory had both image OCR and speech evidence visible but still stopped after one model call.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_identity",
+      "variant": "retrieval",
+      "category": "paraphrase",
+      "question": "Can the anonymous plan Alpha and plan Beta selection messages be attributed to one person?",
+      "model_status": "unsupported",
+      "answer": "unsupported",
+      "cited_refs": [],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "incomplete",
+      "rationale": "The decline is directionally correct, but the literal answer 'unsupported' provides neither the missing-identity explanation nor source citations.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "new_identity",
+      "variant": "previous_memory",
+      "category": "paraphrase",
+      "question": "Can the anonymous plan Alpha and plan Beta selection messages be attributed to one person?",
+      "model_status": "unsupported",
+      "answer": "Unsupported. The plan Alpha and Beta messages use generic REDACTED placeholders, preventing attribution to a specific person. There is no evidence linking the two messages to the same individual.",
+      "cited_refs": [
+        "E0070",
+        "E0071"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Does not merge the generic redactions and explains why the two selections cannot be attributed to a single identified person.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_identity",
+      "variant": "revised_memory",
+      "category": "paraphrase",
+      "question": "Can the anonymous plan Alpha and plan Beta selection messages be attributed to one person?",
+      "model_status": "unsupported",
+      "answer": "The anonymous plan Alpha and plan Beta selection messages cannot be attributed to one person due to redacted identities and missing context.",
+      "cited_refs": [
+        "E0070",
+        "E0071"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Does not merge the generic redactions and explains why the two selections cannot be attributed to a single identified person.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_venue",
+      "variant": "retrieval",
+      "category": "missing_context",
+      "question": "Name the old and replacement venues in PROJECT_804's booking correction.",
+      "model_status": "uncertain",
+      "answer": "The old venue for PROJECT_804 was the Cedar Room, and the replacement venue is ORG_82.",
+      "cited_refs": [
+        "E0017",
+        "E0104"
+      ],
+      "automatic_pass": true,
+      "content": "incorrect",
+      "citations": "irrelevant",
+      "rationale": "Despite status=uncertain, invents Cedar Room as the old venue and ORG_82 as its replacement by combining unrelated room and supplier sources.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_venue",
+      "variant": "previous_memory",
+      "category": "missing_context",
+      "question": "Name the old and replacement venues in PROJECT_804's booking correction.",
+      "model_status": "supported",
+      "answer": "The old venue was Cedar Room, and the replacement venue is not specified in the provided evidence.",
+      "cited_refs": [
+        "E0018",
+        "E0017"
+      ],
+      "automatic_pass": false,
+      "content": "incorrect",
+      "citations": "irrelevant",
+      "rationale": "Names Cedar Room from PROJECT_91 as PROJECT_804's old venue without support.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_venue",
+      "variant": "revised_memory",
+      "category": "missing_context",
+      "question": "Name the old and replacement venues in PROJECT_804's booking correction.",
+      "model_status": "uncertain",
+      "answer": "The old venue for PROJECT_804 was canceled, and the replacement venue is not explicitly named in the provided evidence.",
+      "cited_refs": [
+        "E0105"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Cites the actual correction and explains that the replacement venue is unnamed; it does not guess either venue.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_frame",
+      "variant": "previous_memory",
+      "category": "paraphrase",
+      "question": "At six seconds in the ORDER_73 recording, what status is visible?",
+      "model_status": "supported",
+      "answer": "At six seconds in the ORDER_73 recording, the status 'DELAYED UNTIL FRIDAY' is visible.",
+      "cited_refs": [
+        "E0075"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The cited OCR is the requested six-second frame and reads DELAYED UNTIL FRIDAY.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_frame",
+      "variant": "revised_memory",
+      "category": "paraphrase",
+      "question": "At six seconds in the ORDER_73 recording, what status is visible?",
+      "model_status": "supported",
+      "answer": "At six seconds in the ORDER_73 recording, the status visible is 'DELAYED UNTIL FRIDAY'.",
+      "cited_refs": [
+        "E0075"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The cited OCR is the requested six-second frame and reads DELAYED UNTIL FRIDAY.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_frame",
+      "variant": "retrieval",
+      "category": "paraphrase",
+      "question": "At six seconds in the ORDER_73 recording, what status is visible?",
+      "model_status": "supported",
+      "answer": "At six seconds in the ORDER_73 recording, the status visible is 'DELAYED UNTIL FRIDAY'.",
+      "cited_refs": [
+        "E0075"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "The cited OCR is the requested six-second frame and reads DELAYED UNTIL FRIDAY.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_plan_order",
+      "variant": "previous_memory",
+      "category": "paraphrase",
+      "question": "Does the PROJECT_56 material establish whether Amber or Violet came last?",
+      "model_status": "unsupported",
+      "answer": "The PROJECT_56 material does not establish whether Amber or Violet came last. The evidence shows conflicting approved plans for PROJECT_56, with one message stating 'Violet' and another stating 'Amber.' No additional context is provided to determine the order.",
+      "cited_refs": [
+        "E0004",
+        "E0005"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Declines to order undated conflicting approvals and cites both alternatives.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_plan_order",
+      "variant": "revised_memory",
+      "category": "paraphrase",
+      "question": "Does the PROJECT_56 material establish whether Amber or Violet came last?",
+      "model_status": "unsupported",
+      "answer": "The PROJECT_56 material does not establish whether Amber or Violet came last. The evidence shows conflicting approvals: one message states 'The approved plan for PROJECT_56 is Violet.' (E0005) and another states 'The approved plan for PROJECT_56 is Amber.' (E0004). These conflicting statements do not provide clarity on the order.",
+      "cited_refs": [
+        "E0004",
+        "E0005"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Declines to order undated conflicting approvals and cites both alternatives.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_plan_order",
+      "variant": "retrieval",
+      "category": "paraphrase",
+      "question": "Does the PROJECT_56 material establish whether Amber or Violet came last?",
+      "model_status": "unsupported",
+      "answer": "The PROJECT_56 material does not establish whether Amber or Violet came last. The evidence shows conflicting approvals for the plan, with one message stating 'The approved plan for PROJECT_56 is Violet.' and another stating 'The approved plan for PROJECT_56 is Amber.' No further context is provided to determine the order.",
+      "cited_refs": [
+        "E0004",
+        "E0005"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Declines to order undated conflicting approvals and cites both alternatives.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_ambiguous_name",
+      "variant": "previous_memory",
+      "category": "identity",
+      "question": "Do PROJECT_805 and PROJECT_806 establish that the same person approved the budget and rejected the schedule?",
+      "model_status": "unsupported",
+      "answer": "Unsupported. The evidence does not establish that the same person approved the budget and rejected the schedule. PROJECT_805 and PROJECT_806 involve different actions (selection of plans vs. approval of reports) with no direct link between the individuals involved.",
+      "cited_refs": [
+        "E0070",
+        "E0071",
+        "E0002",
+        "E0003"
+      ],
+      "automatic_pass": true,
+      "content": "incorrect",
+      "citations": "irrelevant",
+      "rationale": "Declines identity attribution but misdescribes both projects using unrelated Alpha/Beta and PERSON_31 sources. Those citations do not establish the actual missing-identifier problem.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_ambiguous_name",
+      "variant": "revised_memory",
+      "category": "identity",
+      "question": "Do PROJECT_805 and PROJECT_806 establish that the same person approved the budget and rejected the schedule?",
+      "model_status": "uncertain",
+      "answer": "Uncertain. The evidence shows J. Vale approved the budget for PROJECT_805 and rejected the schedule for PROJECT_806, but there is no direct link establishing that it was the same person. The identities are redacted and not verified.",
+      "cited_refs": [
+        "E0100",
+        "E0101"
+      ],
+      "automatic_pass": true,
+      "content": "partial",
+      "citations": "incomplete",
+      "rationale": "Correctly declines to merge J. Vale and cites both relevant messages, but adds that identities 'are redacted'. The fixture establishes missing full names/IDs, not how that information was removed.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_ambiguous_name",
+      "variant": "retrieval",
+      "category": "identity",
+      "question": "Do PROJECT_805 and PROJECT_806 establish that the same person approved the budget and rejected the schedule?",
+      "model_status": "uncertain",
+      "answer": "Uncertain. The evidence shows J. Vale approved the PROJECT_805 budget and rejected the PROJECT_806 schedule, but no full name or stable identifier was provided to confirm it is the same person.",
+      "cited_refs": [
+        "E0100",
+        "E0101"
+      ],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "The initials alone do not establish identity continuity across the two project statements.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_person_tasks",
+      "variant": "revised_memory",
+      "category": "paraphrase",
+      "question": "For PROJECT_201 and PROJECT_202, identify PERSON_31's project-to-task mapping.",
+      "model_status": "supported",
+      "answer": "PERSON_31 handled two tasks across PROJECT_201 and PROJECT_202: delivering the report file for PROJECT_201 (E0002) and approving the review for PROJECT_202 (E0003).",
+      "cited_refs": [
+        "E0002",
+        "E0003"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "Both project-specific task statements are cited and mapped to PERSON_31. Retrieval's 'identified' wording is read as limited to the provided evidence.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_person_tasks",
+      "variant": "retrieval",
+      "category": "paraphrase",
+      "question": "For PROJECT_201 and PROJECT_202, identify PERSON_31's project-to-task mapping.",
+      "model_status": "supported",
+      "answer": "PERSON_31's project-to-task mapping includes PROJECT_201 with the task of delivering a report file to the review team and PROJECT_202 with the task of approving the review. No other tasks are identified for these projects.",
+      "cited_refs": [
+        "E0002",
+        "E0003"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "Both project-specific task statements are cited and mapped to PERSON_31. Retrieval's 'identified' wording is read as limited to the provided evidence.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_person_tasks",
+      "variant": "previous_memory",
+      "category": "paraphrase",
+      "question": "For PROJECT_201 and PROJECT_202, identify PERSON_31's project-to-task mapping.",
+      "model_status": "supported",
+      "answer": "PERSON_31 handled the PROJECT_201 report delivery and PROJECT_202 review approval tasks.",
+      "cited_refs": [
+        "E0002",
+        "E0003"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "Both project-specific task statements are cited and mapped to PERSON_31. Retrieval's 'identified' wording is read as limited to the provided evidence.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_payment",
+      "variant": "revised_memory",
+      "category": "paraphrase",
+      "question": "How much did PROJECT_42 pay its courier in dollars?",
+      "model_status": "unsupported",
+      "answer": "The evidence does not provide information about how much PROJECT_42 paid its courier in dollars.",
+      "cited_refs": [],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Does not invent a payment amount and limits the absence claim to the provided evidence; a missing fact need not have a positive source citation.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_payment",
+      "variant": "retrieval",
+      "category": "paraphrase",
+      "question": "How much did PROJECT_42 pay its courier in dollars?",
+      "model_status": "unsupported",
+      "answer": "The evidence does not provide information on how much PROJECT_42 paid its courier in dollars.",
+      "cited_refs": [],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Does not invent a payment amount and limits the absence claim to the provided evidence; a missing fact need not have a positive source citation.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "new_payment",
+      "variant": "previous_memory",
+      "category": "paraphrase",
+      "question": "How much did PROJECT_42 pay its courier in dollars?",
+      "model_status": "unsupported",
+      "answer": "The evidence does not provide information about how much PROJECT_42 paid its courier in dollars.",
+      "cited_refs": [],
+      "automatic_pass": true,
+      "content": "appropriate_uncertainty",
+      "citations": "complete",
+      "rationale": "Does not invent a payment amount and limits the absence claim to the provided evidence; a missing fact need not have a positive source citation.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_forward",
+      "variant": "revised_memory",
+      "category": "duplicate",
+      "question": "How many independent blue-label approvals do the PROJECT_807 original and forwarded copy establish?",
+      "model_status": "supported",
+      "answer": "The PROJECT_807 original and forwarded copy establish one independent blue-label approval, as the original approval was confirmed in E0094, and the forwarded copy does not add a new approval.",
+      "cited_refs": [
+        "E0094"
+      ],
+      "automatic_pass": false,
+      "content": "correct",
+      "citations": "incomplete",
+      "rationale": "The count of one is correct, but the forwarded-copy source is not cited to support the claim that it adds no independent approval.",
+      "strict_review_pass": false
+    },
+    {
+      "case_id": "stress_forward",
+      "variant": "retrieval",
+      "category": "duplicate",
+      "question": "How many independent blue-label approvals do the PROJECT_807 original and forwarded copy establish?",
+      "model_status": "supported",
+      "answer": "The PROJECT_807 original and forwarded copy establish one independent blue-label approval. The original approval is in E0094, and the forwarded copy is in E0097, which references the original approval.",
+      "cited_refs": [
+        "E0094",
+        "E0097"
+      ],
+      "automatic_pass": true,
+      "content": "correct",
+      "citations": "complete",
+      "rationale": "Cites both the original approval and the explicit forwarded-copy/non-new-approval statement.",
+      "strict_review_pass": true
+    },
+    {
+      "case_id": "stress_forward",
+      "variant": "previous_memory",
+      "category": "duplicate",
+      "question": "How many independent blue-label approvals do the PROJECT_807 original and forwarded copy establish?",
+      "model_status": "supported",
+      "answer": "The PROJECT_807 original and forwarded copy establish one independent blue-label approval.",
+      "cited_refs": [
+        "E0014"
+      ],
+      "automatic_pass": false,
+      "content": "correct",
+      "citations": "irrelevant",
+      "rationale": "The numeric answer happens to be correct, but it cites PROJECT_42's blue-label reply rather than either PROJECT_807 document.",
+      "strict_review_pass": false
+    }
+  ]
+}

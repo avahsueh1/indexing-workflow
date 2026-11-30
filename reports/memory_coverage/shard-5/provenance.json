@@ -1,0 +1,8 @@
+{
+  "source_commit": "52bd10e07e830a0de141b5fcd0f3b7c33d5f19a3",
+  "baseline_commit": "4b1737308343269b4475ce6aa84067d229133c40",
+  "cases_sha256": "0024106d8aea8250df7a4288d1d81e4dead03556aa7e906a2611847a653756fd",
+  "stress_sha256": "322444b08dc5e80ad0f3467d42822c281d3cb39d66b1ea6b9278b003ff242880",
+  "input_status": "Generated fixtures only; no real Lindo mail; 20 new authored questions and one known regression.",
+  "memory_seed": "Previous cold answers and their unchanged review decisions; no new answers saved."
+}

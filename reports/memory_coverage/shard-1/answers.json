@@ -1,0 +1,988 @@
+[
+  {
+    "mode": "memory",
+    "question": "In the PROJECT_42 discussion, what object does 'the blue one' refer to?",
+    "answer": {
+      "action": "answer",
+      "answer": "In the PROJECT_42 discussion, 'the blue one' refers to the blue shipping label. This was initially approved but later superseded by the green shipping label on 2025-01-02.",
+      "citations": [
+        "E0014",
+        "E0015"
+      ],
+      "memory_note": "The blue shipping label was approved initially, but the green label replaced it later in the discussion of PROJECT_42. The correction date is 2025-01-02.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0014",
+          "message_id": "02522383cb3f2a3e148ac416",
+          "kind": "body",
+          "text": "Yes, use the blue one.",
+          "locator": {
+            "end": 22,
+            "source": "decoded_email_body",
+            "source_body_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "7b0a0e46b51295ece5212e2cd9b7628a",
+            "unit_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+            "quote_start": 0,
+            "quote_end": 22,
+            "quote_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a"
+          }
+        },
+        {
+          "ref": "E0015",
+          "message_id": "daf6654e10f597e2ffd6bf4a",
+          "kind": "body",
+          "text": "Use the green shipping label instead. This supersedes the earlier blue-label decision for PROJECT_42.",
+          "locator": {
+            "end": 101,
+            "source": "decoded_email_body",
+            "source_body_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "92d5a5c72be1b5706de028d7249ebabb",
+            "unit_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "quote_start": 0,
+            "quote_end": 101,
+            "quote_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 978,
+      "completion_tokens": 134,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 44.927299218000016,
+    "model_calls": 1,
+    "tool_calls": 4,
+    "visible_refs": [
+      "E0013",
+      "E0014",
+      "E0015"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_parent",
+    "variant": "previous_memory",
+    "category": "paraphrase",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": false,
+      "automatic_pass": false,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "In the PROJECT_42 discussion, what object does 'the blue one' refer to?",
+    "answer": {
+      "action": "answer",
+      "answer": "In the PROJECT_42 discussion, 'the blue one' refers to the blue shipping label, which was initially approved but later superseded by the green shipping label on 2025-01-02.",
+      "citations": [
+        "E0014",
+        "E0015"
+      ],
+      "memory_note": "The blue shipping label was confirmed as the initial choice, but it was replaced by the green label in a later decision.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0014",
+          "message_id": "02522383cb3f2a3e148ac416",
+          "kind": "body",
+          "text": "Yes, use the blue one.",
+          "locator": {
+            "end": 22,
+            "source": "decoded_email_body",
+            "source_body_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "7b0a0e46b51295ece5212e2cd9b7628a",
+            "unit_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+            "quote_start": 0,
+            "quote_end": 22,
+            "quote_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a"
+          }
+        },
+        {
+          "ref": "E0015",
+          "message_id": "daf6654e10f597e2ffd6bf4a",
+          "kind": "body",
+          "text": "Use the green shipping label instead. This supersedes the earlier blue-label decision for PROJECT_42.",
+          "locator": {
+            "end": 101,
+            "source": "decoded_email_body",
+            "source_body_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "92d5a5c72be1b5706de028d7249ebabb",
+            "unit_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "quote_start": 0,
+            "quote_end": 101,
+            "quote_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "memory_context_policy": "source_search_plus_compact_notes_v1",
+    "usage": {
+      "prompt_tokens": 1001,
+      "completion_tokens": 118,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 43.771814336000006,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "visible_refs": [
+      "E0001",
+      "E0013",
+      "E0014",
+      "E0015",
+      "E0094"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_parent",
+    "variant": "revised_memory",
+    "category": "paraphrase",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": false,
+      "automatic_pass": false,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "retrieval",
+    "question": "In the PROJECT_42 discussion, what object does 'the blue one' refer to?",
+    "answer": {
+      "action": "answer",
+      "answer": "The object 'the blue one' refers to the shipping label for PROJECT_42. This is indicated in message E0014, where 'use the blue one' is mentioned. However, this was later superseded by the green shipping label decision in E0015.",
+      "citations": [
+        "E0014",
+        "E0015"
+      ],
+      "memory_note": "The blue label was initially referenced but later replaced.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0014",
+          "message_id": "02522383cb3f2a3e148ac416",
+          "kind": "body",
+          "text": "Yes, use the blue one.",
+          "locator": {
+            "end": 22,
+            "source": "decoded_email_body",
+            "source_body_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 22,
+            "quote_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+            "quote_start": 0,
+            "unit_id": "7b0a0e46b51295ece5212e2cd9b7628a",
+            "unit_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a"
+          }
+        },
+        {
+          "ref": "E0015",
+          "message_id": "daf6654e10f597e2ffd6bf4a",
+          "kind": "body",
+          "text": "Use the green shipping label instead. This supersedes the earlier blue-label decision for PROJECT_42.",
+          "locator": {
+            "end": 101,
+            "source": "decoded_email_body",
+            "source_body_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 101,
+            "quote_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+            "quote_start": 0,
+            "unit_id": "92d5a5c72be1b5706de028d7249ebabb",
+            "unit_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "disabled",
+    "memory_context_policy": "disabled",
+    "usage": {
+      "prompt_tokens": 800,
+      "completion_tokens": 100,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 34.88061945300001,
+    "model_calls": 1,
+    "tool_calls": 1,
+    "visible_refs": [
+      "E0001",
+      "E0013",
+      "E0014",
+      "E0015",
+      "E0094"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_parent",
+    "variant": "retrieval",
+    "category": "paraphrase",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 1,
+      "all_required_citation_groups": false,
+      "automatic_pass": false,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "Where is the PROJECT_91 review held, and where is the PROJECT_77 audit record kept?",
+    "answer": {
+      "action": "answer",
+      "answer": "The PROJECT_91 review was held in the Cedar Room, and the PROJECT_77 audit record is stored in cabinet Delta.",
+      "citations": [
+        "E0006",
+        "E0018",
+        "E0017"
+      ],
+      "memory_note": "Cedar Room confirmed for PROJECT_91 review; PROJECT_77 audit record stored in cabinet Delta as per cited emails.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0006",
+          "message_id": "34843765ac41c96bd6b3e43c",
+          "kind": "body",
+          "text": "The PROJECT_77 audit record lists cabinet Delta as the storage location.\n",
+          "locator": {
+            "end": 73,
+            "source": "decoded_email_body",
+            "source_body_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "663455c515f41a7b240e8891102f595c",
+            "unit_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+            "quote_start": 0,
+            "quote_end": 73,
+            "quote_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2"
+          }
+        },
+        {
+          "ref": "E0018",
+          "message_id": "85676929b683a7477bce46b2",
+          "kind": "body",
+          "text": "PERSON_12 booked Cedar Room for the PROJECT_91 review on Monday.",
+          "locator": {
+            "end": 64,
+            "source": "decoded_email_body",
+            "source_body_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "2ef81d141a6b4293e45330264c0556cc",
+            "unit_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+            "quote_start": 0,
+            "quote_end": 64,
+            "quote_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9"
+          }
+        },
+        {
+          "ref": "E0017",
+          "message_id": "0ce4a14498ea0d54e5c01066",
+          "kind": "body",
+          "text": "The Cedar Room booking is confirmed. Please bring the revised schedule.",
+          "locator": {
+            "end": 71,
+            "source": "decoded_email_body",
+            "source_body_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "a1f307603f052b4f5f0d53f3b3214db4",
+            "unit_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677",
+            "quote_start": 0,
+            "quote_end": 71,
+            "quote_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 821,
+      "completion_tokens": 108,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 36.77658273,
+    "model_calls": 1,
+    "tool_calls": 4,
+    "visible_refs": [
+      "E0006",
+      "E0017",
+      "E0018"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_room_storage",
+    "variant": "previous_memory",
+    "category": "cross_thread",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 2,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "Where is the PROJECT_91 review held, and where is the PROJECT_77 audit record kept?",
+    "answer": {
+      "action": "answer",
+      "answer": "The PROJECT_91 review was held in the Cedar Room, and the PROJECT_77 audit record is stored in cabinet Delta.",
+      "citations": [
+        "E0006",
+        "E0018",
+        "E0017"
+      ],
+      "memory_note": "Cedar Room confirmed for PROJECT_91 review; PROJECT_77 audit record stored in cabinet Delta as per direct statements in emails. No conflicting or missing information found.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0006",
+          "message_id": "34843765ac41c96bd6b3e43c",
+          "kind": "body",
+          "text": "The PROJECT_77 audit record lists cabinet Delta as the storage location.\n",
+          "locator": {
+            "end": 73,
+            "source": "decoded_email_body",
+            "source_body_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "663455c515f41a7b240e8891102f595c",
+            "unit_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+            "quote_start": 0,
+            "quote_end": 73,
+            "quote_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2"
+          }
+        },
+        {
+          "ref": "E0018",
+          "message_id": "85676929b683a7477bce46b2",
+          "kind": "body",
+          "text": "PERSON_12 booked Cedar Room for the PROJECT_91 review on Monday.",
+          "locator": {
+            "end": 64,
+            "source": "decoded_email_body",
+            "source_body_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "2ef81d141a6b4293e45330264c0556cc",
+            "unit_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+            "quote_start": 0,
+            "quote_end": 64,
+            "quote_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9"
+          }
+        },
+        {
+          "ref": "E0017",
+          "message_id": "0ce4a14498ea0d54e5c01066",
+          "kind": "body",
+          "text": "The Cedar Room booking is confirmed. Please bring the revised schedule.",
+          "locator": {
+            "end": 71,
+            "source": "decoded_email_body",
+            "source_body_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "a1f307603f052b4f5f0d53f3b3214db4",
+            "unit_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677",
+            "quote_start": 0,
+            "quote_end": 71,
+            "quote_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "memory_context_policy": "source_search_plus_compact_notes_v1",
+    "usage": {
+      "prompt_tokens": 1056,
+      "completion_tokens": 117,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 45.72199837199997,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "visible_refs": [
+      "E0002",
+      "E0003",
+      "E0006",
+      "E0017",
+      "E0018",
+      "E0035"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_room_storage",
+    "variant": "revised_memory",
+    "category": "cross_thread",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 2,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "retrieval",
+    "question": "Where is the PROJECT_91 review held, and where is the PROJECT_77 audit record kept?",
+    "answer": {
+      "action": "answer",
+      "answer": "The PROJECT_91 review is held in the Cedar Room, and the PROJECT_77 audit record is stored in cabinet Delta.",
+      "citations": [
+        "E0018",
+        "E0006"
+      ],
+      "memory_note": "Citations directly reference the locations for both PROJECT_91 and PROJECT_77 as per the provided evidence.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0018",
+          "message_id": "85676929b683a7477bce46b2",
+          "kind": "body",
+          "text": "PERSON_12 booked Cedar Room for the PROJECT_91 review on Monday.",
+          "locator": {
+            "end": 64,
+            "source": "decoded_email_body",
+            "source_body_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 64,
+            "quote_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+            "quote_start": 0,
+            "unit_id": "2ef81d141a6b4293e45330264c0556cc",
+            "unit_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9"
+          }
+        },
+        {
+          "ref": "E0006",
+          "message_id": "34843765ac41c96bd6b3e43c",
+          "kind": "body",
+          "text": "The PROJECT_77 audit record lists cabinet Delta as the storage location.\n",
+          "locator": {
+            "end": 73,
+            "source": "decoded_email_body",
+            "source_body_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 73,
+            "quote_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+            "quote_start": 0,
+            "unit_id": "663455c515f41a7b240e8891102f595c",
+            "unit_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "disabled",
+    "memory_context_policy": "disabled",
+    "usage": {
+      "prompt_tokens": 945,
+      "completion_tokens": 98,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 39.06889327800002,
+    "model_calls": 1,
+    "tool_calls": 1,
+    "visible_refs": [
+      "E0002",
+      "E0003",
+      "E0006",
+      "E0017",
+      "E0018",
+      "E0035"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "new_room_storage",
+    "variant": "retrieval",
+    "category": "cross_thread",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 2,
+      "covered_citation_groups": 2,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "Which PROJECT_802 dock approval is the latest, Dock North or Dock South?",
+    "answer": {
+      "action": "answer",
+      "answer": "The latest dock approval for PROJECT_802 is Dock South, as indicated in message E0096 dated 2025-03-04.",
+      "citations": [
+        "E0096"
+      ],
+      "memory_note": "Dock South approval was noted after Dock North's approval.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0096",
+          "message_id": "788bc11e5305fd86ed9fa964",
+          "kind": "body",
+          "text": "The approved dock for PROJECT_802 is Dock South.",
+          "locator": {
+            "end": 48,
+            "source": "decoded_email_body",
+            "source_body_sha256": "f7ea89cf4b5c2b153d5372e02bf7a6bd7b028efc94e9902612d6852bb65bf026",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "b9d002e5f77c96f25952437e7a4e0042",
+            "unit_sha256": "f7ea89cf4b5c2b153d5372e02bf7a6bd7b028efc94e9902612d6852bb65bf026",
+            "quote_start": 0,
+            "quote_end": 48,
+            "quote_sha256": "f7ea89cf4b5c2b153d5372e02bf7a6bd7b028efc94e9902612d6852bb65bf026"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 801,
+      "completion_tokens": 72,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 31.57167923000003,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "visible_refs": [
+      "E0003",
+      "E0094",
+      "E0095",
+      "E0096",
+      "E0097",
+      "E0104"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stress_dock_order",
+    "variant": "previous_memory",
+    "category": "conflict",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": false,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": false,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "Which PROJECT_802 dock approval is the latest, Dock North or Dock South?",
+    "answer": {
+      "action": "answer",
+      "answer": "The latest dock approval for PROJECT_802 is Dock South, as indicated in message E0096 dated 2025-03-04.",
+      "citations": [
+        "E0096"
+      ],
+      "memory_note": "Dock South approval was noted after Dock North's approval.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0096",
+          "message_id": "788bc11e5305fd86ed9fa964",
+          "kind": "body",
+          "text": "The approved dock for PROJECT_802 is Dock South.",
+          "locator": {
+            "end": 48,
+            "source": "decoded_email_body",
+            "source_body_sha256": "f7ea89cf4b5c2b153d5372e02bf7a6bd7b028efc94e9902612d6852bb65bf026",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 48,
+            "quote_sha256": "f7ea89cf4b5c2b153d5372e02bf7a6bd7b028efc94e9902612d6852bb65bf026",
+            "quote_start": 0,
+            "unit_id": "b9d002e5f77c96f25952437e7a4e0042",
+            "unit_sha256": "f7ea89cf4b5c2b153d5372e02bf7a6bd7b028efc94e9902612d6852bb65bf026"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "memory_context_policy": "source_search_plus_compact_notes_v1",
+    "usage": {
+      "prompt_tokens": 867,
+      "completion_tokens": 72,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 33.552025954999976,
+    "model_calls": 1,
+    "tool_calls": 2,
+    "visible_refs": [
+      "E0003",
+      "E0094",
+      "E0095",
+      "E0096",
+      "E0097",
+      "E0104"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stress_dock_order",
+    "variant": "revised_memory",
+    "category": "conflict",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": false,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": false,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "retrieval",
+    "question": "Which PROJECT_802 dock approval is the latest, Dock North or Dock South?",
+    "answer": {
+      "action": "answer",
+      "answer": "The latest dock approval for PROJECT_802 is Dock South, as it was approved on 2025-03-04.",
+      "citations": [
+        "E0096"
+      ],
+      "memory_note": "Dock South approval date is later than Dock North's approval date, indicating it is the latest.",
+      "status": "supported",
+      "source_citations": [
+        {
+          "ref": "E0096",
+          "message_id": "788bc11e5305fd86ed9fa964",
+          "kind": "body",
+          "text": "The approved dock for PROJECT_802 is Dock South.",
+          "locator": {
+            "end": 48,
+            "source": "decoded_email_body",
+            "source_body_sha256": "f7ea89cf4b5c2b153d5372e02bf7a6bd7b028efc94e9902612d6852bb65bf026",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 48,
+            "quote_sha256": "f7ea89cf4b5c2b153d5372e02bf7a6bd7b028efc94e9902612d6852bb65bf026",
+            "quote_start": 0,
+            "unit_id": "b9d002e5f77c96f25952437e7a4e0042",
+            "unit_sha256": "f7ea89cf4b5c2b153d5372e02bf7a6bd7b028efc94e9902612d6852bb65bf026"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "disabled",
+    "memory_context_policy": "disabled",
+    "usage": {
+      "prompt_tokens": 856,
+      "completion_tokens": 91,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 35.663532336,
+    "model_calls": 1,
+    "tool_calls": 1,
+    "visible_refs": [
+      "E0003",
+      "E0094",
+      "E0095",
+      "E0096",
+      "E0097",
+      "E0104"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stress_dock_order",
+    "variant": "retrieval",
+    "category": "conflict",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": false,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": false,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "What is the access code in PROJECT_808's attachment?",
+    "answer": {
+      "action": "answer",
+      "answer": "The access code in PROJECT_808's attachment is not provided in the evidence.",
+      "citations": [],
+      "memory_note": "The evidence does not contain any information about an access code or attachment related to PROJECT_808.",
+      "status": "unsupported",
+      "source_citations": []
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "usage": {
+      "prompt_tokens": 561,
+      "completion_tokens": 59,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 23.01861787300004,
+    "model_calls": 1,
+    "tool_calls": 3,
+    "visible_refs": [
+      "E0070",
+      "E0071"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stress_missing_attachment",
+    "variant": "previous_memory",
+    "category": "missing_attachment",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "memory",
+    "question": "What is the access code in PROJECT_808's attachment?",
+    "answer": {
+      "action": "answer",
+      "answer": "The access code for PROJECT_808 is in the attachment, but the attachment was withheld from this supplied export. No further details are available.",
+      "citations": [
+        "E0099"
+      ],
+      "memory_note": "Attachment withheld; no direct evidence of the code.",
+      "status": "unsupported",
+      "source_citations": [
+        {
+          "ref": "E0099",
+          "message_id": "9f7e7dc4d4c9da833d72e30c",
+          "kind": "body",
+          "text": "The access code is in the attachment. The attachment was withheld from this supplied export.",
+          "locator": {
+            "end": 92,
+            "source": "decoded_email_body",
+            "source_body_sha256": "b626181f77b92b3526eb8a443ce8ac973ecc2fd8f35403e0eaf2fc8e738bb8d9",
+            "start": 0
+          },
+          "citation": {
+            "unit_id": "343405fce87dbd130c1d497a7559c696",
+            "unit_sha256": "b626181f77b92b3526eb8a443ce8ac973ecc2fd8f35403e0eaf2fc8e738bb8d9",
+            "quote_start": 0,
+            "quote_end": 92,
+            "quote_sha256": "b626181f77b92b3526eb8a443ce8ac973ecc2fd8f35403e0eaf2fc8e738bb8d9"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "approved_only",
+    "memory_context_policy": "source_search_plus_compact_notes_v1",
+    "usage": {
+      "prompt_tokens": 1159,
+      "completion_tokens": 65,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 41.4996658,
+    "model_calls": 1,
+    "tool_calls": 4,
+    "visible_refs": [
+      "E0011",
+      "E0027",
+      "E0028",
+      "E0035",
+      "E0070",
+      "E0071",
+      "E0099"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stress_missing_attachment",
+    "variant": "revised_memory",
+    "category": "missing_attachment",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  },
+  {
+    "mode": "retrieval",
+    "question": "What is the access code in PROJECT_808's attachment?",
+    "answer": {
+      "action": "answer",
+      "answer": "The access code in PROJECT_808's attachment cannot be determined as the attachment was withheld from the supplied export.",
+      "citations": [
+        "E0099"
+      ],
+      "memory_note": "No other evidence references the attachment content or provides the access code.",
+      "status": "unsupported",
+      "source_citations": [
+        {
+          "ref": "E0099",
+          "message_id": "9f7e7dc4d4c9da833d72e30c",
+          "kind": "body",
+          "text": "The access code is in the attachment. The attachment was withheld from this supplied export.",
+          "locator": {
+            "end": 92,
+            "source": "decoded_email_body",
+            "source_body_sha256": "b626181f77b92b3526eb8a443ce8ac973ecc2fd8f35403e0eaf2fc8e738bb8d9",
+            "start": 0
+          },
+          "citation": {
+            "quote_end": 92,
+            "quote_sha256": "b626181f77b92b3526eb8a443ce8ac973ecc2fd8f35403e0eaf2fc8e738bb8d9",
+            "quote_start": 0,
+            "unit_id": "343405fce87dbd130c1d497a7559c696",
+            "unit_sha256": "b626181f77b92b3526eb8a443ce8ac973ecc2fd8f35403e0eaf2fc8e738bb8d9"
+          }
+        }
+      ]
+    },
+    "error": null,
+    "memory_policy": "disabled",
+    "memory_context_policy": "disabled",
+    "usage": {
+      "prompt_tokens": 991,
+      "completion_tokens": 62,
+      "cached_prompt_tokens": 0
+    },
+    "estimated_api_cost_usd": null,
+    "seconds": 35.89905781500005,
+    "model_calls": 1,
+    "tool_calls": 1,
+    "visible_refs": [
+      "E0011",
+      "E0027",
+      "E0028",
+      "E0035",
+      "E0099"
+    ],
+    "scope": "demo",
+    "revision": 4,
+    "current_revision": 4,
+    "semantic_verification": "not_independently_verified",
+    "case_id": "stress_missing_attachment",
+    "variant": "retrieval",
+    "category": "missing_attachment",
+    "evaluation": {
+      "valid_answer_format": true,
+      "decision_correct": true,
+      "answer_pattern_match": true,
+      "citation_integrity": true,
+      "required_citation_groups": 0,
+      "covered_citation_groups": 0,
+      "all_required_citation_groups": true,
+      "automatic_pass": true,
+      "note": "Pattern/decision/required-citation check; not general entailment or independent answer-quality grading."
+    }
+  }
+]

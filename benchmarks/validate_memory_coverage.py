@@ -1,4 +1,5 @@
 """Recompute the complete before/after run without rewriting any model answer."""
+import hashlib
 import argparse
 import tempfile
 import gzip
@@ -123,6 +124,30 @@ def main():
         result["new_question_summaries"][variant] = summarize([r for r in records if r["variant"] == variant and r["category"] != "known_regression"], cases)[mode]
     dump(root / "metrics.json", result)
     dump(root / "answers.json", [{k: v for k, v in r.items() if k not in {"trace", "tools"}} for r in records])
+    review_path=root / "ANSWER_REVIEW.json"
+    if review_path.exists():
+        review=read(review_path)
+        answer_bytes=(root / "answers.json").read_bytes()
+        blob=hashlib.sha1(b"blob "+str(len(answer_bytes)).encode()+b"\0"+answer_bytes).hexdigest()
+        assert review["answers_git_blob"]==blob
+        assert review["reviewer_kind"]=="assistant" and review["independent"] is False
+        indexed={(r["case_id"],r["variant"]):r for r in records}
+        decisions=review["decisions"]
+        assert Counter((d["case_id"],d["variant"]) for d in decisions)==Counter(indexed.keys())
+        for d in decisions:
+            saved=indexed[d["case_id"],d["variant"]]
+            assert d["question"]==saved["question"] and d["category"]==saved["category"]
+            assert d["answer"]==saved["answer"]["answer"] and d["model_status"]==saved["answer"]["status"]
+            assert d["cited_refs"]==saved["answer"]["citations"] and d["automatic_pass"]==saved["evaluation"]["automatic_pass"]
+            assert d["content"] in {"correct","partial","incorrect","appropriate_uncertainty"}
+            assert d["citations"] in {"complete","incomplete","irrelevant"} and d["rationale"].strip()
+            assert d["strict_review_pass"]==(d["content"] in {"correct","appropriate_uncertainty"} and d["citations"]=="complete")
+        for variant in VARIANTS:
+            selected=[d for d in decisions if d["variant"]==variant]
+            fresh=[d for d in selected if d["category"]!="known_regression"]
+            assert review["summary"][variant]=={
+                "new_strict_review_pass":sum(d["strict_review_pass"] for d in fresh),"new_questions":len(fresh),
+                "all_strict_review_pass":sum(d["strict_review_pass"] for d in selected),"all_questions":len(selected)}
     dump(root / "VALIDATION.json", {"status": "passed", "attempts": len(records), "cited_excerpts": excerpts,
         "checks": ["all cases and three conditions", "frozen note texts, reviews and quote hashes", "generated corpus provenance", "model/server hashes", "unchanged answers", "citation integrity", "usage and grading recomputation", "revised memory always searches", "compact review metadata"],
         "limits": "Mechanical validation does not prove semantic correctness or coverage of every question part."})

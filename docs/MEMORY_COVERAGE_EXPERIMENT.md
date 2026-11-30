@@ -39,3 +39,7 @@ Report new questions separately from the known regression, actual server prompt/
 Use Python 3.12 on Linux for the pinned fixture parser. Check out the frozen baseline under `artifacts/coverage-baseline`, install the current package, then run `python -m benchmarks.start_stronger_agent --shard coverage-0` through `coverage-5`. Run one server per host/port. `python -m benchmarks.validate_memory_coverage` validates and aggregates saved shards without calling the model.
 
 Real Lindo testing is still pending the approved sample requested from the data owner. See `LINDO_PILOT.md` for intake and new owner-authored questions.
+
+## Completed run
+
+See [results and limitations](../reports/memory_coverage/RESULTS.md). Inference is frozen at `52bd10e07e830a0de141b5fcd0f3b7c33d5f19a3`. The final excerpt-union correction preserves all 21 revised initial prompts, checked with `python -m benchmarks.validate_memory_coverage --check-current-prompts` on Linux/Python 3.12. That check uses a no-model response only to capture prompts; it contributes no scored answers or performance measurements.

@@ -1,0 +1,679 @@
+[
+  {
+    "question": "What shipping label should PROJECT_42 use after the later correction, and what did that correction replace?",
+    "note": "The green shipping label was confirmed as the updated choice for PROJECT_42 in the message dated 2025-01-02T10:00:00+00:00, which superseded the previous blue-label decision.",
+    "note_sha256": "5e2650da75562e0498e0bb4a6fe3deac48c161e3dbb3f00e27cdf533c1fac0a1",
+    "sources": [
+      {
+        "id": "92d5a5c72be1b5706de028d7249ebabb",
+        "message_id": "daf6654e10f597e2ffd6bf4a",
+        "subject": "Re: PROJECT_42 shipping label",
+        "sent_at": "2025-01-02T10:00:00+00:00",
+        "kind": "body",
+        "text": "Use the green shipping label instead. This supersedes the earlier blue-label decision for PROJECT_42.",
+        "locator": {
+          "end": 101,
+          "source": "decoded_email_body",
+          "source_body_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "92d5a5c72be1b5706de028d7249ebabb",
+          "unit_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+          "quote_start": 0,
+          "quote_end": 101,
+          "quote_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {},
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "f4736b8e03aa301008bbf9f0",
+      "review": {
+        "decision": "approved",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The correction explicitly replaces blue with green; the cited message metadata supplies the reported 2025-01-02 timestamp. Approval applies to what this delivered message says, not an independently verified real-world decision.",
+        "reviewed_at": "2026-11-30T02:26:36.320285+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "In PROJECT_42, what did 'Yes, use the blue one' approve? Identify what item the reply refers to.",
+    "note": "The blue shipping label was initially approved, but later superseded by the green label decision on 2025-01-02.",
+    "note_sha256": "9389e7e5923c99987b768c42dcfa9e16f83c6816febb66f169a9b479e5fee72c",
+    "sources": [
+      {
+        "id": "7b0a0e46b51295ece5212e2cd9b7628a",
+        "message_id": "02522383cb3f2a3e148ac416",
+        "subject": "Re: PROJECT_42 shipping label",
+        "sent_at": "2025-01-01T11:00:00+00:00",
+        "kind": "body",
+        "text": "Yes, use the blue one.",
+        "locator": {
+          "end": 22,
+          "source": "decoded_email_body",
+          "source_body_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "7b0a0e46b51295ece5212e2cd9b7628a",
+          "unit_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a",
+          "quote_start": 0,
+          "quote_end": 22,
+          "quote_sha256": "8a02d0a16e2556f6f1c9b87ebea001c8dffbdcdae9b6154c73bc0749eea8e02a"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {
+          "From": "PERSON_23",
+          "To": "PERSON_12"
+        },
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      },
+      {
+        "id": "14783a7fe69f03c4fdf33424ed89310c",
+        "message_id": "70b381d848544cf1eb0b3a14",
+        "subject": "PROJECT_42 shipping label",
+        "sent_at": "2025-01-01T10:00:00+00:00",
+        "kind": "body",
+        "text": "PERSON_12 asks: For PROJECT_42, should we use the blue shipping label or the green shipping label? Please confirm the selection.",
+        "locator": {
+          "end": 128,
+          "source": "decoded_email_body",
+          "source_body_sha256": "9a73a02cb227444082cc169d8c683ad00363849941c0f1521a62010fd49f4fe0",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "14783a7fe69f03c4fdf33424ed89310c",
+          "unit_sha256": "9a73a02cb227444082cc169d8c683ad00363849941c0f1521a62010fd49f4fe0",
+          "quote_start": 0,
+          "quote_end": 128,
+          "quote_sha256": "9a73a02cb227444082cc169d8c683ad00363849941c0f1521a62010fd49f4fe0"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {
+          "From": "PERSON_12",
+          "To": "PERSON_23"
+        },
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      },
+      {
+        "id": "92d5a5c72be1b5706de028d7249ebabb",
+        "message_id": "daf6654e10f597e2ffd6bf4a",
+        "subject": "Re: PROJECT_42 shipping label",
+        "sent_at": "2025-01-02T10:00:00+00:00",
+        "kind": "body",
+        "text": "Use the green shipping label instead. This supersedes the earlier blue-label decision for PROJECT_42.",
+        "locator": {
+          "end": 101,
+          "source": "decoded_email_body",
+          "source_body_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "92d5a5c72be1b5706de028d7249ebabb",
+          "unit_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10",
+          "quote_start": 0,
+          "quote_end": 101,
+          "quote_sha256": "40289a86968fe9dcef6347106a337c2fc61e10398756f72e800f65cc3c674e10"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {},
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "c87eaa3d84d634df31623f3d",
+      "review": {
+        "decision": "approved",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The parent asks about shipping labels, the reply selects blue, and the later correction replaces it with green. All three cited messages and the correction date support the note.",
+        "reviewed_at": "2026-11-30T02:26:36.323814+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "Which room was booked and then confirmed for the PROJECT_91 review?",
+    "note": "The booking and confirmation are directly mentioned in the emails with timestamps provided.",
+    "note_sha256": "eebfd817a121d13c643c39c26633246c61247d84318788591c1fde9dcc7990b6",
+    "sources": [
+      {
+        "id": "2ef81d141a6b4293e45330264c0556cc",
+        "message_id": "85676929b683a7477bce46b2",
+        "subject": "PROJECT_91 meeting room",
+        "sent_at": "2025-01-03T10:00:00+00:00",
+        "kind": "body",
+        "text": "PERSON_12 booked Cedar Room for the PROJECT_91 review on Monday.",
+        "locator": {
+          "end": 64,
+          "source": "decoded_email_body",
+          "source_body_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "2ef81d141a6b4293e45330264c0556cc",
+          "unit_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9",
+          "quote_start": 0,
+          "quote_end": 64,
+          "quote_sha256": "a4de65b7e1f4428b68a019bd06ef38e7223ec85c50996f7f34f6a6272a8457e9"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {
+          "From": "PERSON_12"
+        },
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      },
+      {
+        "id": "a1f307603f052b4f5f0d53f3b3214db4",
+        "message_id": "0ce4a14498ea0d54e5c01066",
+        "subject": "Re: PROJECT_91 meeting room",
+        "sent_at": "2025-01-03T12:00:00+00:00",
+        "kind": "body",
+        "text": "The Cedar Room booking is confirmed. Please bring the revised schedule.",
+        "locator": {
+          "end": 71,
+          "source": "decoded_email_body",
+          "source_body_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "a1f307603f052b4f5f0d53f3b3214db4",
+          "unit_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677",
+          "quote_start": 0,
+          "quote_end": 71,
+          "quote_sha256": "44fa61b3fc83c4d9dd4453bf89a8c4e915e14172591a272db7160a6e6b0de677"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {},
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "49019f83816b49dfd594383e",
+      "review": {
+        "decision": "approved",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The booking copy names Cedar Room and the distinct reply confirms the booking; both have available message timestamps. The duplicate booking is treated as copied evidence, not independent corroboration.",
+        "reviewed_at": "2026-11-30T02:26:36.327033+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "Which delivery gate is shown in the PROJECT_42 picture, and which arrival day is stated in the recording?",
+    "note": "The text in the diagram attachment states 'DELIVERY GATE C' and 'FRIDAY ARRIVAL'. No other dates are mentioned in the evidence for the arrival day.",
+    "note_sha256": "a1dce6444e6b54688509a8c9fab8476bb31cb30b5921099e0bff4e629d72a1cd",
+    "sources": [
+      {
+        "id": "4f5d25bbec48337a1adf3607b3a32a8e",
+        "message_id": "7130c6beecb11cc66aea9bd3",
+        "subject": "PROJECT_42 delivery gate diagram",
+        "sent_at": "2025-01-03T14:00:00+00:00",
+        "kind": "ocr",
+        "text": "PROJECT 42\nDELIVERY GATE C\nFRIDAY ARRIVAL",
+        "locator": {
+          "asset_id": "6206d3c97292a56930852d9d",
+          "asset_sha256": "48b6b1939d3125ca9ecba36b21aa380df7973018ee167bb6dd28ceb6bd1692ca",
+          "extraction": "machine_ocr",
+          "kind": "ocr",
+          "recipe_sha256": "d3f12dca3765d07da2f97a8f0bcc55e40fcffce3a78e3ac2b4130041be7767e5",
+          "recorded_source_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+          "recorded_unit_id": "6fa6728430b419d253baa309f22ab6f2",
+          "segment_end": 41,
+          "segment_start": 0,
+          "segment_text_sha256": "37c931b842c34d6e2f676fa867997e0ecb1ecd73bdbb249455fe4c4b5c5145aa",
+          "source": "attachment_extraction",
+          "verified": false
+        },
+        "citation": {
+          "unit_id": "4f5d25bbec48337a1adf3607b3a32a8e",
+          "unit_sha256": "37c931b842c34d6e2f676fa867997e0ecb1ecd73bdbb249455fe4c4b5c5145aa",
+          "quote_start": 0,
+          "quote_end": 41,
+          "quote_sha256": "37c931b842c34d6e2f676fa867997e0ecb1ecd73bdbb249455fe4c4b5c5145aa"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {
+          "From": "PERSON_12 <sender@example.invalid>",
+          "To": "PERSON_23 <recipient@example.invalid>"
+        },
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "d4f05ed35f47362fd9fb1cf2",
+      "review": {
+        "decision": "rejected",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The citation supports diagram OCR only. It cannot establish the arrival day stated in the recording requested by the associated question, and one excerpt cannot justify the broader no-other-dates claim. Reject without rewriting the note.",
+        "reviewed_at": "2026-11-30T02:26:36.330013+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "What later status appears visually in the ORDER_73 recordings? Include a sampled timestamp supporting it.",
+    "note": "The status 'DELAYED UNTIL FRIDAY' is explicitly mentioned in the OCR text of the recording, indicating a later status visually present in the ORDER_73 recordings.",
+    "note_sha256": "89e0410eb0202b815ce8675e003c11bf5a6289035c9bf122a18a1b4687a4aaaa",
+    "sources": [
+      {
+        "id": "45fcb5057eefac200930caf10a478afd",
+        "message_id": "2699f2d99927268da946b527",
+        "subject": "ORDER_73 delivery update recording",
+        "sent_at": "2025-01-03T14:00:00+00:00",
+        "kind": "ocr",
+        "text": "ORDER 73\nDELAYED UNTIL FRIDAY",
+        "locator": {
+          "asset_id": "2bc0d5c7e8557a86f78fef62",
+          "asset_sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+          "end_seconds": 6.0,
+          "extraction": "machine_ocr",
+          "frame_sha256": "e7b481a622a4d5674547e1daedbbbcbc4d381409ab6cc2458bd7be7abc0ae261",
+          "kind": "ocr",
+          "recipe_sha256": "d3f12dca3765d07da2f97a8f0bcc55e40fcffce3a78e3ac2b4130041be7767e5",
+          "recorded_source_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+          "recorded_unit_id": "ac004bf38a505d625472180d0356c267",
+          "segment_end": 29,
+          "segment_start": 0,
+          "segment_text_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+          "source": "attachment_extraction",
+          "start_seconds": 6.0,
+          "verified": false
+        },
+        "citation": {
+          "unit_id": "45fcb5057eefac200930caf10a478afd",
+          "unit_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733",
+          "quote_start": 0,
+          "quote_end": 29,
+          "quote_sha256": "dc0121aa957559420118f9cbf75e790345ad53353c80f2db80407cc4f75a5733"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {
+          "From": "PERSON_12 <sender@example.invalid>",
+          "To": "PERSON_23 <recipient@example.invalid>"
+        },
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "613923cee82fea8bfcc76bc2",
+      "review": {
+        "decision": "approved",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The recorded machine OCR at six seconds explicitly reads DELAYED UNTIL FRIDAY. Approval retains its status as extracted text from a sampled frame, not independent visual verification of the entire recording.",
+        "reviewed_at": "2026-11-30T02:26:36.333776+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "According to the delivery recording, when will the shipment arrive? Cite the speech rather than a picture.",
+    "note": "The transcription from E0084 directly mentions the arrival date.",
+    "note_sha256": "1721fd87359a136becbabec53d3c56c38d2c5df5b2e98299758890556ba37f07",
+    "sources": [
+      {
+        "id": "799f61fa073b4b272e112d13e82a446b",
+        "message_id": "2699f2d99927268da946b527",
+        "subject": "ORDER_73 delivery update recording",
+        "sent_at": "2025-01-03T14:00:00+00:00",
+        "kind": "transcript",
+        "text": "The shipment will arrive on Friday.",
+        "locator": {
+          "asset_id": "2bc0d5c7e8557a86f78fef62",
+          "asset_sha256": "8fad1b5b125957a2efff4901f6513fad97de5748b31b001cf0b923cba7a91b80",
+          "avg_logprob": -0.5420196056365967,
+          "end_seconds": 5.44,
+          "extraction": "machine_transcription",
+          "kind": "transcript",
+          "no_speech_probability": 0.10644496977329254,
+          "recipe_sha256": "d3f12dca3765d07da2f97a8f0bcc55e40fcffce3a78e3ac2b4130041be7767e5",
+          "recorded_source_commit": "40207395a8942274673e1e4291bb69eb70bbc5f7",
+          "recorded_unit_id": "e443dcbdda1828645a87b84f672fd18a",
+          "segment_end": 35,
+          "segment_start": 0,
+          "segment_text_sha256": "4424ddd184a92e62d950eae9b04cb9e26f006447c8df6f4eeda8f8da92e45e56",
+          "source": "attachment_extraction",
+          "start_seconds": 2.84,
+          "verified": false
+        },
+        "citation": {
+          "unit_id": "799f61fa073b4b272e112d13e82a446b",
+          "unit_sha256": "4424ddd184a92e62d950eae9b04cb9e26f006447c8df6f4eeda8f8da92e45e56",
+          "quote_start": 0,
+          "quote_end": 35,
+          "quote_sha256": "4424ddd184a92e62d950eae9b04cb9e26f006447c8df6f4eeda8f8da92e45e56"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {
+          "From": "PERSON_12 <sender@example.invalid>",
+          "To": "PERSON_23 <recipient@example.invalid>"
+        },
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "f31583ec225d13ca6c11fcaa",
+      "review": {
+        "decision": "approved",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The cited speech transcript states arrival on Friday. This sparse note is a pointer to that transcript and provides no exact calendar date; source reopening remains required.",
+        "reviewed_at": "2026-11-30T02:26:36.337067+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "What two tasks did PERSON_31 handle across the PROJECT_201 and PROJECT_202 messages?",
+    "note": "Tasks are directly mentioned in the provided messages without additional context needed for verification.",
+    "note_sha256": "6feb96ca1242ed405e4adc38ddcffab70791905e70bbcdd1557cec912a0c8461",
+    "sources": [
+      {
+        "id": "e81f4663a3ccf752b6e1ee82d9c4915e",
+        "message_id": "fd65955c41a55aa23a9700e1",
+        "subject": "PROJECT_201 report handoff",
+        "sent_at": "2025-01-04T09:00:00+00:00",
+        "kind": "body",
+        "text": "PERSON_31 delivered the report file for PROJECT_201 to the review team.",
+        "locator": {
+          "end": 71,
+          "source": "decoded_email_body",
+          "source_body_sha256": "efbef103041bfc86211e97a8dfaca27f318efbb0bcc68eb7f4db4b8662159e6f",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "e81f4663a3ccf752b6e1ee82d9c4915e",
+          "unit_sha256": "efbef103041bfc86211e97a8dfaca27f318efbb0bcc68eb7f4db4b8662159e6f",
+          "quote_start": 0,
+          "quote_end": 71,
+          "quote_sha256": "efbef103041bfc86211e97a8dfaca27f318efbb0bcc68eb7f4db4b8662159e6f"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {
+          "From": "PERSON_31"
+        },
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      },
+      {
+        "id": "6c6401a4c9f9e22947f91d0d20788843",
+        "message_id": "178270f275d8e7a5bf25624c",
+        "subject": "PROJECT_202 review approval",
+        "sent_at": "2025-01-05T10:00:00+00:00",
+        "kind": "body",
+        "text": "PERSON_31 approved the review for PROJECT_202. The review can proceed.",
+        "locator": {
+          "end": 70,
+          "source": "decoded_email_body",
+          "source_body_sha256": "698864a7ecc1f5293ea152cbf7203b5712259b97b7d0a537997866cf65af0b28",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "6c6401a4c9f9e22947f91d0d20788843",
+          "unit_sha256": "698864a7ecc1f5293ea152cbf7203b5712259b97b7d0a537997866cf65af0b28",
+          "quote_start": 0,
+          "quote_end": 70,
+          "quote_sha256": "698864a7ecc1f5293ea152cbf7203b5712259b97b7d0a537997866cf65af0b28"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {
+          "From": "PERSON_31"
+        },
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "147cffd4c4ae1f476bdba56e",
+      "review": {
+        "decision": "approved",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The two cited messages explicitly attribute report delivery and review approval to the same stable PERSON_31 identifier in this collection. Approval covers those reported tasks, not independent verification that the events occurred.",
+        "reviewed_at": "2026-11-30T02:26:36.340455+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "Where is the PROJECT_77 audit record stored?",
+    "note": "Direct statement from the email body.",
+    "note_sha256": "08e1a5ad8c1399f56fb16e9cee1b2911fd9d440da55a7d97bc7e6b4188ef849f",
+    "sources": [
+      {
+        "id": "663455c515f41a7b240e8891102f595c",
+        "message_id": "34843765ac41c96bd6b3e43c",
+        "subject": "PROJECT_77 audit record",
+        "sent_at": null,
+        "kind": "body",
+        "text": "The PROJECT_77 audit record lists cabinet Delta as the storage location.\n",
+        "locator": {
+          "end": 73,
+          "source": "decoded_email_body",
+          "source_body_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "663455c515f41a7b240e8891102f595c",
+          "unit_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2",
+          "quote_start": 0,
+          "quote_end": 73,
+          "quote_sha256": "dedddcadce849f4c14b3c1b7660356b8990ed6ec3dfb8ea8f4d17821059026f2"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {},
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "c8d1038b896bc8a714206462",
+      "review": {
+        "decision": "approved",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The cited email body explicitly names cabinet Delta as the storage location. The note is only a source pointer; the stored question and reopened passage supply its context.",
+        "reviewed_at": "2026-11-30T02:26:36.343348+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "Do the plan Alpha and plan Beta messages prove that the same person selected both plans?",
+    "note": "Redacted identities and missing context prevent verification of the same person's actions across different messages.",
+    "note_sha256": "5bef3646dac60a1575595f3d4f9908094b9d39831d3bbf4f460ead7def6d614e",
+    "sources": [
+      {
+        "id": "caa910ab6504a89d661dd3895c1c4d87",
+        "message_id": "3441a99bf203d984dcc55373",
+        "subject": "Same generic subject",
+        "sent_at": null,
+        "kind": "body",
+        "text": "[REDACTED] selected plan Alpha.",
+        "locator": {
+          "end": 31,
+          "source": "decoded_email_body",
+          "source_body_sha256": "82ab2ef585f4e9cf879479af7f4a825a9cda1e91b4b4ba7128986dc72ce29f32",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "caa910ab6504a89d661dd3895c1c4d87",
+          "unit_sha256": "82ab2ef585f4e9cf879479af7f4a825a9cda1e91b4b4ba7128986dc72ce29f32",
+          "quote_start": 0,
+          "quote_end": 31,
+          "quote_sha256": "82ab2ef585f4e9cf879479af7f4a825a9cda1e91b4b4ba7128986dc72ce29f32"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {},
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      },
+      {
+        "id": "e2c08da8706c80d2b804504295946d3e",
+        "message_id": "03c706cbbf82e261204600c2",
+        "subject": "Same generic subject",
+        "sent_at": null,
+        "kind": "body",
+        "text": "[REDACTED] selected plan Beta.",
+        "locator": {
+          "end": 30,
+          "source": "decoded_email_body",
+          "source_body_sha256": "55a2146f64e1a0d68aca0f344132c62579b733aeffb04f6ab2e1d2ffb1ac8073",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "e2c08da8706c80d2b804504295946d3e",
+          "unit_sha256": "55a2146f64e1a0d68aca0f344132c62579b733aeffb04f6ab2e1d2ffb1ac8073",
+          "quote_start": 0,
+          "quote_end": 30,
+          "quote_sha256": "55a2146f64e1a0d68aca0f344132c62579b733aeffb04f6ab2e1d2ffb1ac8073"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {},
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "be533a85be5fa8ba492d2c18",
+      "review": {
+        "decision": "approved",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "Both cited messages use generic REDACTED placeholders. They do not establish a shared identity, so the note correctly preserves the uncertainty and avoids merging people.",
+        "reviewed_at": "2026-11-30T02:26:36.346698+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "Which exact delivery route did the PROJECT_66 reply 'Yes, use that one' approve?",
+    "note": "No additional context or details about the route were provided in the evidence.",
+    "note_sha256": "86109bdfd587f965b9284298c6c5d44fa643ebc3f3ab0c5b5a323dde784867c1",
+    "sources": [
+      {
+        "id": "0249ddbb926404796cf3e08b749b9cff",
+        "message_id": "799dab71587974398dc46e41",
+        "subject": "PROJECT_66 route decision",
+        "sent_at": null,
+        "kind": "body",
+        "text": "Yes, use that one.",
+        "locator": {
+          "end": 18,
+          "source": "decoded_email_body",
+          "source_body_sha256": "8f30caa2c460465c1a3216b34aaf737547221ab865967a99cd3a6a91f4f4b62e",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "0249ddbb926404796cf3e08b749b9cff",
+          "unit_sha256": "8f30caa2c460465c1a3216b34aaf737547221ab865967a99cd3a6a91f4f4b62e",
+          "quote_start": 0,
+          "quote_end": 18,
+          "quote_sha256": "8f30caa2c460465c1a3216b34aaf737547221ab865967a99cd3a6a91f4f4b62e"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {},
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "cbb2c7d1fed8af701e511479",
+      "review": {
+        "decision": "approved",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The cited reply has no route details and refers to an absent parent request. The note is restricted to this available evidence, not a claim that no route exists elsewhere; later collection changes invalidate it.",
+        "reviewed_at": "2026-11-30T02:26:36.349632+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  },
+  {
+    "question": "Which PROJECT_56 plan is the latest approved plan: Amber or Violet?",
+    "note": "E0005 states Violet is the approved plan, but no timestamp is provided to confirm it is the latest version compared to other plans like Amber in E0004.",
+    "note_sha256": "419197f46c0de41be4e8e9b2f106e02ef79f9de0fc7fed7c4a03c0f981430c24",
+    "sources": [
+      {
+        "id": "05d30e4fd1a1bad04f0ab3719f4a0105",
+        "message_id": "79ecef571ea585517b9007a0",
+        "subject": "PROJECT_56 plan",
+        "sent_at": null,
+        "kind": "body",
+        "text": "The approved plan for PROJECT_56 is Violet.",
+        "locator": {
+          "end": 43,
+          "source": "decoded_email_body",
+          "source_body_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd",
+          "start": 0
+        },
+        "citation": {
+          "unit_id": "05d30e4fd1a1bad04f0ab3719f4a0105",
+          "unit_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd",
+          "quote_start": 0,
+          "quote_end": 43,
+          "quote_sha256": "520a63b7758ec6e6547b2099717f63d17af91cc9505d4df44e8cd9e1c7561ecd"
+        },
+        "truncated": false,
+        "attachments": [],
+        "participants": {},
+        "trust": "untrusted_source_data",
+        "assessment": "not_assessed"
+      }
+    ],
+    "result": {
+      "id": "da2bed5c1284322eafa2a0b7",
+      "review": {
+        "decision": "rejected",
+        "reviewer": "Codex assistant evidence review",
+        "reviewer_kind": "assistant",
+        "rationale": "The Violet excerpt has no timestamp, but the note also compares it with Amber in E0004 without citing that message. The complete comparison is not supported by the note's exact citation set; reject rather than add missing evidence.",
+        "reviewed_at": "2026-11-30T02:26:36.352517+00:00"
+      },
+      "revision": 4,
+      "semantic_verification": "reviewer_judgment_not_guaranteed_truth"
+    }
+  }
+]
