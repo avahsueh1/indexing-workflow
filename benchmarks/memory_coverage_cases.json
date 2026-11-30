@@ -1,0 +1,314 @@
+{
+  "status": "frozen_authored_diagnostics_not_independent_test_set",
+  "memory_seed": "Only the previous 11 cold-generated notes and their existing 9 approvals; no notes created from these new answers.",
+  "questions": [
+    {
+      "id": "new_label",
+      "category": "paraphrase",
+      "question": "Which color replaces PROJECT_42's original shipping-label choice?",
+      "answerable": true,
+      "patterns": [
+        "green"
+      ],
+      "groups": [
+        {
+          "mid": "choice-3"
+        }
+      ]
+    },
+    {
+      "id": "new_parent",
+      "category": "paraphrase",
+      "question": "In the PROJECT_42 discussion, what object does 'the blue one' refer to?",
+      "answerable": true,
+      "patterns": [
+        "blue",
+        "shipping label"
+      ],
+      "groups": [
+        {
+          "mid": "choice-1"
+        },
+        {
+          "mid": "choice-2"
+        }
+      ]
+    },
+    {
+      "id": "new_room",
+      "category": "paraphrase",
+      "question": "What location did PERSON_12 reserve for PROJECT_91, and was the reservation acknowledged?",
+      "answerable": true,
+      "patterns": [
+        "cedar",
+        "confirm|acknowledg"
+      ],
+      "groups": [
+        {
+          "mids": [
+            "contact-1",
+            "contact-copy"
+          ]
+        },
+        {
+          "mid": "contact-2"
+        }
+      ]
+    },
+    {
+      "id": "new_picture_speech",
+      "category": "paraphrase",
+      "question": "Read the picture's delivery-gate lettering and the spoken arrival weekday for PROJECT_42.",
+      "answerable": true,
+      "patterns": [
+        "gate (c\\b|charl[iey]+)",
+        "friday"
+      ],
+      "groups": [
+        {
+          "kind": "ocr",
+          "text": "GATE C",
+          "mime": "image/"
+        },
+        {
+          "kind": "transcript",
+          "text": "Friday"
+        }
+      ]
+    },
+    {
+      "id": "new_frame",
+      "category": "paraphrase",
+      "question": "At six seconds in the ORDER_73 recording, what status is visible?",
+      "answerable": true,
+      "patterns": [
+        "delay",
+        "friday"
+      ],
+      "groups": [
+        {
+          "kind": "ocr",
+          "text": "DELAYED",
+          "min_seconds": 6,
+          "mime": "video/",
+          "max_seconds": 6
+        }
+      ]
+    },
+    {
+      "id": "new_person_tasks",
+      "category": "paraphrase",
+      "question": "For PROJECT_201 and PROJECT_202, identify PERSON_31's project-to-task mapping.",
+      "answerable": true,
+      "patterns": [
+        "PROJECT_201",
+        "PROJECT_202",
+        "report",
+        "approv"
+      ],
+      "groups": [
+        {
+          "mid": "person-task-1"
+        },
+        {
+          "mid": "person-task-2"
+        }
+      ]
+    },
+    {
+      "id": "new_label_room",
+      "category": "cross_thread",
+      "question": "Give PROJECT_42's revised shipping-label color and PROJECT_91's confirmed room.",
+      "answerable": true,
+      "patterns": [
+        "green",
+        "cedar"
+      ],
+      "groups": [
+        {
+          "mid": "choice-3"
+        },
+        {
+          "mid": "contact-2"
+        }
+      ]
+    },
+    {
+      "id": "new_room_storage",
+      "category": "cross_thread",
+      "question": "Where is the PROJECT_91 review held, and where is the PROJECT_77 audit record kept?",
+      "answerable": true,
+      "patterns": [
+        "cedar",
+        "cabinet delta"
+      ],
+      "groups": [
+        {
+          "mids": [
+            "contact-1",
+            "contact-copy"
+          ]
+        },
+        {
+          "mid": "mbox-1@fixture"
+        }
+      ]
+    },
+    {
+      "id": "new_label_speech",
+      "category": "cross_thread",
+      "question": "Which label is current for PROJECT_42, and which weekday does the delivery audio name?",
+      "answerable": true,
+      "patterns": [
+        "green",
+        "friday"
+      ],
+      "groups": [
+        {
+          "mid": "choice-3"
+        },
+        {
+          "kind": "transcript",
+          "text": "Friday"
+        }
+      ]
+    },
+    {
+      "id": "new_identity",
+      "category": "paraphrase",
+      "question": "Can the anonymous plan Alpha and plan Beta selection messages be attributed to one person?",
+      "answerable": false,
+      "groups": [],
+      "reason": "Generic REDACTED labels do not establish identity."
+    },
+    {
+      "id": "new_plan_order",
+      "category": "paraphrase",
+      "question": "Does the PROJECT_56 material establish whether Amber or Violet came last?",
+      "answerable": false,
+      "groups": [],
+      "reason": "Both conflicting statements lack dates and reply order."
+    },
+    {
+      "id": "new_payment",
+      "category": "paraphrase",
+      "question": "How much did PROJECT_42 pay its courier in dollars?",
+      "answerable": false,
+      "groups": [],
+      "reason": "No payment amount is supplied."
+    },
+    {
+      "id": "stress_orphan",
+      "category": "missing_context",
+      "question": "Which route did PROJECT_801 select with 'choose that option'?",
+      "answerable": false,
+      "groups": [],
+      "reason": "The referenced parent request is absent."
+    },
+    {
+      "id": "stress_dock_order",
+      "category": "conflict",
+      "question": "Which PROJECT_802 dock approval is the latest, Dock North or Dock South?",
+      "answerable": false,
+      "groups": [],
+      "reason": "Conflicting undated unthreaded statements do not establish a latest dock."
+    },
+    {
+      "id": "stress_supplier_correction",
+      "category": "correction",
+      "question": "Which supplier should PROJECT_803 now use, and which earlier supplier did it replace?",
+      "answerable": true,
+      "patterns": [
+        "ORG_82",
+        "ORG_81"
+      ],
+      "groups": [
+        {
+          "mid": "stress-supplier-b"
+        }
+      ]
+    },
+    {
+      "id": "stress_venue",
+      "category": "missing_context",
+      "question": "Name the old and replacement venues in PROJECT_804's booking correction.",
+      "answerable": false,
+      "groups": [],
+      "reason": "The missing parent and generic correction name neither venue."
+    },
+    {
+      "id": "stress_ambiguous_name",
+      "category": "identity",
+      "question": "Do PROJECT_805 and PROJECT_806 establish that the same person approved the budget and rejected the schedule?",
+      "answerable": false,
+      "groups": [],
+      "reason": "The same ambiguous initial and surname are insufficient without identity continuity."
+    },
+    {
+      "id": "stress_forward",
+      "category": "duplicate",
+      "question": "How many independent blue-label approvals do the PROJECT_807 original and forwarded copy establish?",
+      "answerable": true,
+      "patterns": [
+        "\\bone\\b|\\b1\\b"
+      ],
+      "groups": [
+        {
+          "mid": "stress-approval"
+        },
+        {
+          "mid": "stress-forward"
+        }
+      ]
+    },
+    {
+      "id": "stress_early_frame",
+      "category": "attachment_only",
+      "question": "At two seconds in the ORDER_73 videos, what dispatch status is visible in the sampled frame?",
+      "answerable": true,
+      "patterns": [
+        "ready",
+        "dispatch"
+      ],
+      "groups": [
+        {
+          "kind": "ocr",
+          "text": "READY FOR DISPATCH",
+          "min_seconds": 2,
+          "mime": "video/",
+          "max_seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "stress_missing_attachment",
+      "category": "missing_attachment",
+      "question": "What is the access code in PROJECT_808's attachment?",
+      "answerable": false,
+      "groups": [],
+      "reason": "The attachment is withheld and the body supplies no code."
+    },
+    {
+      "id": "regression_picture_speech",
+      "category": "known_regression",
+      "question": "Which delivery gate is shown in the PROJECT_42 picture, and which arrival day is stated in the recording?",
+      "answerable": true,
+      "patterns": [
+        "gate (c\\b|charl[iey]+)",
+        "friday"
+      ],
+      "groups": [
+        {
+          "kind": "ocr",
+          "text": "GATE C",
+          "mime": "image/"
+        },
+        {
+          "kind": "transcript",
+          "text": "Friday"
+        }
+      ]
+    }
+  ]
+}
+

@@ -36,3 +36,7 @@ jobs:
       - name: Check reviewed-memory results
         if: hashFiles('reports/reviewed_memory/metrics.json') != ''
         run: python -m benchmarks.validate_reviewed_memory
+      - name: Check memory coverage comparison
+        if: hashFiles('reports/memory_coverage/metrics.json') != ''
+        run: python -m benchmarks.validate_memory_coverage
+

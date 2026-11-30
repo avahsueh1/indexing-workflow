@@ -39,7 +39,9 @@ def main():
     parser.add_argument("--shard",required=True)
     args=parser.parse_args()
     cfg=read("benchmarks/stronger_agent_run.json")
-    out=Path("reports/reviewed_memory") if args.shard=="reviewed" else Path("reports/stronger_agent")/args.shard
+    coverage=args.shard.startswith("coverage-")
+    out=(Path("reports/memory_coverage")/("shard-"+args.shard.split("-",1)[1]) if coverage
+         else Path("reports/reviewed_memory") if args.shard=="reviewed" else Path("reports/stronger_agent")/args.shard)
     out.mkdir(parents=True,exist_ok=True)
     # One ordinary read of the user-provided public standard; no credentials or circumvention.
     standard={"url":"https://lindo.petrarch.co/data-standard","verified":False}
@@ -97,7 +99,9 @@ def main():
                     and isinstance(answer.get("citations"),list)):
                 raise RuntimeError("Live model protocol preflight failed; full evaluation not started")
             print("Live model protocol preflight passed: "+preflight["text"],flush=True)
-            command=[sys.executable,"-m","benchmarks.reviewed_memory_eval"] if args.shard=="reviewed" else [sys.executable,"-m","benchmarks.stronger_agent_eval","--shard",args.shard]
+            command=([sys.executable,"-m","benchmarks.memory_coverage_eval","--shard",args.shard.split("-",1)[1]] if coverage
+                     else [sys.executable,"-m","benchmarks.reviewed_memory_eval"] if args.shard=="reviewed"
+                     else [sys.executable,"-m","benchmarks.stronger_agent_eval","--shard",args.shard])
             subprocess.run(command,check=True)
         finally:
             process.terminate()

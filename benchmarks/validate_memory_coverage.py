@@ -1,0 +1,110 @@
+"""Recompute the complete before/after run without rewriting any model answer."""
+import gzip
+import json
+from collections import Counter
+from pathlib import Path
+from benchmarks.agent_eval import read, dump, evaluate_attempt, summarize
+from benchmarks.validate_agent_eval import SavedSources
+from benchmarks.memory_coverage_eval import BASELINE, VARIANTS
+from indexing_workflow.mail_harness.mail import digest, split_body
+
+
+def main():
+    root = Path("reports/memory_coverage")
+    cases = read("benchmarks/memory_coverage_cases.json")["questions"]
+    case_map = {c["id"]: c for c in cases}
+    assert len(case_map) == len(cases) == 21
+    original = read("reports/stronger_agent/retrieval-memory/source_manifest.json")
+    expected_bodies = [(m["source_key"], m["body"]) for m in original if m["mid"] != "new"]
+    stress = read("data/memory_coverage/stress.mail.json")
+    expected_bodies += [("stress.mail.json#" + m["id"], m["body_text"]) for m in stress]
+    expected_assets = sorted((a["sha"], a["name"], a["mime"]) for a in read("reports/agent_eval/source_assets.json"))
+    allowed_units = {(u["kind"], u["text"], u["sha"]) for u in read("reports/stronger_agent/retrieval-memory/source_units.json")}
+    allowed_units |= {(part["kind"], part["text"], digest(part["text"])) for m in stress for part in split_body(m["body_text"])}
+    notes = read("reports/stronger_agent/retrieval-memory/memory_seed.json")
+    decisions = {d["question"]: d for d in read("benchmarks/stronger_memory_reviews.json")["decisions"]}
+    approved = {n["question"] + "\n" + n["note"] for n in notes if decisions[n["question"]]["decision"] == "approved"}
+    cfg = read("benchmarks/stronger_agent_run.json")
+    records, commits, excerpts = [], set(), 0
+    for shard in range(6):
+        path = root / ("shard-" + str(shard))
+        assert not (path / "failure.json").exists(), "Retained failed shard is not a complete comparison"
+        sources = SavedSources(path)
+        assert sorted((m["source_key"], m["body"]) for m in sources.messages.values()) == sorted(expected_bodies)
+        assert sorted((a["sha"], a["name"], a["mime"]) for a in sources.assets.values()) == expected_assets
+        assert all((u["kind"], u["text"], u["sha"]) in allowed_units for u in sources.units.values())
+        assert len(sources.messages) == 82 and len(sources.units) == 105
+        provenance = read(path / "provenance.json")
+        assert provenance["baseline_commit"] == BASELINE
+        assert provenance["cases_sha256"] == digest(Path("benchmarks/memory_coverage_cases.json").read_bytes())
+        assert provenance["stress_sha256"] == digest(Path("data/memory_coverage/stress.mail.json").read_bytes())
+        commits.add(provenance["source_commit"])
+        runtime = read(path / "runtime.json")
+        assert runtime["model_sha256"] == cfg["model_sha256"] and runtime["server_sha256"] == cfg["server_sha256"]
+        audits = read(path / "review_audit.json")
+        assert len(audits) == len(notes)
+        for audit, note in zip(audits, notes):
+            assert audit["question"] == note["question"] and audit["note"] == note["note"]
+            assert audit["note_sha256"] == digest(note["question"] + "\n" + note["note"])
+            assert audit["result"]["review"]["decision"] == decisions[note["question"]]["decision"]
+            assert audit["result"]["review"]["rationale"] == decisions[note["question"]]["rationale"]
+            for source, old_cite in zip(audit["sources"], note["citations"]):
+                cite = source["citation"]
+                assert sources.valid_citation(cite, "demo")
+                assert all(cite[k] == old_cite[k] for k in ("unit_sha256", "quote_sha256", "quote_start", "quote_end"))
+                assert source["text"] == sources.units[cite["unit_id"]]["text"][cite["quote_start"]:cite["quote_end"]]
+        with gzip.open(path / "traces.jsonl.gz", "rt", encoding="utf-8") as handle:
+            rows = [json.loads(line) for line in handle]
+        metrics = read(path / "metrics.json")
+        assert len(rows) == metrics["attempts"]
+        for r in rows:
+            assert r["variant"] in VARIANTS and r["question"] == case_map[r["case_id"]]["question"]
+            assert r["model_calls"] == len(r["trace"]) <= 4 and r["tool_calls"] == len(r["tools"])
+            assert r["mode"] == ("retrieval" if r["variant"] == "retrieval" else "memory")
+            for field in ("prompt_tokens", "completion_tokens"):
+                assert r["usage"][field] == sum(t["response"]["usage"][field] for t in r["trace"])
+            initial = json.loads(r["trace"][0]["messages"][1]["content"].split("\nEvidence:\n", 1)[1])
+            if r["variant"] == "revised_memory":
+                assert "source_search" in initial and r["tools"][0]["name"] == "search_evidence"
+                assert r["memory_context_policy"] == "source_search_plus_compact_notes_v1"
+            for event in r["tools"]:
+                payload = event["response"]
+                for note in payload.get("notes", payload.get("memory_notes", [])):
+                    assert note["note"] in approved and note["review"]["decision"] == "approved"
+                    if r["variant"] != "previous_memory":
+                        assert set(note["review"]) == {"decision"}
+            if r["answer"]:
+                raw = json.loads(r["trace"][-1]["response"]["text"])
+                assert all(raw[k] == r["answer"][k] for k in raw)
+                assert r["answer"]["citations"] == [s["ref"] for s in r["answer"]["source_citations"]]
+                for source in r["answer"]["source_citations"]:
+                    cite = source["citation"]
+                    assert source["ref"] in r["visible_refs"] and sources.valid_citation(cite, "demo")
+                    assert source["text"] == sources.units[cite["unit_id"]]["text"][cite["quote_start"]:cite["quote_end"]]
+                    assert source["locator"] == json.loads(sources.units[cite["unit_id"]]["locator"])
+                    excerpts += 1
+            assert evaluate_attempt(r, case_map[r["case_id"]], sources) == r["evaluation"]
+        for variant in VARIANTS:
+            mode = "retrieval" if variant == "retrieval" else "memory"
+            assert summarize([r for r in rows if r["variant"] == variant], cases)[mode] == metrics["summaries"][variant]
+        records.extend(rows)
+    assert len(commits) == 1 and None not in commits
+    assert Counter((r["variant"], r["case_id"]) for r in records) == Counter((v, c["id"]) for v in VARIANTS for c in cases)
+    result = {"attempts": len(records), "questions": len(cases), "new_questions": 20, "known_regressions": 1,
+              "source_commit": next(iter(commits)), "baseline_commit": BASELINE, "summaries": {}, "new_question_summaries": {},
+              "paid_model_api_calls": 0, "cost_usd": None, "review_cost_tokens": None,
+              "limits": "Automatic checks are not semantic accuracy. New authored diagnostics, not independent human ground truth. Prompt, memory admission and retrieval policy differ; no component-only causal claim."}
+    for variant in VARIANTS:
+        mode = "retrieval" if variant == "retrieval" else "memory"
+        result["summaries"][variant] = summarize([r for r in records if r["variant"] == variant], cases)[mode]
+        result["new_question_summaries"][variant] = summarize([r for r in records if r["variant"] == variant and r["category"] != "known_regression"], cases)[mode]
+    dump(root / "metrics.json", result)
+    dump(root / "answers.json", [{k: v for k, v in r.items() if k not in {"trace", "tools"}} for r in records])
+    dump(root / "VALIDATION.json", {"status": "passed", "attempts": len(records), "cited_excerpts": excerpts,
+        "checks": ["all cases and three conditions", "frozen note texts, reviews and quote hashes", "generated corpus provenance", "model/server hashes", "unchanged answers", "citation integrity", "usage and grading recomputation", "revised memory always searches", "compact review metadata"],
+        "limits": "Mechanical validation does not prove semantic correctness or coverage of every question part."})
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

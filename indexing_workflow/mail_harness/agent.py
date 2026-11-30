@@ -21,7 +21,7 @@ Return ONE JSON object per turn. Actions:
 {"action":"thread","ref":"M001"}
 {"action":"memory","query":"specific terms"}
 {"action":"answer","status":"supported|unsupported|uncertain","answer":"short answer including any relevant timestamp","citations":["E0001"],"memory_note":"optional short reusable finding"}
-Use only refs actually provided. For a supported answer cite every needed source, including both messages for a connection. If context cannot establish an answer, use unsupported or uncertain and explain what is missing. Do not turn a missing fact into a negative fact. Never claim an unseen image/video was directly inspected. Reply with answer when enough evidence is available; do not keep calling tools unnecessarily. Keep the answer below 100 words. /no_think"""
+Use only refs actually provided. For a supported answer cite every needed source, including both messages for a connection. Check every part of the question: a memory hit is not complete evidence. Search for a missing part with specific terms, or read the parent thread, before giving a partial answer when calls remain. If context cannot establish an answer, use unsupported or uncertain and explain what is missing without guessing. Message dates are not necessarily event dates; video locations use clip seconds. Do not turn a missing fact into a negative fact. Never claim an unseen image/video was directly inspected. Reply with answer when enough evidence is available; do not keep calling tools unnecessarily. Keep the answer below 100 words. /no_think"""
 
 def action_schema(action,properties):
     fields={"action":{"type":"string","const":action},**properties}
@@ -160,7 +160,7 @@ class AgentEvidence:
                                       "start_seconds":loc.get("start_seconds"),"end_seconds":loc.get("end_seconds"),"verified":False}
             return result
         if "note" in value and "citations" in value:
-            return {"note":value["note"],"status":value.get("status","unverified_note"),"review":value.get("review",{"decision":"pending"}),
+            return {"note":value["note"],"status":value.get("status","unverified_note"),"review":{"decision":value.get("review",{}).get("decision","pending")},
                     "source_refs":[self.unit_ref[c["unit_id"]] for c in value["citations"] if c.get("unit_id") in self.unit_ref]}
         result={}
         for key,v in value.items():
@@ -173,7 +173,9 @@ class AgentEvidence:
         return result
     def tool(self,name,args):
         raw=self.session.call(name,args)
-        if name=='search_evidence' and not self.memory_enabled:
+        # Notes enter the answering prompt only through memory(), which reopens
+        # their cited excerpts. Do not duplicate them in the search packet.
+        if name=='search_evidence':
             raw['memory_notes']=[]
         compact=self.compact(raw)
         self.tool_events.append({"name":name,"arguments":args,"response":compact})
@@ -189,7 +191,14 @@ class AgentEvidence:
                 uid=cite.get("unit_id")
                 if uid and uid not in reopened:
                     reopened.add(uid)
-                    result["reopened_sources"].append(self.tool("open_evidence",{"unit_id":uid,"max_chars":2000,"repeat_text":True}))
+                    seen=self.seen.get(self.unit_ref[uid])
+                    # Only an identical, already delivered quote can be reused.
+                    # A different slice of the same unit must still be opened.
+                    if seen and seen.get("citation")==cite:
+                        continue
+                    result["reopened_sources"].append(self.tool("open_evidence",{
+                        "unit_id":uid,"start":cite["quote_start"],
+                        "max_chars":min(2000,cite["quote_end"]-cite["quote_start"]),"repeat_text":True}))
         self.tool_events.append({"name":"find_memory","arguments":{"query":query},"response":{"notes":result["notes"]}})
         return result
     def dispatch(self,action,memory_enabled):
@@ -231,8 +240,12 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
         initial=bridge.full_context()
         max_model_calls=1
     elif mode=="memory":
+        # A memory match does not establish question coverage. Always include a
+        # bounded source-index search, even when the note lookup succeeds.
+        # Search first so identical note citations need not repeat source text.
+        searched=bridge.search(question)
         memory=bridge.memory(question)
-        initial=memory if memory["reopened_sources"] else bridge.search(question)
+        initial={"source_search":searched,**memory}
     else:
         initial=bridge.search(question)
     messages=[{"role":"system","content":SYSTEM},{"role":"user","content":"Question: "+question+"\nEvidence:\n"+encode(initial)}]
@@ -286,6 +299,7 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
     costs=[t["response"]["estimated_api_cost_usd"] for t in trace]
     result={"mode":mode,"question":question,"answer":final,"error":None if final else error or "No valid answer",
             "memory_policy":("experimental_pending" if allow_unreviewed_memory else "approved_only") if mode=="memory" else "disabled",
+            "memory_context_policy":"source_search_plus_compact_notes_v1" if mode=="memory" else "disabled",
             "usage":usage,"estimated_api_cost_usd":sum(costs) if costs and all(c is not None for c in costs) else None,
             "seconds":time.perf_counter()-started,"model_calls":len(trace),"tool_calls":len(bridge.tool_events),
             "trace":trace,"tools":bridge.tool_events,"visible_refs":sorted(bridge.seen),

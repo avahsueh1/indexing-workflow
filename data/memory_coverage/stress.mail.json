@@ -1,0 +1,65 @@
+[
+  {
+    "id": "stress-orphan",
+    "subject": "PROJECT_801 route choice",
+    "in_reply_to": "absent-parent-801",
+    "body_text": "Yes, choose that option."
+  },
+  {
+    "id": "stress-dock-a",
+    "subject": "PROJECT_802 dock allocation",
+    "body_text": "The approved dock for PROJECT_802 is Dock North."
+  },
+  {
+    "id": "stress-dock-b",
+    "subject": "PROJECT_802 dock allocation",
+    "body_text": "The approved dock for PROJECT_802 is Dock South."
+  },
+  {
+    "id": "stress-supplier-a",
+    "subject": "PROJECT_803 supplier",
+    "sent_at": "2025-03-01T09:00:00Z",
+    "body_text": "Approve ORG_81 as the supplier for PROJECT_803."
+  },
+  {
+    "id": "stress-supplier-b",
+    "subject": "Re: PROJECT_803 supplier",
+    "in_reply_to": "stress-supplier-a",
+    "sent_at": "2025-03-02T09:00:00Z",
+    "body_text": "Correction for PROJECT_803: use ORG_82 instead of ORG_81. This supersedes the previous supplier approval."
+  },
+  {
+    "id": "stress-venue",
+    "subject": "PROJECT_804 venue correction",
+    "in_reply_to": "absent-venue-request-804",
+    "body_text": "Cancel the earlier booking and use the other venue."
+  },
+  {
+    "id": "stress-name-a",
+    "subject": "PROJECT_805 budget",
+    "body_text": "J. Vale approved the budget for PROJECT_805. No full name or stable participant identifier was supplied."
+  },
+  {
+    "id": "stress-name-b",
+    "subject": "PROJECT_806 schedule",
+    "body_text": "J. Vale rejected the PROJECT_806 schedule. No full name or stable participant identifier was supplied."
+  },
+  {
+    "id": "stress-approval",
+    "subject": "PROJECT_807 label approval",
+    "sent_at": "2025-03-04T09:00:00Z",
+    "body_text": "I approve the blue label for PROJECT_807."
+  },
+  {
+    "id": "stress-forward",
+    "subject": "Fwd: PROJECT_807 label approval",
+    "sent_at": "2025-03-04T10:00:00Z",
+    "body_text": "This is a forwarded copy of the PROJECT_807 approval, not a new approval.\n\nOn Tuesday PERSON_44 wrote:\n> I approve the blue label for PROJECT_807."
+  },
+  {
+    "id": "stress-missing-attachment",
+    "subject": "PROJECT_808 access code",
+    "body_text": "The access code is in the attachment. The attachment was withheld from this supplied export."
+  }
+]
+

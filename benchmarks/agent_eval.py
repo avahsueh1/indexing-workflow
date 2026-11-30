@@ -72,12 +72,16 @@ def evaluate_attempt(record,case,store):
         msg=store.db.execute("SELECT mid FROM messages WHERE id=?",(source["message_id"],)).fetchone()
         if group.get("mid") and msg[0]!=group["mid"]:
             return False
+        if group.get("mids") and msg[0] not in group["mids"]:
+            return False
         if group.get("kind") and source["kind"]!=group["kind"]:
             return False
         if group.get("text") and group["text"].lower() not in source["text"].lower():
             return False
         loc=source["locator"]
         if "min_seconds" in group and loc.get("start_seconds",-1)<group["min_seconds"]:
+            return False
+        if "max_seconds" in group and loc.get("start_seconds",float("inf"))>group["max_seconds"]:
             return False
         if group.get("mime"):
             asset=store.db.execute("SELECT mime FROM assets WHERE id=?",(loc.get("asset_id"),)).fetchone()

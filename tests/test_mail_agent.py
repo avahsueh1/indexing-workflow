@@ -48,7 +48,10 @@ class AgentTests(unittest.TestCase):
         review=self.store.note_for_review(first["saved_note"]["id"],"demo")
         self.store.review_note(review["note_id"],"approved","test reviewer","human","The correction explicitly says to use green.",review["review_token"],"demo")
         second=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]),mode="memory")
-        self.assertTrue(any(t["name"]=="open_evidence" for t in second["tools"]))
+        initial=json.loads(second["trace"][0]["messages"][1]["content"].split("\nEvidence:\n",1)[1])
+        self.assertEqual(len(initial["notes"]),1)
+        self.assertIn(self.ref,second["visible_refs"])
+        self.assertIn("Use the green label instead.",second["trace"][0]["messages"][1]["content"])
         self.source.write_text(json.dumps([{"id":"changed","body_text":"Use orange now."}]))
         self.store.ingest(self.source,"demo",MediaConfig(enabled=False))
         self.assertEqual(self.store.memory("PROJECT_42","demo"),[])
@@ -64,7 +67,71 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(normal["memory_policy"],"approved_only")
         self.assertFalse(any(t["name"]=="open_evidence" for t in normal["tools"]))
         self.assertEqual(experimental["memory_policy"],"experimental_pending")
-        self.assertTrue(any(t["name"]=="open_evidence" for t in experimental["tools"]))
+        initial=json.loads(experimental["trace"][0]["messages"][1]["content"].split("\nEvidence:\n",1)[1])
+        self.assertEqual(len(initial["notes"]),1)
+        self.assertIn(self.ref,experimental["visible_refs"])
+
+    def test_partial_memory_does_not_hide_uncached_answer_part(self):
+        rows=json.loads(self.source.read_text())
+        rows.append({"id":"gate","subject":"PROJECT_42 delivery gate","body_text":"The delivery gate is Gate C."})
+        self.source.write_text(json.dumps(rows))
+        self.store.ingest(self.source,"demo",MediaConfig(enabled=False))
+        bridge=AgentEvidence(self.store,"demo")
+        green=bridge.ref_unit[self.ref]
+        saved=self.store.remember("PROJECT_42 uses the green label.",[self.store.open(green,"demo")["citation"]],"demo")
+        opened=self.store.note_for_review(saved["id"],"demo")
+        rationale="AUDIT_ONLY_DETAIL: the cited correction explicitly selects the green label."
+        self.store.review_note(saved["id"],"approved","audit reviewer","human",rationale,opened["review_token"],"demo")
+        gate=next(r["id"] for r in self.store.db.execute("SELECT id,text FROM units") if "Gate C" in r["text"])
+        final={**self.final(),"answer":"Use green; the gate is C.","citations":[self.ref,bridge.unit_ref[gate]]}
+        result=answer_question(self.store,"demo","PROJECT_42 label and delivery gate",ScriptedBackend([final]),mode="memory")
+        self.assertIsNone(result["error"])
+        prompt=result["trace"][0]["messages"][1]["content"]
+        self.assertIn("Gate C",prompt)
+        self.assertNotIn("AUDIT_ONLY_DETAIL",prompt)
+        self.assertNotIn("audit reviewer",prompt)
+        self.assertEqual(prompt.count("Use the green label instead."),1)
+        self.assertEqual(self.store.note_for_review(saved["id"],"demo")["review"]["rationale"],rationale)
+        self.assertEqual(result["memory_context_policy"],"source_search_plus_compact_notes_v1")
+
+    def test_memory_reopens_saved_slice_not_unrelated_prefix(self):
+        bridge=AgentEvidence(self.store,"demo")
+        uid=bridge.ref_unit[self.ref]
+        cite=self.store.open(uid,"demo",start=8,max_chars=5)["citation"]
+        saved=self.store.remember("PROJECT_42 color",[cite],"demo")
+        opened=self.store.note_for_review(saved["id"],"demo")
+        self.store.review_note(saved["id"],"approved","test reviewer","human","The saved excerpt names green.",opened["review_token"],"demo")
+        packet=bridge.memory("PROJECT_42")
+        self.assertEqual(packet["reopened_sources"][0]["text"],"green")
+        self.assertEqual(bridge.seen[self.ref]["citation"],cite)
+
+    def test_mcp_omits_review_audit_but_keeps_decision_and_citations(self):
+        from indexing_workflow.mail_harness.tools import ToolSession
+        bridge=AgentEvidence(self.store,"demo")
+        cite=self.store.open(bridge.ref_unit[self.ref],"demo")["citation"]
+        saved=self.store.remember("PROJECT_42 uses green",[cite],"demo")
+        opened=self.store.note_for_review(saved["id"],"demo")
+        self.store.review_note(saved["id"],"approved","operator identity","human","AUDIT_ONLY rationale names the exact green-label source.",opened["review_token"],"demo")
+        packet=ToolSession(self.store,"demo").call("find_memory",{"query":"PROJECT_42"})
+        self.assertEqual(packet[0]["review"],{"decision":"approved"})
+        self.assertEqual(packet[0]["citations"],[cite])
+        self.assertNotIn("AUDIT_ONLY",json.dumps(packet))
+
+    def test_scoring_accepts_only_declared_equivalent_messages(self):
+        from benchmarks.agent_eval import evaluate_attempt
+        result=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]))
+        case={"answerable":True,"patterns":["green"],"groups":[{"mids":["a","b"]}]}
+        self.assertTrue(evaluate_attempt(result,case,self.store)["automatic_pass"])
+        case["groups"]=[{"mids":["a"]}]
+        self.assertFalse(evaluate_attempt(result,case,self.store)["automatic_pass"])
+
+    def test_scoring_requires_the_requested_sample_time(self):
+        from benchmarks.agent_eval import evaluate_attempt
+        result=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]))
+        case={"answerable":True,"patterns":["green"],"groups":[{"min_seconds":2,"max_seconds":2}]}
+        for timestamp,expected in [(1.99,False),(2,True),(2.01,False)]:
+            result["answer"]["source_citations"][0]["locator"]={"start_seconds":timestamp}
+            self.assertEqual(evaluate_attempt(result,case,self.store)["automatic_pass"],expected)
     def test_full_context_is_complete_and_one_model_call(self):
         result=answer_question(self.store,"demo","PROJECT_42",ScriptedBackend([self.final()]),mode="full_context")
         self.assertEqual(len(result["visible_refs"]),2)
