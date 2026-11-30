@@ -1,0 +1,53 @@
+{
+  "attempts": 9,
+  "summaries": {
+    "retrieval": {
+      "attempts": 3,
+      "automatic_pass": 3,
+      "answerable_cases": 1,
+      "answerable_automatic_pass": 1,
+      "unsupported_cases": 2,
+      "correct_declines": 2,
+      "all_required_citations": 1,
+      "mean_prompt_tokens": 734.3333333333334,
+      "mean_completion_tokens": 106.33333333333333,
+      "mean_total_tokens": 840.6666666666666,
+      "mean_seconds": 34.416596005333304,
+      "total_model_calls": 3,
+      "total_cached_prompt_tokens": 0
+    },
+    "previous_memory": {
+      "attempts": 3,
+      "automatic_pass": 3,
+      "answerable_cases": 1,
+      "answerable_automatic_pass": 1,
+      "unsupported_cases": 2,
+      "correct_declines": 2,
+      "all_required_citations": 1,
+      "mean_prompt_tokens": 755,
+      "mean_completion_tokens": 106.66666666666667,
+      "mean_total_tokens": 861.6666666666666,
+      "mean_seconds": 35.247927799333326,
+      "total_model_calls": 3,
+      "total_cached_prompt_tokens": 0
+    },
+    "revised_memory": {
+      "attempts": 3,
+      "automatic_pass": 3,
+      "answerable_cases": 1,
+      "answerable_automatic_pass": 1,
+      "unsupported_cases": 2,
+      "correct_declines": 2,
+      "all_required_citations": 1,
+      "mean_prompt_tokens": 896.3333333333334,
+      "mean_completion_tokens": 133.33333333333334,
+      "mean_total_tokens": 1029.6666666666667,
+      "mean_seconds": 43.22714683233335,
+      "total_model_calls": 3,
+      "total_cached_prompt_tokens": 0
+    }
+  },
+  "paid_model_api_calls": 0,
+  "cost_usd": null,
+  "limits": "Authored diagnostics; frozen notes; prompt/policy change, not an isolated component ablation; review labor unmetered."
+}
