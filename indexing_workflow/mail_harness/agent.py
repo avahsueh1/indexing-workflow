@@ -240,7 +240,10 @@ class AgentEvidence:
                            "locator":item["locator"],"citation":item["citation"]})
         return result
 
-def answer_question(store,scope,question,backend,mode="retrieval",max_model_calls=4,save_note=False,allow_unreviewed_memory=False):
+def answer_question(store,scope,question,backend,mode="retrieval",max_model_calls=4,save_note=False,allow_unreviewed_memory=False,requirements=None):
+    from . import coverage
+    if requirements is not None:
+        requirements=coverage.validate_all(requirements)
     if mode not in {"full_context","retrieval","memory"} or not 1<=max_model_calls<=8:
         raise ValueError("Invalid agent mode or call limit")
     if not question.strip() or len(question)>2000:
@@ -260,6 +263,8 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
         initial={"source_search":searched,**memory}
     else:
         initial=bridge.search(question)
+    if requirements is not None:
+        initial={"initial":initial,"coverage":coverage.prepare(bridge,requirements)}
     messages=[{"role":"system","content":SYSTEM},{"role":"user","content":"Question: "+question+"\nEvidence:\n"+encode(initial)}]
     trace=[]
     final=None
@@ -296,6 +301,10 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
                 citations=bridge.citations(refs)
                 if action["status"]=="supported" and not citations:
                     raise ValueError("A supported answer needs visible source citations")
+                if requirements is not None and action["status"]=="supported":
+                    gaps=coverage.missing(bridge,requirements,refs)
+                    if gaps:
+                        raise ValueError("Answer lacks required source coverage: "+encode(gaps))
                 final={**action,"source_citations":citations}
                 break
             if step==max_model_calls-1:
@@ -317,6 +326,9 @@ def answer_question(store,scope,question,backend,mode="retrieval",max_model_call
             "trace":trace,"tools":bridge.tool_events,"visible_refs":sorted(bridge.seen),
             "scope":scope,"revision":source_revision,"current_revision":store.revision(scope),
             "semantic_verification":"not_independently_verified"}
+    if requirements is not None:
+        result["evidence_requirements"]={"requirements":requirements,"missing_visible":coverage.missing(bridge,requirements),
+            "meaning":"Structural coverage only; uncertain answers and semantic correctness are not verified."}
     if save_note and final and final.get("memory_note","").strip() and final["source_citations"]:
         result["saved_note"]=store.remember(question[:1000]+"\n"+final["memory_note"][:600],
             [c["citation"] for c in final["source_citations"][:4]],scope)
@@ -332,6 +344,7 @@ def main():
     p.add_argument("--mode",choices=["full_context","retrieval","memory"],default="retrieval")
     p.add_argument("--max-model-calls",type=int,default=4)
     p.add_argument("--save-note",action="store_true")
+    p.add_argument("--requirements",help="JSON file containing 1-4 explicit source requirements derived from the question")
     p.add_argument("--allow-unreviewed-memory",action="store_true",help="Experimental: expose pending candidate notes. Rejected notes remain excluded.")
     p.add_argument("--output",required=True,help="Local JSON answer, trace, exact usage and citations")
     p.add_argument("question")
@@ -339,7 +352,8 @@ def main():
     backend=ChatBackend(args.endpoint,args.model,args.api_key_env)
     store=EvidenceStore(args.store)
     try:
-        result=answer_question(store,args.scope,args.question,backend,args.mode,args.max_model_calls,args.save_note,args.allow_unreviewed_memory)
+        requirements=json.loads(Path(args.requirements).read_text(encoding="utf-8")) if args.requirements else None
+        result=answer_question(store,args.scope,args.question,backend,args.mode,args.max_model_calls,args.save_note,args.allow_unreviewed_memory,requirements)
         path=Path(args.output)
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

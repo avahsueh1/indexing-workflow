@@ -155,3 +155,7 @@ For a real collection, use a separate store and a scope that corresponds to one 
 - [FFmpeg filters and timestamps](https://ffmpeg.org/ffmpeg-filters.html)
 - [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper)
 - [MCP stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) and [tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+
+## Optional constrained evidence search
+
+The ninth MCP tool, `search_required_evidence`, searches by explicit project ID, evidence kind, optional attachment type and clip time. The answering runner can enforce caller-supplied requirements with `--requirements`. Read [usage and limitations](EVIDENCE_REQUIREMENTS.md); this is structural checking, not semantic verification. Current tests use synthetic mail only; client data stays on approved machines for future in-place Ventoux evaluation.

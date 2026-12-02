@@ -43,3 +43,5 @@ jobs:
       - name: Check current revised prompts against the frozen run
         if: matrix.python == '3.12' && hashFiles('reports/memory_coverage/metrics.json') != ''
         run: python -m benchmarks.validate_memory_coverage --check-current-prompts
+      - name: Test synthetic evidence requirement retrieval
+        run: python -m benchmarks.evidence_requirements_eval
