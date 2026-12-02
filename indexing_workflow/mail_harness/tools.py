@@ -92,7 +92,7 @@ class ToolSession:
         values={**args,"scope":self.scope}
         repeat_text=values.pop("repeat_text",False)
         if name in {"search_evidence","search_required_evidence","thread_context","open_evidence"}:
-            requested=values.get("max_chars",8000 if name!="open_evidence" else 2000)
+            requested=values.get("max_chars",2000 if name=="open_evidence" else 6000 if name=="search_required_evidence" else 8000)
             values["max_chars"]=min(requested,max(1,remaining-1000))
         from .coverage import search as required_search
         actions={"search_required_evidence":lambda **kw:required_search(self.store,**kw),"search_evidence":self.store.search,"open_evidence":self.store.open,
